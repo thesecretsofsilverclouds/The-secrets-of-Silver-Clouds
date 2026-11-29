@@ -46,7 +46,7 @@
   })];
   const projectById=new Map(projects.map(p=>[p.id,p]));
   const assets = {
-    'core-story': ['hero-cycle/rooftops-768.webp','50% 50%','contain'],
+    'core-story': ['hero-cycle/guardians-768.webp','50% 50%','contain'],
     sanctuary: ['codex-refresh/sanctuary-london.webp','50% 50%','contain'],
     duskkin: ['hero-cycle/zara-768.webp','50% 45%','contain'],
     'demons-legion': ['gallery-refresh/demons-legion-gothic-stage-thumb.webp','50% 42%','contain'],
@@ -151,7 +151,7 @@
   }
   function picture(id, className='', alt='') {
     let a = assets[id] || assets['core-story'];
-    if (id === 'core-story' && alt) a = ['hero-cycle/rooftops-1280.webp','50% 50%','contain'];
+    if (id === 'core-story' && alt) a = ['hero-cycle/guardians-1280.webp','50% 50%','contain'];
     if (id === 'character-stories' && state.story === 'emily-grimm') a = ['gallery-refresh/emily-westminster-shadow-thumb.webp','46% 42%','cover'];
     const src=a[0].startsWith('@')?componentAssets+a[0].slice(1):imageBase+a[0];
     const special=id==='road-sprites-streamliner'?'sc-art-road':id==='lintels'?'sc-art-lintel':id==='holy-items-guardians'?'sc-art-pair':'';
