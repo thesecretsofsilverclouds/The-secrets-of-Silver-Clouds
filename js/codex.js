@@ -2405,7 +2405,7 @@ const loreEntries = [
     "id": "crimson-lotus",
     "name": "Crimson Lotus",
     "type": "faction",
-    "image": "images/lotus-peak/crimson-lotus-banner-thumb.webp",
+    "image": "images/lotus-peak/crimson-lotus-london-thumb.webp?v=20261129",
     "summary": "Riku, Kenzo and Rei belong to a Lotus Peak group known for its swords, crimson accents and circular-brim caps.",
     "relatedEntries": ["mantle-of-the-blade", "riku", "kenzo", "rei", "mercy"]
   },
