@@ -9,7 +9,7 @@
 
 /* Preserve the complete illustrated composition, including both companions.
    HTML height attributes must not force a landscape image into a tall crop. */
-#webtoon .feature-art img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+#webtoon .feature-art img,#sun-and-moon-origins .feature-art img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 .feature>*{min-width:0}
 .world-front .section{padding-top:64px;padding-bottom:72px}
 .world-sanctuary{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--night-950)}

@@ -2470,6 +2470,70 @@ const loreEntries = [
     "image": "images/lotus-peak/rei-solo-thumb.webp",
     "summary": "A Crimson Lotus swordswoman with her dark hair tied back, carrying the style of Lotus Peak into London.",
     "relatedEntries": ["crimson-lotus", "mantle-of-the-blade", "riku", "kenzo"]
+  },
+  {
+    "id": "sun-and-moon",
+    "name": "Sun & Moon",
+    "type": "character",
+    "image": "images/sun-and-moon/cinematic/09-years-later-v2-thumb.webp",
+    "summary": "The Twin Tricksters are Onari brothers bound to two smiling masks. Their story begins on the Night of the Locked Doors.",
+    "relatedEntries": ["sun", "moon", "puck", "grimace", "grin"]
+  },
+  {
+    "id": "sun",
+    "name": "Sun — Oòrùn",
+    "type": "character",
+    "image": "images/sun-and-moon/sun-portrait-thumb.webp",
+    "summary": "The more theatrical of the Twin Tricksters, Sun wields the Laughing Sun and its Law of Exaggeration.",
+    "relatedEntries": ["moon", "the-laughing-sun", "grimace", "sun-and-moon"]
+  },
+  {
+    "id": "moon",
+    "name": "Moon — Ọnwa",
+    "type": "character",
+    "image": "images/sun-and-moon/moon-portrait-thumb.webp",
+    "summary": "The quieter Twin Trickster wears the Crooked Moon, whose power lets him bend direction, distance and gravity.",
+    "relatedEntries": ["sun", "the-crooked-moon", "grin", "sun-and-moon"]
+  },
+  {
+    "id": "puck",
+    "name": "Puck — God of Mischief",
+    "type": "character",
+    "image": "images/sun-and-moon/puck-hero-thumb.webp",
+    "summary": "Also known as Robin Goodfellow, this independent divine Fae made the two masks that changed Sun and Moon’s lives.",
+    "relatedEntries": ["sun-and-moon", "the-laughing-sun", "the-crooked-moon", "fairy-realm"]
+  },
+  {
+    "id": "the-laughing-sun",
+    "name": "The Laughing Sun",
+    "type": "item",
+    "image": "images/sun-and-moon/laughing-sun-thumb.webp",
+    "summary": "Puck’s golden Holy Item magnifies physical effects. The mask is permanently bound to Sun and awakened Grimace.",
+    "relatedEntries": ["sun", "grimace", "the-crooked-moon", "puck"]
+  },
+  {
+    "id": "the-crooked-moon",
+    "name": "The Crooked Moon",
+    "type": "item",
+    "image": "images/sun-and-moon/crooked-moon-thumb.webp",
+    "summary": "An ivory crescent mask that grants Moon the Law of Contradiction. Grin awakened when Moon accepted it.",
+    "relatedEntries": ["moon", "grin", "the-laughing-sun", "puck"]
+  },
+  {
+    "id": "grimace",
+    "name": "Grimace",
+    "type": "creature",
+    "image": "images/sun-and-moon/grimace-thumb.webp",
+    "summary": "Sun’s golden-maned Guardian favours grand entrances and lends him strength through the Laughing Sun.",
+    "relatedEntries": ["sun", "the-laughing-sun", "grin", "puck"]
+  },
+  {
+    "id": "grin",
+    "name": "Grin",
+    "type": "creature",
+    "image": "images/sun-and-moon/grin-thumb.webp",
+    "summary": "Moon’s violet Guardian moves easily through distorted space and takes quiet pleasure in a well-timed interruption.",
+    "relatedEntries": ["moon", "the-crooked-moon", "grimace", "puck"]
   }
 ];
 
