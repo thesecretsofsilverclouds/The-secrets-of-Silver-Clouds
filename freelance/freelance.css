@@ -42,6 +42,29 @@
   font-size: .875rem;
 }
 
+.freelance-featured {
+  padding-top: 0;
+}
+
+.freelance-case-study {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--night-900);
+}
+
+.freelance-case-study p:last-child {
+  margin-bottom: 0;
+}
+
+.freelance-case-study .text-link {
+  text-decoration: underline;
+}
+
 .freelance-services {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
@@ -154,6 +177,7 @@
 
 @media (max-width: 800px) {
   .freelance-hero,
+  .freelance-case-study,
   .freelance-services {
     grid-template-columns: 1fr;
   }
