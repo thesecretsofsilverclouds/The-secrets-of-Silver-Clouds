@@ -17,7 +17,7 @@
 /* Soul Sip production Web runtime: the MEMFS feature-pack fetch route.
    See tools/phone_test/inject_web_runtime.py. No diagnostics in this block. */
 (function(){
-  var configuredAssetBase = "https://cdn.thesecretsofsilverclouds.co.uk/soulsip/20260909";
+  var configuredAssetBase = "https://cdn.thesecretsofsilverclouds.co.uk/soulsip/20261213";
   window.__soulSipAssetBase = String(configuredAssetBase || "").trim().replace(/\/+$/, "");
   window.__soulSipResolveAsset = function(path){
     var value = String(path || "");
@@ -38,18 +38,53 @@
 
      Promises cannot be awaited from `JavaScriptBridge.eval`, which is
      synchronous, so progress lands in a status object the caller polls. */
-  var fsFetch = {state: "idle", path: "", bytes: 0, ms: 0, error: "", zero_copy: false};
-  window.__soulSipFsFetchStatus = function(){ return fsFetch; };
-  window.__soulSipFetchToFS = function(url, path){
-    fsFetch = {state: "fetching", path: path, bytes: 0, ms: 0, error: "", zero_copy: false};
+  var fetchesByPath = new Map();
+  var lastFetch = {state: "idle", path: "", bytes: 0, ms: 0, error: "", zero_copy: false};
+  window.__soulSipFsFetchStatus = function(path){
+    return path === undefined ? lastFetch : fetchesByPath.get(path);
+  };
+
+  function readPackWithProgress(url, status, timeoutMs) {
+    return new Promise(function(resolve, reject){
+      // The browser keeps the array buffer. We can count received bytes
+      // without collecting a second pack-sized buffer in JavaScript.
+      var request = new XMLHttpRequest();
+      request.open("GET", url);
+      request.responseType = "arraybuffer";
+      request.timeout = timeoutMs;
+      request.onprogress = function(event){ status.bytes = event.loaded; };
+      request.onload = function(){
+        if (request.status >= 200 && request.status < 300 && request.response) {
+          resolve(request.response);
+        } else {
+          reject(new Error("HTTP " + request.status));
+        }
+      };
+      request.onerror = request.ontimeout = request.onabort = function(event){
+        reject(new Error("Pack request " + event.type));
+      };
+      request.send();
+    });
+  }
+
+  window.__soulSipFetchToFS = function(url, path, progressTimeoutMs){
+    var status = {state: "fetching", path: path, bytes: 0, ms: 0, error: "", zero_copy: false};
+    lastFetch = status;
+    fetchesByPath.set(path, status);
     var started = performance.now();
+    function onError(error){
+      status.state = "error";
+      status.error = String((error && error.message) || error).slice(0, 180);
+      status.ms = Math.round(performance.now() - started);
+    }
     try {
       var FS = window.__soulSipFS;
-      if (!FS) { fsFetch.state = "error"; fsFetch.error = "FS not exposed"; return false; }
-      fetch(url).then(function(r){
+      if (!FS) { onError(new Error("FS not exposed")); return false; }
+      var transfer = progressTimeoutMs > 0 ? readPackWithProgress(url, status, progressTimeoutMs) : fetch(url).then(function(r){
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.arrayBuffer();
-      }).then(function(buf){
+      });
+      transfer.then(function(buf){
         var view = new Uint8Array(buf);
         var dir = path.slice(0, path.lastIndexOf("/"));
         if (dir) { try { FS.mkdirTree(dir); } catch (e) {} }
@@ -57,26 +92,21 @@
         /* canOwn adopts `view` instead of copying it. Nothing else retains the
            buffer once this returns, so adoption is safe. */
         FS.writeFile(path, view, {canOwn: true});
-        fsFetch.zero_copy = true;
-        fsFetch.bytes = view.byteLength;
-        fsFetch.ms = Math.round(performance.now() - started);
-        fsFetch.state = "done";
-      }).catch(function(e){
-        fsFetch.state = "error";
-        fsFetch.error = String((e && e.message) || e).slice(0, 180);
-        fsFetch.ms = Math.round(performance.now() - started);
-      });
+        status.zero_copy = true;
+        status.bytes = view.byteLength;
+        status.ms = Math.round(performance.now() - started);
+        status.state = "done";
+      }).catch(onError);
       return true;
     } catch (e) {
-      fsFetch.state = "error";
-      fsFetch.error = String((e && e.message) || e).slice(0, 180);
+      onError(e);
       return false;
     }
   };
 })();
 </script>
 <!-- SOUL_SIP_WEB_RUNTIME_END -->
-		<meta charset="utf-8">
+<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Soul Sip Web</title>
 		<style>
@@ -202,6 +232,13 @@ html, body, #canvas {
 @media (prefers-reduced-motion: reduce) {
 	#soulsip-loading-hint { transition: none; }
 }
+
+#soulsip-boot-progress {
+  position:absolute; left:8%; right:8%; bottom:13%; text-align:center;
+  font:600 .9rem system-ui,sans-serif; color:#fff0d4;
+  text-shadow:0 2px 5px #000,0 1px 2px #000;
+}
+#status[data-failed] #soulsip-boot-progress { display:none; }
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -218,17 +255,24 @@ html, body, #canvas {
 
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
+			<progress id="status-progress" aria-label="Downloading Soul Sip"></progress>
+<div id="soulsip-boot-progress" role="status">Connecting to the tavern…</div>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
+		<script>window.__soulSipOpeningExtraSizes = [20001480, 18987288, 20004076, 15899012, 10519680, 10698820, 13086860, 9586444, 5807188];</script>
+<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":329474464,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":198401928,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 if (window.__soulSipAssetBase) {
 	GODOT_CONFIG.executable = window.__soulSipResolveAsset('index');
 	GODOT_CONFIG.mainPack = window.__soulSipResolveAsset('index.pck');
 }
+// SOUL_SIP_BOOT_PROGRESS
+const packSizeKey = GODOT_CONFIG.mainPack || `${GODOT_CONFIG.executable}.pck`;
+const wasmSizeKey = `${GODOT_CONFIG.executable}.wasm`;
+GODOT_CONFIG.fileSizes[packSizeKey] = GODOT_CONFIG.fileSizes['index.pck'];
+GODOT_CONFIG.fileSizes[wasmSizeKey] = GODOT_CONFIG.fileSizes['index.wasm'];
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -275,6 +319,7 @@ const engine = new Engine(GODOT_CONFIG);
 		} else {
 			setStatusNotice('An unknown error occurred.');
 		}
+		statusOverlay.dataset.failed = '';
 		setStatusMode('notice');
 		initializing = false;
 	}
@@ -323,6 +368,10 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+					const label = document.getElementById('soulsip-boot-progress');
+					const percent = Math.min(100, Math.floor(current * 100 / total));
+					const text = percent === 100 ? 'Opening the tavern…' : `Downloading Soul Sip · ${percent}%`;
+					if (label.textContent !== text) label.textContent = text;
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
