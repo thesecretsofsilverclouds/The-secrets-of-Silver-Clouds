@@ -1,0 +1,17 @@
+/* Media within the site's existing partnership layout. */
+.music-intro { align-items: center; }
+.music-intro h1 { margin-top: 0.4em; }
+.music-brief figure { margin: 0; }
+.music-brief img,
+.music-brief video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.music-brief .caption { margin-top: 0.6em; }
+.music-brief #samples-title,
+.music-brief #projects-title { margin-bottom: 1rem; }
+.music-brief .panel .text-link { overflow-wrap: anywhere; }
+.music-footer .footer-grid > div { min-width: 0; }
+.music-footer .footer-grid a { overflow-wrap: anywhere; }

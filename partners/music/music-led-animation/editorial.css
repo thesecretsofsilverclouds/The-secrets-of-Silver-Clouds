@@ -1,0 +1,50 @@
+.music-editorial .section + .section {
+  padding-top: 0;
+}
+
+.music-editorial-intro {
+  align-items: center;
+}
+
+.music-editorial-intro h1 {
+  margin-top: 0.45em;
+}
+
+.music-editorial cite {
+  font-style: inherit;
+}
+
+.music-editorial-intro figure {
+  margin: 0;
+}
+
+.music-editorial-intro img {
+  height: auto;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.music-editorial-intro .caption {
+  margin-top: 0.6em;
+}
+
+.music-editorial .panel li + li {
+  margin-top: 0.5em;
+}
+
+.music-editorial .panel > :last-child {
+  margin-bottom: 0;
+}
+
+.music-editorial-sources {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.music-editorial-checklist {
+  padding-left: 1.4em;
+}
+
+.music-editorial .actions .button {
+  text-align: center;
+}
