@@ -3,6 +3,19 @@
   // The Glory system still runs on ALL pages.
   const isShrinePage = !(window.location.pathname.includes('faction-quiz') || window.location.pathname.includes('holy-gift'));
 
+  // Article templates already load this file. Queue both deferred dependencies
+  // in order, without blocking the Shrine, Glory or the article on a download.
+  if (isShrinePage && !/^\/world-map(?:\.html)?\/?$/.test(location.pathname)
+      && !document.querySelector('script[src^="/js/world-registry.js"]')) {
+    for (const name of ['world-registry', 'world-discovery']) {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = '/js/' + name + '.js';
+      script.dataset.shrine = 'true';
+      document.head.append(script);
+    }
+  }
+
   if (isShrinePage) {
 
     // 1. Inject CSS
@@ -137,13 +150,13 @@
     container.innerHTML = `
     <div id="gift-shimmer"></div>
     <div id="gift-panel">
-      <div id="gift-header" onclick="window.giftToggle()">
+      <div id="gift-header" role="button" tabindex="0" aria-controls="gift-body" aria-expanded="false" onclick="window.giftToggle()">
         <span class="gh-rune">✦</span>
         <span class="gh-label">Your Holy Gift</span>
         <span class="gh-rune">✦</span>
         <span class="gh-chevron">▲</span>
       </div>
-      <div id="gift-body">
+      <div id="gift-body" inert>
         <div id="gc-faction"></div>
         <div id="gift-row">
           <div class="gc">
@@ -600,16 +613,37 @@
     };
 
     // ── PUBLIC API ────────────────────────────────
-    window.giftToggle = () => panel.classList.toggle('open');
+    const header = document.getElementById('gift-header');
+    window.giftToggle = () => {
+      const open = panel.classList.toggle('open');
+      header.setAttribute('aria-expanded', String(open));
+      document.getElementById('gift-body').inert = !open;
+      if (open) panel.dispatchEvent(new Event('sc:open'));
+    };
+    header.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) window.giftToggle();
+      }
+    });
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && panel.classList.contains('open')) {
+        window.giftToggle();
+        header.focus({ preventScroll: true });
+      }
+    });
 
     // ── INIT ──────────────────────────────────────
     function init() {
-      const stored = localStorage.getItem('fateGift');
-      if (stored) {
-        const gift = JSON.parse(stored);
+      try {
+        const gift = JSON.parse(localStorage.getItem('fateGift'));
+        if (!gift || !Object.hasOwn(FACTIONS_META, gift.faction) ||
+            ![gift.creature, gift.weapon].every(item =>
+              typeof item?.file === 'string' && item.file && typeof item.name === 'string')) return;
         render(gift);
-        showPanel(true); // animate in
-      }
+        panel.dataset.bound = 'true';
+        showPanel(!window.SC_WORLD_PREVIEW);
+      } catch { /* The Holy Gift page handles storage errors and recovery. */ }
     }
 
     // Wait for the DOM to be ready before initializing to prevent layout thrashing
@@ -645,6 +679,7 @@
 
   // Load Firebase SDK asynchronously (non-blocking)
   (async function loadFirebaseSDK() {
+    if (window.SC_WORLD_PREVIEW) return;
     try {
       const { initializeApp } = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js');
       const {
@@ -672,7 +707,9 @@
     },
 
     saveStore(store) {
-      localStorage.setItem(this.KEY, JSON.stringify(store));
+      try { localStorage.setItem(this.KEY, JSON.stringify(store)); }
+      catch { return false; }
+      return true;
     },
 
     /** Create a new store when the user first completes the quiz */
@@ -724,7 +761,7 @@
       }
 
       if (awarded) {
-        this.saveStore(store);
+        if (!this.saveStore(store)) return false;
         this._syncToFirestore(store.faction);
       }
       return awarded;
@@ -732,7 +769,7 @@
 
     /** Push +1 to the faction's Firestore counter (fire-and-forget) */
     _syncToFirestore(factionKey) {
-      if (!this._fs) return;
+      if (window.SC_WORLD_PREVIEW || !this._fs) return;
       const { doc, updateDoc, db } = this._fs;
       const fsInc = this._fs.increment;
       const ref = doc(db, 'factions', factionKey);
@@ -957,6 +994,11 @@
     const rowsEl = document.getElementById('glory-rows');
     const personalEl = document.getElementById('glory-personal');
     if (!rowsEl) return;
+    if (window.SC_WORLD_PREVIEW) {
+      rowsEl.textContent = 'The live leaderboard is offline in this preview.';
+      personalEl.textContent = 'Your local Glory for ' + FACTIONS[data.faction].name + ' · ' + data.personal;
+      return;
+    }
 
     // Show loading state
     rowsEl.innerHTML = '<div style="text-align:center;color:#8a6820;font-size:0.8rem;padding:1rem;">Loading scores…</div>';
@@ -1002,11 +1044,12 @@
   function initGlory() {
     // Migration: auto-create Glory store for users who took the quiz before this update
     if (!GloryTracker.getStore()) {
-      const fateGift = localStorage.getItem('fateGift');
+      let fateGift;
+      try { fateGift = localStorage.getItem('fateGift'); } catch { return; }
       if (fateGift) {
         try {
           const gift = JSON.parse(fateGift);
-          if (gift.faction) {
+          if (Object.hasOwn(FACTIONS, gift.faction)) {
             GloryTracker.create(gift.faction);
             GloryTracker.increment('quiz');
           }

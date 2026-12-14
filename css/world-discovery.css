@@ -1,0 +1,88 @@
+/* The journal belongs to the page and the existing Shrine, never a second overlay. */
+.sc-reading, #sc-journal, #sc-summary {
+  --sc-paper:#f7efdc; --sc-ink:#c4d0db; --sc-gilt:#efd097;
+  --sc-stroke:rgba(226,197,144,.28);
+  box-sizing:border-box; text-align:left; font:16px/1.5 Georgia,serif;
+  color:var(--sc-paper); overflow-wrap:anywhere; letter-spacing:normal;
+}
+.sc-reading[hidden], #sc-journal[hidden], #sc-dock-link[hidden],
+.sc-reading [hidden], #gift-panel.sc-unbound #gift-body > :not(#sc-summary) { display:none!important }
+.sc-reading :is(button,a), #sc-journal :is(button,a), #sc-summary :is(button,a), #sc-dock-link {
+  display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
+  min-height:44px; text-underline-offset:.22em; color:var(--sc-gilt,#efd097); cursor:pointer;
+  font:inherit; text-transform:none; letter-spacing:normal;
+}
+.sc-reading button, #sc-journal button, #sc-summary button {
+  border:0; background:transparent; margin:0; padding:0;
+}
+.sc-reading :focus-visible, #sc-journal :focus-visible, #gift-panel :focus-visible, #sc-dock-link:focus-visible {
+  outline:2px solid #f6d59d; outline-offset:3px;
+}
+.sc-reading {
+  margin:28px auto; padding:16px 0;
+  border-block:1px solid var(--sc-stroke);
+}
+.sc-entry-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px }
+.sc-reading #sc-keep {
+  padding:9px 18px; border:1px solid var(--sc-stroke); border-radius:6px;
+  color:var(--sc-paper); background:linear-gradient(130deg,#312637,#181728);
+}
+.sc-reading #sc-keep[aria-disabled=true] { cursor:default; color:var(--sc-ink); background:transparent }
+.sc-reading #sc-keep[aria-disabled=false]:hover { border-color:var(--sc-gilt) }
+.sc-reading p, #sc-journal p { color:var(--sc-ink); font:15px/1.5 system-ui,sans-serif; margin:.5rem 0 0 }
+.sc-reading #sc-notice { color:#bde9da; white-space:pre-line }
+.sc-reading #sc-wing-study { scroll-margin-top:155px; max-width:46rem }
+.sc-reading #sc-study { text-decoration:underline; text-underline-offset:.22em }
+.sc-reading:has(#sc-wing-study) { scroll-margin-top:150px }
+#blood-resonance + .sc-reading, #soul-sips-bar + .sc-reading { margin:16px 0 24px; padding:10px 0 14px }
+.sc-reading p:empty, #sc-journal p:empty { margin:0 }
+#sc-journal { width:min(100% - 40px,980px); margin:26px auto 42px; scroll-margin-top:104px }
+#sc-journal details {
+  border:1px solid var(--sc-stroke); border-radius:12px; padding:0 clamp(16px,4vw,36px);
+  background:linear-gradient(115deg,#171a2a,#12101c);
+}
+#sc-journal details[open] { padding-bottom:22px }
+#sc-journal summary { font:1.45rem Georgia,serif; color:var(--sc-gilt); padding:18px 0; cursor:pointer }
+#sc-journal ul, #sc-summary ul { list-style:none; margin:14px 0; padding:0 }
+#sc-journal li, #sc-summary li {
+  display:flex; flex-wrap:wrap; gap:0 12px; justify-content:space-between; align-items:center;
+  border-block-start:1px solid var(--sc-stroke); padding:8px 0;
+}
+#sc-journal li span, #sc-summary li span, .sc-thread span, #sc-journal small {
+  color:var(--sc-ink); font:14px/1.45 system-ui,sans-serif;
+}
+#sc-journal li a { font-size:1.14rem }
+#sc-journal li strong, #sc-summary li strong { color:var(--sc-gilt); padding:6px 0 }
+#sc-journal li small, #sc-summary li small { flex-basis:100%; color:var(--sc-ink); font:14px/1.5 system-ui,sans-serif }
+.sc-thread { margin:12px 0; border-inline-start:2px solid #cfa977; padding-inline-start:14px }
+.sc-thread strong, .sc-thread span { display:block }
+:is(.sc-reading,#sc-summary,#sc-journal) .sc-thread button {
+  display:block; font:14px system-ui,sans-serif; color:var(--sc-ink); text-decoration:underline;
+}
+.sc-settings { border-top:1px solid var(--sc-stroke); display:flex; flex-wrap:wrap; gap:12px 18px; padding-top:20px; margin-top:12px }
+#sc-journal label { display:flex; flex:1 1 250px; gap:12px; cursor:pointer; min-height:44px }
+#sc-journal input { flex:none; width:20px; height:20px; margin:3px 0 0; accent-color:#efc481 }
+#sc-journal small { display:block; margin-top:4px }
+#sc-summary { width:100%; flex:none; font-size:15px }
+#sc-summary ul { margin:0 }
+#sc-summary li { padding-top:0 }
+#gift-panel #gift-header { box-sizing:border-box; min-height:44px }
+#gift-panel.sc-unread .gh-label::after {
+  content:""; display:inline-block; background:#a6ead4; width:8px; height:8px;
+  margin-inline-start:10px; border-radius:50%; vertical-align:middle;
+}
+#gift-panel.sc-unbound.visible { animation:none }
+#gift-panel.open #gift-body > * { flex-shrink:0 }
+body:has(#gift-panel.sc-unbound.visible) { padding-bottom:65px }
+body:has(#lightbox.active, #glory-overlay.open, dialog[open], [aria-modal=true].open) #gift-panel { visibility:hidden }
+#sc-dock-link { display:none }
+@media (max-width:760px) {
+  #gift-panel.sc-with-dock.visible { display:none!important }
+  #sc-dock-link:not([hidden]) { display:inline-flex; font-size:14px }
+  .lore-nav:has(#sc-dock-link) { flex-flow:row wrap; justify-content:center; gap:6px 12px }
+  #sc-journal li { flex-direction:column; align-items:flex-start }
+  #sc-journal li span { padding-bottom:6px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #gift-panel, #gift-panel * { transition:none!important; animation:none!important }
+}

@@ -1,0 +1,29 @@
+#sc-field-note {
+  box-sizing: border-box;
+  width: min(32rem, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  text-align: left;
+  border: 1px solid #c59b64;
+  border-radius: 16px;
+  padding: clamp(18px,4vmin,32px);
+  background: radial-gradient(ellipse at 100% 0,#43224e,transparent 65%), #151021;
+  box-shadow: 0 0 0 5px #130c20, 0 22px 70px #030107bb;
+  color: #f2e9de;
+  font: 1rem/1.55 system-ui,sans-serif;
+  user-select: text;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#sc-field-note::backdrop {background:#090415ae}
+#sc-field-note h2 {font: normal clamp(1.55rem,4vmin,2.1rem)/1.18 Georgia,serif;color:#ffe2a3;margin:10px 0 12px}
+#sc-field-note p {margin:0 0 16px;white-space:pre-line}
+#sc-field-note small {font-size:.73rem;letter-spacing:.16em;color:#dec4fa}
+#sc-field-note section:not(:empty) {border-top:1px solid #6d5270;padding-top:10px;margin:0 0 14px;color:#cbc0dc;font-size:.92rem}
+#sc-field-note a {display:block;line-height:1.4;padding:10px 0;color:#ffe2a3;font-size:1.05rem;text-decoration-thickness:1px;text-underline-offset:5px}
+#sc-field-note button {color:#fff3dc;background:#30203d;border:1px solid #a180ae;border-radius:9px;font:inherit;min-height:44px;cursor:pointer;padding:6px 16px}
+#sc-field-note section button {color:#ddbaf6;background:none;padding:6px 10px;margin-left:4px;border:none;text-decoration:underline}
+#sc-field-note input {width:100%;font:inherit}
+#sc-field-note :focus-visible {outline:2px solid #ffe2a3;outline-offset:3px}
+#sc-field-note button:hover {background:#493356}
+@media(max-height:420px){#sc-field-note{width:min(92vw,44rem);padding:14px 22px}#sc-field-note h2{margin:5px 0}}

@@ -1,0 +1,82 @@
+/* Beyond the book. The illustration and both foils are lazy-loaded images. */
+#read-play .grid.three{grid-template-columns:minmax(0,1fr) minmax(0,1.36fr) minmax(0,1fr);align-items:center;gap:clamp(16px,2vw,30px)}
+#read-play{background:radial-gradient(ellipse closest-side,#2b214538 35%,transparent)}
+#read-play .experience-card{border-radius:14px;display:flex;flex-direction:column;align-self:stretch;margin-block:18px;background:linear-gradient(160deg,#111f36,#0d1426);border-color:#43516a}
+#read-play .experience-card .card-image{height:clamp(180px,17vw,235px)}
+#read-play .card-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,2vw,26px)}
+#read-play .experience-card .card-body>p{flex:1;margin-bottom:12px;font-size:15px;line-height:1.58}
+#read-play .card-body>br{display:none}
+#read-play .experience-card .text-link{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;background:none;border:0;text-align:left;line-height:1.4;font-size:14px}
+#read-play #worldstream .text-link:last-child,#read-play #sc-lintel-discovery .text-link{font-size:13px;color:#91deec}
+#read-play #sc-lintel-discovery{min-height:44px}
+#read-play .text-link:focus-visible,.sip-invite:focus-visible{outline:3px solid #9bf2ff;outline-offset:4px}
+.sip-door{min-width:0;position:relative;isolation:isolate}
+.sip-invite{display:block;position:relative;text-align:center;background:#0c0d24;color:#fff6df;border-radius:24px;text-decoration:none;box-shadow:0 0 0 1px #ffd48b,0 0 0 4px #281f30,0 0 0 5px #885b40,0 0 32px #ff9a553d;transition:box-shadow .45s}
+.sip-invite:is(:hover,:focus-visible){color:#fff6df;box-shadow:0 0 0 1px #fff3c7,0 0 0 4px #593045,0 0 0 5px #ffc477,0 0 38px #fa966959}
+.sip-door::before,.sip-door::after{content:"✦";position:absolute;z-index:3;pointer-events:none;color:#fff2b7;font:32px/1 Georgia,serif;text-shadow:0 0 5px #ffb741,0 0 14px #ff8744;left:50%;transform:translateX(-50%);top:-16px}
+.sip-door::after{top:auto;bottom:-16px}
+.sip-bar{aspect-ratio:1.5;position:relative;border-radius:inherit;overflow:hidden;background:#1b1644;isolation:isolate}
+.sip-room,.sip-halo,.sip-bar::after{position:absolute;inset:0;width:100%;height:100%}
+.sip-room{object-fit:cover}
+.sip-halo{background:radial-gradient(ellipse at 50% 72%,#ffe6a87a,transparent 39%),linear-gradient(#ef9b3840,#ffbe6666);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+.sip-invite:is(:hover,:focus-visible) .sip-halo{opacity:.7}
+.sip-bar::after{content:"";background:linear-gradient(transparent 76%,#0c0d24);pointer-events:none}
+.sip-circle{position:absolute;left:28%;width:44%;height:11%;top:70%;color:#fff1b7;overflow:visible;background:radial-gradient(ellipse,#fff4baba,#ffbb4e51 37%,transparent 68%);filter:drop-shadow(0 0 3px #ff7934);animation:sip-pulse 3.8s ease-in-out infinite alternate}
+.sip-circle :is(circle,path){vector-effect:non-scaling-stroke;stroke-width:1}
+.sip-lift{position:absolute;left:37%;top:10%;width:26%;aspect-ratio:2/3;perspective:700px;transform:rotate(9deg);transition:transform .55s cubic-bezier(.22,.72,.23,1)}
+.sip-invite:is(:hover,:focus-visible) .sip-lift{transform:translateY(-8%) rotate(5deg) scale(1.035)}
+.sip-foil{position:absolute;inset:0;transform-style:preserve-3d;animation:sip-turn 14s linear infinite}
+.sip-foil img{position:absolute;inset:0;width:100%;height:100%;border-radius:6%;backface-visibility:hidden;transform:translateZ(1px);box-shadow:0 0 2px 1px #fffdd6,0 0 11px #ffb048,0 0 27px #d685ff99}
+.sip-foil img+img{transform:rotateY(180deg) translateZ(1px)}
+.sip-orbit{position:absolute;left:21%;top:29%;width:58%;height:25%;transform:rotate(-15deg);border-radius:50%;border:1px solid #ffda927a;box-shadow:0 1px 4px #ffbf535c;clip-path:inset(-30% -10% 50% -10%)}
+.sip-near{clip-path:inset(50% -10% -30% -10%);border-color:#b4edff99;box-shadow:0 1px 4px #61cffe91}
+.sip-orbit i{position:absolute;offset-path:ellipse(50% 50% at center);border-radius:50%;height:4px;width:4px;background:#fff;box-shadow:0 0 3px 1px #fff9ad,0 0 9px 3px #ff972c;animation:sip-arc 7s linear infinite}
+.sip-orbit i:nth-child(2){animation-delay:-2.1s;width:3px;height:3px;box-shadow:0 0 4px 2px #9fecff,0 0 12px 3px #42cfff}
+.sip-orbit i:nth-child(3){animation-delay:-4.8s}
+.sip-orbit i::before{content:"";position:absolute;inset:-5px;background:#fffeee;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+.sip-copy{position:relative;padding:0 6% 26px;margin-top:-5%;background:radial-gradient(ellipse at center,#3b255742,transparent 70%)}
+.sip-copy .status{color:#98f5de;margin:0 0 4px;letter-spacing:.17em}
+#sip-name{font:normal clamp(36px,3.1vw,46px)/1.16 Georgia,serif;letter-spacing:-.025em;color:#fff2d1;margin:0;text-shadow:0 0 15px #ffd08040}
+.sip-lines{display:grid;align-items:center;max-width:350px;margin:12px auto 19px}
+.sip-lines p{grid-area:1/1;margin:0;line-height:1.45;color:#e5e4f4;font-size:15px;transition:opacity .26s}
+#sip-effect{opacity:0}
+#sip-effect strong{display:block;color:#ffd98b;margin-bottom:2px}
+.sip-invite:is(:hover,:focus-visible) #sip-blurb{opacity:0}
+.sip-invite:is(:hover,:focus-visible) #sip-effect{opacity:1}
+#sip-start{display:inline-flex;align-items:center;justify-content:center;gap:.65em;position:relative;width:min(90%,285px);padding:13px 10px;font:bold 20px/1.25 Georgia,serif;color:#fff3d3;border:1px solid #ffdb94;border-radius:9px;background:linear-gradient(#283352,#111831 54%,#103653);box-shadow:0 0 0 3px #1f1524,0 0 0 4px #b67f46,inset 0 -3px 12px #53ecff59,0 0 18px #f5b74242;text-shadow:0 0 9px #ffd48578}
+#sip-start::before,#sip-start::after{content:'✦';color:#ffdc98;position:absolute;left:-9px;font-size:19px;text-shadow:0 0 8px #ffaf45}
+#sip-start::after{left:auto;right:-9px}
+@keyframes sip-turn{0%{transform:rotateY(-16deg)}30%{transform:rotateY(21deg)}45%{transform:rotateY(163deg)}64%{transform:rotateY(199deg)}80%{transform:rotateY(328deg)}100%{transform:rotateY(344deg)}}
+@keyframes sip-arc{to{offset-distance:100%}}
+@keyframes sip-pulse{from{opacity:.65;transform:scale(.92)}to{opacity:1;transform:scale(1.06)}}
+.sip-door:not(.sip-awake) *{animation-play-state:paused}
+@media(max-width:970px){
+  #read-play .grid.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  #read-play .experience-card{margin:0}
+  .sip-door{grid-column:1/-1;grid-row:1}
+  .sip-invite{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+  .sip-copy{margin:0;padding:20px}
+  .sip-bar{margin:0;align-self:stretch;aspect-ratio:auto;min-height:280px}
+  .sip-bar::after{background:linear-gradient(90deg,transparent 82%,#0c0d24)}
+  .sip-room{object-fit:fill}
+  .sip-lift{height:57%;width:auto;left:50%;translate:-50%}
+}
+@media(max-width:690px){
+  #read-play .grid.three{grid-template-columns:1fr;gap:28px}
+  .sip-invite{display:block}
+  .sip-copy{padding:0 6% 26px;margin-top:-5%}
+  .sip-bar{aspect-ratio:1.5;min-height:0}
+  .sip-bar::after{background:linear-gradient(transparent 76%,#0c0d24)}
+  .sip-lift{top:11%}
+  #read-play .experience-card .card-image{height:auto;aspect-ratio:1.65}
+}
+@media(hover:none){
+  .sip-lines{gap:10px}
+  .sip-lines p{grid-area:auto}
+  #sip-effect{opacity:1;font-size:14px}
+  .sip-invite:is(:hover,:focus-visible) #sip-blurb{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .sip-invite,.sip-invite *{animation:none!important;transition:none!important}
+  .sip-invite:is(:hover,:focus-visible) .sip-lift{transform:rotate(9deg)}
+}

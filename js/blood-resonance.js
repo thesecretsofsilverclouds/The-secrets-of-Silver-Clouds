@@ -89,6 +89,7 @@
   const announce = message => { $('.br-announcement').textContent = message; };
   let selected = forms[0];
   let comparing = false;
+  let deliberateComparison = false;
   let soundEnabled = false;
   let audioContext;
   let request = 0;
@@ -146,6 +147,7 @@
   function compare(enable) {
     endComparisonDrag();
     comparing = enable && selected.id !== 'base';
+    deliberateComparison = false;
     host.classList.toggle('br-comparing', comparing);
     $('[data-action="compare"]').setAttribute('aria-pressed', String(comparing));
     for (const selector of ['.br-compare-base', '.br-compare-line', '.br-compare-labels', '.br-comparison']) $(selector).hidden = !comparing;
@@ -274,7 +276,11 @@
       updateDiscovery();
       announce('Discoveries reset. Choose a new vial to begin again.');
     }
-    if (action === 'compare') { compare(!comparing); announce(comparing ? 'Comparison open. Move the reveal slider to compare original and transformed Zara.' : 'Comparison closed.'); }
+    if (action === 'compare') {
+      compare(!comparing);
+      deliberateComparison = comparing && event.isTrusted;
+      announce(comparing ? 'Comparison open. Move the reveal slider to compare original and transformed Zara.' : 'Comparison closed.');
+    }
     if (action === 'replay') select(selected, { replay: true });
     if (action === 'sound') { soundEnabled = !soundEnabled; updateSoundButton(); if (soundEnabled) playResonance(selected); else audioContext?.suspend(); }
     if (action === 'unseal') select(forms.find(form => form.id === 'forbidden'));
@@ -296,13 +302,28 @@
       try { if (comparisonArt.hasPointerCapture(pointer.id)) comparisonArt.releasePointerCapture(pointer.id); } catch { /* Pointer capture may already have ended. */ }
     }
   }
-  function revealAt(clientX) {
+  function checkComparison(source) {
+    if (!window.SCDiscovery || !deliberateComparison || !source.isTrusted || busy || !comparing ||
+        selected.id === 'base' || selected.id === 'forbidden') return;
+    const images = [currentImage, $('.br-compare-base img')];
+    if (images.some(image => !image.complete || !image.naturalWidth)) return;
+    host.dispatchEvent(new CustomEvent('sc:interaction', {
+      bubbles:true, detail:{source, kind:'compare', form:selected.id}
+    }));
+  }
+  function revealAt(event) {
+    const clientX = event.clientX;
+    const prior = comparisonRange.value;
     const bounds = comparisonArt.getBoundingClientRect();
     if (!bounds.width) return;
     comparisonRange.value = String(Math.round(Math.max(0, Math.min(100, (clientX - bounds.left) / bounds.width * 100))));
     host.style.setProperty('--compare', `${comparisonRange.value}%`);
+    if (comparisonRange.value !== prior) checkComparison(event);
   }
-  comparisonRange.addEventListener('input', event => host.style.setProperty('--compare', `${event.target.value}%`));
+  comparisonRange.addEventListener('input', event => {
+    host.style.setProperty('--compare', `${event.target.value}%`);
+    checkComparison(event);
+  });
   comparisonArt.addEventListener('pointerdown', event => {
     if (!comparing || busy) return;
     if (!event.isPrimary || event.button !== 0) { endComparisonDrag(); return; }
@@ -323,11 +344,11 @@
       try { comparisonArt.setPointerCapture(event.pointerId); } catch { /* Browsers without capture still support dragging within the image. */ }
     }
     if (event.cancelable) event.preventDefault();
-    revealAt(event.clientX);
+    revealAt(event);
   });
   comparisonArt.addEventListener('pointerup', event => {
     if (comparisonDrag?.id !== event.pointerId) return;
-    if (comparisonDrag.active && comparing && !busy) revealAt(event.clientX);
+    if (comparisonDrag.active && comparing && !busy) revealAt(event);
     endComparisonDrag();
   });
   for (const event of ['pointercancel', 'lostpointercapture']) comparisonArt.addEventListener(event, endComparisonDrag);

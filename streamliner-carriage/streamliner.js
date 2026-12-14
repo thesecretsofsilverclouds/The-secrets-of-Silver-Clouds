@@ -316,7 +316,11 @@
     const done=(result)=>{
       if(destroyed)return;busy=false;scene.classList.remove('fitting','duct-open','installing');delete scene.dataset.crewPhase;
       if(result?.cancelled){render(state);syncLivingActivity();return;}
-      engine.completeRepair();syncLivingActivity();soundCue('success');$('shades-duty').textContent='Fitting checked. Small hands, steady work.';
+      const signed = engine.completeRepair();
+      if (signed.activeJob.completed && signed.storageStatus === 'available') {
+        window.dispatchEvent(new Event('sc:repair-signed'));
+      }
+      syncLivingActivity();soundCue('success');$('shades-duty').textContent='Fitting checked. Small hands, steady work.';
       if(kind==='window'&&motion)scene.classList.add('window-clearing');
       scene.classList.add(`${kind==='lighting'?'lighting':kind==='window'?'window':'chime'}-repaired`);
       const titles={lighting:'A little light, restored.',window:'There you are, London.',announcement:'One clear note. Next stop?'};

@@ -2,6 +2,7 @@
 # Jekyll matches these as path prefixes, so "tools" would also drop a future
 # tools.html, and this list replaces Jekyll's defaults, so they are repeated below.
 exclude:
+  - duskkin-hunt/
   # Internal: server code, working notes and build tools
   - worldstream-server
   - handoff

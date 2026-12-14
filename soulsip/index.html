@@ -3,6 +3,7 @@
 	<head>
 <link rel="canonical" href="https://thesecretsofsilverclouds.com/soulsip/">
 <meta name="description" content="Play Soul Sips, a game set in the world of The Secrets of Silver Clouds.">
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-22L5YERG1S"></script>
 <script>
@@ -17,7 +18,7 @@
 /* Soul Sip production Web runtime: the MEMFS feature-pack fetch route.
    See tools/phone_test/inject_web_runtime.py. No diagnostics in this block. */
 (function(){
-  var configuredAssetBase = "https://cdn.thesecretsofsilverclouds.co.uk/soulsip/20261213";
+  var configuredAssetBase = "https://cdn.thesecretsofsilverclouds.co.uk/soulsip/b2e86db96cd319f7";
   window.__soulSipAssetBase = String(configuredAssetBase || "").trim().replace(/\/+$/, "");
   window.__soulSipResolveAsset = function(path){
     var value = String(path || "");
@@ -108,7 +109,7 @@
 <!-- SOUL_SIP_WEB_RUNTIME_END -->
 <meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Soul Sip Web</title>
+		<title>Soul Sips · Sanctuary</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -183,8 +184,21 @@ html, body, #canvas {
 
 #status-progress {
 	bottom: 10%;
-	width: 50%;
+	width: min(56%,32rem);
+	height: 0.48rem;
+	accent-color: #ffc97b;
 	margin: 0 auto;
+}
+#status-retry {
+	display: block;
+	margin: 1rem auto 0;
+	font: inherit;
+	padding: 0.65rem 1.25rem;
+	border-radius: 0.4rem;
+	border: 1px solid #ffdfae;
+	color: #301625;
+	background: #ffdfae;
+	cursor: pointer;
 }
 
 #status-notice {
@@ -243,7 +257,37 @@ html, body, #canvas {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	</head>
+	<style>
+    #sip-orientation {display:none}
+    @media (orientation:portrait) and (max-aspect-ratio: 4/5) {
+      #sip-orientation {display:block;position:fixed;z-index:20;left:4vw;right:4vw;
+        top:calc(25vh - 14.1vw);transform:translateY(-50%);text-align:center;
+        color:#fff0d7;font:600 clamp(16px,4.8vw,24px)/1.4 system-ui,sans-serif;
+        pointer-events:none;text-shadow:0 2px 6px #080619}
+      #sip-orientation span {display:block;color:#dbbd85;font-size:.86em;font-weight:400}
+    }
+  </style><script>(()=>{const u=new URL(location.href);u.searchParams.set("v","pace-b2e86db96cd319f7");history.replaceState(history.state,"",u);})();</script><style>/* Leave the original splash and real byte-progress reporter intact. */
+#status-progress {
+  appearance: none;
+  width: min(52%, 25rem);
+  height: clamp(6px,1.1vh,10px);
+  bottom: 8%;
+  border-radius: 1rem;
+  border: 1px solid #edc289;
+  background: #130f29;
+  box-shadow: 0 0 0 4px #0b081bc9, 0 0 16px 3px #bb69ec66;
+  overflow: hidden;
+}
+#status-progress::-webkit-progress-bar { background: transparent }
+#status-progress::-webkit-progress-value {
+  border-radius: inherit;
+  background: linear-gradient(95deg,#a073e9,#ebb1dd 58%,#ffe9a9);
+}
+#status-progress::-moz-progress-bar {
+  background: linear-gradient(95deg,#a073e9,#ebb1dd 58%,#ffe9a9);
+}
+</style><script defer src="/js/world-registry.js"></script><script defer src="/js/world-notes.js"></script>
+</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -260,10 +304,129 @@ html, body, #canvas {
 			<div id="status-notice"></div>
 		</div>
 
-		<script>window.__soulSipOpeningExtraSizes = [20001480, 18987288, 20004076, 15899012, 10519680, 10698820, 13086860, 9586444, 5807188];</script>
-<script src="index.js"></script>
+		<script>window.__soulSipOpeningExtraSizes = [4803740,1865716,871220,237100,93688,1001000,885672,690160,2403092,4399284];</script>
+<script>window.__soulSipWorld=(function installWorldBridge() {
+  let owner = false, release, persistent, fs, idb;
+  let writes = Promise.resolve(), next = 0;
+  const results = new Map();
+  const key = 'sc.receipt.v1.';
+  function enqueue(fn) {
+    const job = writes.then(fn);
+    writes = job.catch(() => {});
+    return job;
+  }
+  function start(engine, options) {
+    return new Promise((resolve, reject) => {
+      if (!navigator.locks?.request) {
+        reject(new Error('Soul Sips needs a browser with Web Locks to protect your save. Use an up-to-date browser over HTTPS or localhost.'));
+        return;
+      }
+      navigator.locks.request('sc.godot.userfs', {ifAvailable:true}, async lock => {
+        if (!lock) {
+          reject(new Error('Soul Sips is open in another tab. Close that tab and try again here.'));
+          return;
+        }
+        const done = new Promise(r => { release = r; });
+        owner = true;
+        try {
+          await engine.startGame({...options, onExit(code) {
+            release();
+            options.onExit?.(code);
+          }});
+          resolve();
+          await done;
+          await writes;
+        } catch (error) {
+          reject(error);
+        } finally {
+          owner = false;
+        }
+      }).catch(reject);
+    });
+  }
+  // A restored page can have an engine in RAM from before another writer.
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+
+  function attach(godot, filesystem, db) {
+    persistent = godot;
+    fs = filesystem;
+    idb = db;
+    const sync = godot.sync.bind(godot);
+    // Include ALL normal Godot saves in the same queue. The stock wrapper
+    // immediately resolves concurrent requests without doing a second flush.
+    godot.sync = () => enqueue(sync);
+  }
+  function ready() {
+    return owner && persistent?.is_persistent() === 1;
+  }
+  function read(known, receipts) {
+    if (!ready()) return '';
+    try {
+      const ids = known.filter(id => localStorage.getItem('sc.discovery.v1.' + id) === '1');
+      const stale = known.some(id => localStorage.getItem(key + id) !== (receipts[id] || null));
+      return JSON.stringify({ids, stale});
+    } catch { return ''; }
+  }
+  function persistedBytes(path) {
+    // Use the very same connection the engine mounted. Read-only verification
+    // catches IDBFS treating two different writes with equal mtimes as equal.
+    return new Promise((resolve, reject) => {
+      const database = idb.dbs[fs.lookupPath(path).node.mount.mountpoint];
+      const tx = database.transaction([idb.DB_STORE_NAME], 'readonly');
+      const req = tx.objectStore(idb.DB_STORE_NAME).get(path);
+      tx.onabort = tx.onerror = () => reject(tx.error);
+      tx.oncomplete = () => resolve(req.result?.contents);
+    });
+  }
+  async function flush(path, expected) {
+    if (!ready() || !path.startsWith('/userfs/') || !path.endsWith('/soul_sip_web.json')) return false;
+    for (let pass = 0; pass < 2; pass++) {
+      if (pass) {
+        const t = Math.max(Date.now(), fs.stat(path).mtime.getTime()+1);
+        fs.utime(path, t, t);
+      }
+      if (await persistent.sync()) return false;
+      const stored = await persistedBytes(path);
+      // IDBFS preserves the heap view's signedness. Compare octets: the
+      // high-bit UTF-8 bytes in names and lore are the same in either view.
+      const saved = ArrayBuffer.isView(stored)
+        ? new Uint8Array(stored.buffer, stored.byteOffset, stored.byteLength)
+        : stored;
+      const bytes = fs.readFile(path);
+      if (saved && saved.length === bytes.length && bytes.every((v,i) => saved[i] === v)) {
+        const receipts = JSON.parse(new TextDecoder().decode(bytes)).world_discovery_receipts || {};
+        return Object.keys(expected).every(id => receipts[id] === expected[id]);
+      }
+    }
+    return false;
+  }
+  function confirm(path, known, receipts) {
+    const token = ++next;
+    // Explicit confirmations follow the engine's pending sync, never a
+    // second overlapping FS.syncfs. A later restore supersedes stale mirrors.
+    flush(path, receipts).then(ok => {
+      if (ok && token === next && ready()) {
+        try {
+          for (const id of known) {
+            if (receipts[id]) localStorage.setItem(key + id, receipts[id]);
+            else localStorage.removeItem(key + id);
+          }
+        } catch { /* Display hints can be repaired later from the saved ledger. */ }
+      }
+      if (results.has(token)) results.set(token, ok ? 1 : -1);
+    }).catch(() => { if (results.has(token)) results.set(token,-1); });
+    results.set(token, 0);
+    return token;
+  }
+  function status(token, abandon = false) {
+    const value = results.get(token) ?? -1;
+    if (abandon || value !== 0) results.delete(token);
+    return value;
+  }
+  return {start, attach, ready, read, confirm, status};
+})();</script><script src="index.js?v=b2e86db96cd319f7"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":198401928,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":82833776,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 if (window.__soulSipAssetBase) {
 	GODOT_CONFIG.executable = window.__soulSipResolveAsset('index');
 	GODOT_CONFIG.mainPack = window.__soulSipResolveAsset('index.pck');
@@ -320,6 +483,22 @@ const engine = new Engine(GODOT_CONFIG);
 			setStatusNotice('An unknown error occurred.');
 		}
 		statusOverlay.dataset.failed = '';
+		if (location.protocol !== 'file:') {
+			const retry = document.createElement('button');
+			retry.id = 'status-retry';
+			retry.textContent = 'Try again';
+			retry.onclick = () => location.reload();
+			statusNotice.appendChild(retry);
+    const back = document.createElement('a');
+    back.textContent = 'Back to reading';
+    back.href = '/read-play/';
+    back.style.cssText = 'display:block;margin:16px auto;color:#ffe2a8;text-decoration:underline';
+    if (document.referrer) {
+      const previous = new URL(document.referrer);
+      if (previous.origin === location.origin && !previous.pathname.startsWith('/soulsip/')) back.href = previous.href;
+    }
+    statusNotice.appendChild(back);
+		}
 		setStatusMode('notice');
 		initializing = false;
 	}
@@ -363,15 +542,16 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
+		window.__soulSipWorld.start(engine, {
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
 					const label = document.getElementById('soulsip-boot-progress');
 					const percent = Math.min(100, Math.floor(current * 100 / total));
-					const text = percent === 100 ? 'Opening the tavern…' : `Downloading Soul Sip · ${percent}%`;
-					if (label.textContent !== text) label.textContent = text;
+					const text = percent === 100 ? 'Opening the tavern…' :
+						`Loading Soul Sips · ${percent}% · ${Math.floor(current / 1e6)} of ${Math.ceil(total / 1e6)} MB`;
+					if (label && label.textContent !== text) label.textContent = text;
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
@@ -445,7 +625,7 @@ const engine = new Engine(GODOT_CONFIG);
        attribute it is told to watch. */
     var status = document.getElementById("status");
     function gone(){
-      if (!status || !status.isConnected) return true;
+      if (!status || !status.isConnected || status.hasAttribute('data-failed')) return true;
       var cs = window.getComputedStyle(status);
       return cs.visibility === "hidden" || cs.display === "none";
     }
@@ -462,6 +642,6 @@ const engine = new Engine(GODOT_CONFIG);
   start();
 })();
 </script>
-</body>
+<div id="sip-orientation" role="note">Turn your device sideways<span>Landscape makes the cards easier to read.</span></div></body>
 </html>
 

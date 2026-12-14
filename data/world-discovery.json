@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "features": { "links": true, "notices": true, "grants": true },
+  "records": [
+    {
+      "id": "codex.new-big-ben",
+      "title": "New Big Ben",
+      "kind": "article",
+      "path": "/new-big-ben",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "observatory_secret",
+        "kind": "fragment",
+        "key": "new_big_ben",
+        "question": "What do the bells look like when they ring?"
+      }
+    },
+    {
+      "id": "codex.road-sprites",
+      "title": "Road Sprites",
+      "kind": "article",
+      "path": "/road-sprites",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "road_sprite_gang",
+        "kind": "enemy",
+        "key": "road_sprites",
+        "question": "What can Road Sprites fix?"
+      }
+    },
+    {
+      "id": "codex.lintels",
+      "title": "Lintels",
+      "kind": "article",
+      "path": "/lintels",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "lintel_roofline",
+        "kind": "enemy",
+        "key": "corrupted_lintel",
+        "question": "What do Lintels eat?"
+      },
+      "revisit": {
+        "tile": "won_beards",
+        "kind": "fragment",
+        "key": "cloudian_lintels",
+        "question": "What do Lintels eat?",
+        "after": []
+      }
+    },
+    {
+      "id": "carriage.first-repair",
+      "title": "First Streamliner repair",
+      "kind": "repair",
+      "path": "/streamliner-carriage/",
+      "aliases": [],
+      "credits": 2
+    },
+    {
+      "id": "bluehaven.clockwork",
+      "kind": "completion",
+      "title": "Bluehaven · Clockwork Mercy",
+      "requires": [
+        "codex.new-big-ben",
+        "codex.road-sprites",
+        "codex.lintels",
+        "carriage.first-repair"
+      ],
+      "credits": 1,
+      "battle_card": "clockwork_mercy",
+      "collectible": "Clockwork Mercy"
+    },
+    {
+      "id": "codex.soul-sips",
+      "title": "Soul Sips",
+      "kind": "article",
+      "path": "/soul-sips",
+      "aliases": [],
+      "credits": 1
+    },
+    {
+      "id": "sanctuary.first-taste",
+      "kind": "taste",
+      "title": "A feeling in a glass",
+      "path": "/sanctuary-in-the-sky",
+      "aliases": [],
+      "credits": 2
+    },
+    {
+      "id": "codex.iron-bloom-behemoth",
+      "title": "Iron Bloom Behemoth",
+      "kind": "article",
+      "path": "/iron-bloom-behemoth",
+      "aliases": [],
+      "credits": 1,
+      "hunt": {
+        "form": "iron_bloom",
+        "question": "What happens when a spell hits that hide?"
+      }
+    },
+    {
+      "id": "resonance.iron-bloom",
+      "kind": "compare",
+      "form": "ironbloom",
+      "title": "Iron Bloom comparison",
+      "path": "/zara",
+      "aliases": [
+        "/duskkin"
+      ],
+      "credits": 2
+    },
+    {
+      "id": "codex.prowlers",
+      "title": "Prowlers",
+      "kind": "article",
+      "path": "/prowlers",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "dusk_prowler_bond",
+        "kind": "fragment",
+        "key": "prowler_bond",
+        "question": "How do Prowlers hide their companions?",
+        "after": [
+          "yukon_file"
+        ]
+      }
+    },
+    {
+      "id": "study.prowler-wings",
+      "kind": "study",
+      "path": "/prowlers",
+      "aliases": [],
+      "requires": [
+        "codex.prowlers"
+      ],
+      "title": "Under a Prowler’s wings",
+      "credits": 1
+    },
+    {
+      "id": "wings.guard",
+      "kind": "completion",
+      "title": "Prowler · Winged Guard",
+      "credits": 1,
+      "bar_card": "technique_prowler_guard",
+      "collectible": "Prowler · Winged Guard",
+      "gate": "Requires Prowler Shrine, The Yukon File and the usual technique unlock.",
+      "requires_notes": [
+        "prowler_bond",
+        "yukon_file"
+      ],
+      "requires": [
+        "codex.prowlers",
+        "study.prowler-wings"
+      ]
+    },
+    {
+      "id": "codex.onari",
+      "title": "Onari",
+      "kind": "article",
+      "path": "/onari",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "yal_lore",
+        "kind": "fragment",
+        "key": "yaluma_folds",
+        "question": "Why three forms?",
+        "after": [
+          "onari_three_forms"
+        ]
+      }
+    },
+    {
+      "id": "codex.the-church",
+      "title": "The Church",
+      "kind": "article",
+      "path": "/the-church",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "church_founding",
+        "kind": "fragment",
+        "key": "order_founding",
+        "question": "Why are some Sanctuary doors closed to the bar’s guests?"
+      }
+    },
+    {
+      "id": "codex.stormcleaver",
+      "title": "Stormcleaver",
+      "kind": "article",
+      "path": "/stormcleaver",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "rag_lore",
+        "kind": "fragment",
+        "key": "ragnorir_trials",
+        "question": "What can Lad’s rain do for a wounded companion?"
+      }
+    },
+    {
+      "id": "codex.kartel-hammond",
+      "title": "Kartel Hammond",
+      "kind": "article",
+      "path": "/kartel-hammond",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "ru_secret",
+        "kind": "fragment",
+        "key": "ruins_sealed",
+        "question": "What does Kartel keep in his rooms?"
+      }
+    },
+    {
+      "id": "codex.fate",
+      "title": "Fate",
+      "kind": "article",
+      "path": "/fate",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "cra_song",
+        "kind": "fragment",
+        "key": "cradle_song",
+        "question": "What were Fate’s gifts meant to do?"
+      }
+    },
+    {
+      "id": "codex.rune-rider",
+      "title": "Rune Rider",
+      "kind": "article",
+      "path": "/rune-rider",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "bra_gearsong",
+        "kind": "fragment",
+        "key": "brass_gearsong",
+        "question": "How small can a Rune Rider fold?"
+      }
+    },
+    {
+      "id": "codex.duskkin-shadow-beasts",
+      "title": "Duskkin Shadow Beasts",
+      "kind": "article",
+      "path": "/duskkin-shadow-beasts",
+      "aliases": [],
+      "credits": 1,
+      "explore": {
+        "tile": "dusk_whiskerz",
+        "kind": "enemy",
+        "key": "duskkin_shadow_beast",
+        "question": "What ties a Shadow Beast’s life to its partner?"
+      }
+    }
+  ],
+  "chains": [
+    {
+      "id": "crew",
+      "title": "The smallest crew in London",
+      "requires": [
+        "codex.road-sprites",
+        "carriage.first-repair"
+      ]
+    },
+    {
+      "id": "mixer",
+      "title": "A feeling in a glass",
+      "requires": [
+        "codex.soul-sips",
+        "sanctuary.first-taste"
+      ],
+      "leads": {
+        "codex.soul-sips": "How does an emotion taste?",
+        "sanctuary.first-taste": "Mix a feeling at Sanctuary and take a sip"
+      },
+      "complete": "You’ve tasted a feeling of your own. Who would you serve it to?"
+    },
+    {
+      "id": "iron",
+      "title": "Iron Bloom",
+      "requires": [
+        "codex.iron-bloom-behemoth",
+        "resonance.iron-bloom"
+      ],
+      "leads": {
+        "codex.iron-bloom-behemoth": "Meet the creature behind the armour",
+        "resonance.iron-bloom": "Compare Iron Bloom with Zara’s original form"
+      },
+      "complete": "You’ve seen the hide on the Behemoth and the plating on Zara."
+    },
+    {
+      "id": "wings",
+      "title": "Under a Prowler’s wings",
+      "requires": [
+        "codex.prowlers",
+        "study.prowler-wings"
+      ],
+      "leads": {
+        "codex.prowlers": "Meet the Prowlers",
+        "study.prowler-wings": "Study the wings in the Prowler gallery"
+      },
+      "complete": "You’ve seen how a Prowler can hide a whole group."
+    }
+  ]
+}

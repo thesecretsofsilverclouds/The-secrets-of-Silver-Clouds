@@ -532,7 +532,7 @@ const loreEntries = [
     "id": "road-sprites",
     "name": "Road Sprites",
     "type": "creature",
-    "image": "images/codex-refresh/road-sprites-orange-thumb.webp",
+    "image": "images/codex-refresh/road-sprites-streamliner-thumb.webp",
     "summary": "Road Sprites are London's small urban scavengers, dressed in reclaimed scraps and skilled with machinery. Their mischief can send a market relic spinning out of control, but their knowledge of the city's discarded treasures also makes them a useful repair crew.",
     "description": "A road sprite’s outfit is a collection of reclaimed odds and ends, and its best workshop is the city itself. Skin textured like weathered street posters helps it blend into graffiti-covered walls. These quick little scavengers understand machines, shortcuts and the useful things everyone else overlooks. That makes them valuable neighbours, provided their enthusiasm does not knock a dangerous relic off a market stall.\n\nWhen exactly that happens, Yukon turns the culprits into a repair crew. They dart through the crowd to gather the strange components Whisper needs, trading aimless mischief for a job that matters. In London, the creatures making a mess may also know how to put it right.",
     "abilities": [
@@ -1000,8 +1000,8 @@ const loreEntries = [
     "name": "New Big Ben",
     "type": "location",
     "image": "images/codex-refresh/new-big-ben-thumb.webp",
-    "summary": "New Big Ben is London's magical replacement for the clock tower destroyed in Shonen's battle with Jedia. Its enchanted gears keep time while the bells send visible arcs of music across Parliament Square, giving the rebuilt city a familiar voice with unfamiliar power.",
-    "description": "When the new Big Ben strikes, you can see the notes. Shimmering arcs move through Parliament Square as the tower’s magical alloy and silver filigree catch the light. Within, pendulums and gears keep time in rhythm with the earth.\n\nThe beauty has an older wound beneath it. The original tower fell in the duel between Shonen and Jedia; its replacement belongs to a London that rebuilds around extraordinary violence. It can announce a festival with eight familiar chimes and still leave a newcomer wondering what power could have levelled the first one.",
+    "summary": "After the Merging, humans went to war with their new magical neighbours. The fighting cost London its old clock tower. When peace returned, the two sides rebuilt Big Ben together. Now you can stand in Parliament Square and see the bells ring.",
+    "description": "When New Big Ben strikes, each note draws a shimmering arc through the air. Eight chimes mark the start of the Celestial Veil Festival. You can count them by sight.\n\nThe original tower fell in the duel between Shonen and Jedia. In the new one, human engineering and magic keep the same time. Silver filigree catches the light of the glowing spire. Behind the clock face, gears and pendulums move in rhythm with the earth.",
     "relatedEntries": [
       "shonen-kartia",
       "jedia",
@@ -1018,7 +1018,7 @@ const loreEntries = [
       "P02743",
       "P02783"
     ],
-    "coverage": "manuscript"
+    "coverage": "manuscript and supplements"
   },
   {
     "id": "akri",

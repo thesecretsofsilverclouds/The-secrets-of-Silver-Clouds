@@ -185,6 +185,8 @@
   }
 
   function showEmpty(message = '') {
+    const journal = get('sc-journal');
+    if (journal) empty.before(journal);
     displayedGift = null;
     closeRename();
     renameButton.hidden = true;
@@ -251,6 +253,8 @@
     empty.hidden = true;
     notice.hidden = true;
     saved.hidden = false;
+    const journal = get('sc-journal');
+    if (journal) saved.after(journal);
   }
 
   renderSavedGift();
