@@ -1,0 +1,103 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --ink: #090c1c;
+  --gold: #f6d498;
+  --aqua: #86e9ed;
+  --edge: #f7cf8736;
+}
+body {
+  margin: 0;
+  color: #d4d8ed;
+  background: radial-gradient(ellipse at 8% 48%, #19203966, transparent 50%), var(--ink);
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+}
+.wrap { width: min(89%, 1180px); margin-inline: auto }
+a { color: inherit; text-underline-offset: .25em }
+a:hover { color: var(--gold) }
+a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 5px }
+header { background: #080b19; border-bottom: 1px solid var(--edge) }
+nav, footer { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); font-size: .89em }
+nav { min-height: 76px }
+nav a { text-decoration: none }
+.brand { display: grid; margin-right: auto; color: #fff3df; font: 21px/1.18 Georgia, serif; letter-spacing: .04em; text-transform: uppercase }
+.brand small { text-align: center; letter-spacing: .38em; font: 10px/1.4 "Segoe UI", sans-serif; color: var(--gold) }
+.bar { position: relative; overflow: hidden; background: var(--ink); border-bottom: 1px solid var(--edge) }
+.welcome { position: relative; min-height: 510px; min-height: clamp(500px, 43vw, 575px); display: flex; align-items: center }
+.display { position: absolute; width: 75%; left: 37%; top: 0; height: 100%; isolation: isolate }
+.display img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+.display::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, var(--ink), transparent 33%, transparent 91%, var(--ink)),
+              linear-gradient(0deg, #090c1c80, transparent 20%);
+}
+.display .front, .display .back {
+  z-index: 2; width: auto; height: 51%; border-radius: 7%;
+  box-shadow: 0 12px 32px #09011bdb, 0 0 18px #ffce8080;
+  top: 17%; left: 33%; transform: rotate(-13deg);
+}
+.display .front { height: 55%; left: 49%; top: 12%; transform: rotate(11deg); box-shadow: 0 18px 34px #10051acc, 0 0 25px #ffcb70ab }
+.display::after {
+  content: ""; position: absolute; z-index: 1; top: 75%; left: 31%; width: 41%; height: 5%;
+  border: 2px solid #fff7bb; border-radius: 50%; background: #f19ff366;
+  box-shadow: 0 0 12px #ffe690, 0 0 34px 8px #dc74f0, inset 0 0 17px #ffce8a;
+}
+.invitation { position: relative; width: 46%; padding: 54px 0 }
+h1, h2 { margin: 0; font: 400 clamp(34px, 3.4vw, 48px)/1.09 Georgia, serif; letter-spacing: -.035em; color: #fff2dd; text-wrap: balance }
+h1 { font-size: clamp(70px, 8vw, 110px); letter-spacing: -.055em; text-shadow: 0 2px 30px #db84583d }
+.kicker { display: flex; align-items: center; gap: 13px; margin: 0 0 15px; color: var(--aqua); font: 600 13px/1.5 "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .18em }
+.kicker::before { content: "✦"; font-size: 18px; color: var(--gold) }
+p { margin: 1em 0 }
+.invitation p { max-width: 41ch }
+.invitation h1 + p { font: 24px/1.36 Georgia, serif; margin: 15px 0; color: #fff4e4; max-width: 34ch }
+.play {
+  display: inline-flex; align-items: center; gap: 28px; min-height: 54px; padding: 9px 24px; margin-top: .6em;
+  background: linear-gradient(#ffe9b7,#edbd75); color: #201328; border-radius: 7px; text-decoration: none;
+  box-shadow: 0 5px 25px #ecad4f1c, inset 0 0 0 1px #ffe6bb; font-weight: 700;
+}
+.play span { font: 25px Georgia, serif }
+.play:hover { color: #120518; background: #fff0bf }
+.small, figcaption, footer { font-size: 14px; color: #b5bbd2 }
+.small { margin: .8em 0 0 }
+.lesson section { display: grid; grid-template-columns: 1fr 1.21fr; gap: 6%; align-items: center; padding: clamp(55px, 6vw, 84px) 0; border-bottom: 1px solid var(--edge) }
+.lesson section:nth-child(even) { grid-template-columns: 1.21fr 1fr }
+.lesson section:nth-child(even) figure { grid-area: 1 / 1 }
+strong { color: #fff3e1; font-weight: 600 }
+.tip { padding-left: 1em; border-left: 2px solid #c59d67; margin: 1.4em 0 0; font-size: .95em }
+.tip strong, figcaption a { color: var(--gold) }
+figure { margin: 0; min-width: 0 }
+figure > a { display: block }
+figure img { width: 100%; height: auto; display: block; border: 1px solid #ac824c; border-radius: 10px; box-shadow: 0 16px 48px #02031191 }
+figcaption { margin-top: .85em; text-align: center }
+.closing { padding: 72px 0 48px; text-align: center; background: radial-gradient(ellipse closest-side, #3d204e55, transparent) }
+.closing p { max-width: 57ch; margin: 20px auto; font-size: .93em }
+.closing h2 { margin-bottom: 15px }
+footer { justify-content: center; flex-wrap: wrap; border-top: 1px solid var(--edge); padding: 32px 0 48px }
+@media (max-width: 940px) {
+  .lesson { max-width: 680px }
+  .lesson section, .lesson section:nth-child(even) { grid-template-columns: 1fr; gap: 26px }
+  .lesson section:nth-child(even) figure { grid-area: auto }
+  .display .back { left: 29%; height: 44%; top: 23% }
+  .display .front { height: 49%; top: 18% }
+  .invitation { width: 49% }
+}
+@media (max-width: 720px) {
+  nav { min-height: 63px; gap: 16px; font-size: 14px }
+  .brand { font-size: clamp(13px, 3.9vw, 19px) }
+  .brand small { font-size: 8px }
+  .welcome { display: block }
+  .display { position: relative; left: -6.25%; width: 112.5%; height: clamp(215px, 68vw, 360px) }
+  .display::before { background: linear-gradient(0deg, var(--ink), transparent 22%) }
+  .display .back { left: 31%; height: 50%; top: 15% }
+  .display .front { height: 55%; top: 10% }
+  .display::after { left: 28%; width: 44% }
+  .invitation { width: 100%; padding: 0 0 40px; text-align: center }
+  .invitation .kicker { justify-content: center; font-size: 12px; margin-bottom: 6px }
+  .invitation .kicker::after { content: "✦"; color: var(--gold); font-size: 18px }
+  .invitation h1 + p { font-size: 21px }
+  .invitation p, .invitation h1 + p { margin-inline: auto }
+  h1 { font-size: clamp(58px, 16vw, 76px) }
+  .lesson section, .closing { padding: 42px 0 }
+  footer { flex-direction: column; gap: 16px }
+}
+@media (max-width: 355px) { nav { gap: 10px; font-size: 13px } }
