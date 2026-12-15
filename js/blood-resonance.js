@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const forms = [
-    { id: 'base', name: 'Duskkin', title: 'The hunter within', source: 'Baseline · no blood sample', color: '#ef5267', rgb: '239, 82, 103', effect: 'blood', role: 'Instinct. Steel. Restraint.', summary: 'Before the blood changes her, Zara is already a predator. Black armour, a crimson core, and a shadow companion at her side.', traits: ['Blood circuitry', 'Hunter instinct', 'Shadow bond'], companion: 'Shadow companion', lore: 'Sanguine forging turns mythical blood into energy. Each hunt can change the armour, the abilities, and the shape of the hunter. The first choice is what to let in.', best: 'The beginning of every hunt.' },
+    { id: 'base', name: 'Duskkin', title: 'The hunter within', source: 'Baseline · no blood sample', color: '#ef5267', rgb: '239, 82, 103', effect: 'blood', role: 'Instinct. Steel. Restraint.', summary: 'Before the blood changes her, Zara is already a predator. Blood pulses through her black armour and lights the crimson core.', traits: ['Blood circuitry', 'Hunter instinct', 'Shadow bond'], companion: 'Shadow companion', lore: 'Sanguine forging turns mythical blood into energy. Each hunt can change the armour, the abilities, and the shape of the hunter. The first choice is what to let in.', best: 'The beginning of every hunt.' },
     { id: 'phoenix', name: 'Phoenix', title: 'Rise in fire', source: 'Phoenix blood', color: '#ffb553', rgb: '255, 181, 83', effect: 'fire', role: 'Aerial burst · fire pressure', summary: 'The core ignites. Wings of living flame unfold, turning the hunter into a storm of embers.', traits: ['Flame wings', 'Ember surge', 'Burning assault'], companion: 'Ember wolf', lore: 'In this manifestation, phoenix essence races through the armour channels as molten light. Zara and her companion burn with the same resonance; the whole hunt takes on the colour of fire.', best: 'Taking the fight into the air.' },
     { id: 'mistwraith', name: 'Mistwraith', title: 'Become the unseen', source: 'Mistwraith Stag blood', color: '#d7e8f4', rgb: '215, 232, 244', effect: 'mist', role: 'Evasion · spectral pursuit', summary: 'Edges unravel into silver mist. The hunter slips between shadows, with a spectral wolf following her trail.', traits: ['Spectral veil', 'Mist step', 'Silent pursuit'], companion: 'Spectral wolf', lore: 'Mistwraith Stags move between tangible and spectral states. Their resonance is imagined here as a veil across Zara’s armour: luminous, elusive, and almost impossible to hold in sight.', best: 'Leaving nothing for an enemy to strike.' },
     { id: 'ironbloom', name: 'Iron Bloom', title: 'Stand unbroken', source: 'Iron Bloom Behemoth blood', color: '#74acff', rgb: '116, 172, 255', effect: 'storm', role: 'Resilience · armoured force', summary: 'Electric blue floods the circuitry. Dense metallic armour turns every step into a declaration of strength.', traits: ['Metallic hide', 'Dense armour', 'Power surge'], companion: 'Armoured storm wolf', lore: 'The Iron Bloom Behemoth’s blood carries resilience. Duskkin hunters can take on a metallic sheen and formidable strength; here that inheritance becomes blue-lit plating and a companion forged for the same pressure.', best: 'Holding ground when the hunt hits back.' },
@@ -10,7 +10,7 @@
     { id: 'kraken', name: 'Baby Kraken', title: 'Reach into the abyss', source: 'Baby Kraken blood', color: '#65d7ff', rgb: '101, 215, 255', effect: 'water', role: 'Extended reach · crowd control', summary: 'Luminous tendrils unfurl behind Zara. Even a young kraken lends the hunter a reach no blade can match.', traits: ['Abyssal tendrils', 'Aquatic surge', 'Extended reach'], companion: 'Abyssal wolf', lore: 'A small sample, an enormous change. This form imagines young kraken essence as fluid appendages woven through the armour, with sea-blue light running through hunter and companion alike.', best: 'Turning a crowded battlefield into her territory.' },
     { id: 'dragon', name: 'Dragon', title: 'Bring the inferno', source: 'Dragon blood', color: '#ff7153', rgb: '255, 113, 83', effect: 'fire', role: 'Destructive force · overwhelming pressure', summary: 'Scale armour fractures with molten light. Draconic wings rise as the companion takes on an infernal silhouette.', traits: ['Dragon wings', 'Scale armour', 'Infernal force'], companion: 'Infernal drake-wolf', lore: 'Dragon essence is imagined as power barely contained: ember-red fissures, predatory wings, and a companion that looks born from the same furnace.', best: 'Making the enemy feel the weight of the hunt.' },
     { id: 'waternymph', name: 'Water Nymph', title: 'Move like the tide', source: 'Water Nymph blood', color: '#99ecf2', rgb: '153, 236, 242', effect: 'water', role: 'Fluid movement · water shaping', summary: 'Cool blue sweeps across the armour. Flowing water coils around Zara and a luminous, tide-marked wolf.', traits: ['Flowing guard', 'Water shaping', 'Tidal movement'], companion: 'Tide wolf', lore: 'Where kraken resonance reaches outward, this manifestation flows. Water nymph essence gives the armour a liquid rhythm, carrying Zara and her companion through a moonlit surge.', best: 'Flowing through a fight instead of meeting it head-on.' },
-    { id: 'forbidden', name: 'Human Blood', title: 'The price of hunger', source: 'Forbidden human blood', color: '#ff3c60', rgb: '255, 60, 96', effect: 'unstable', role: 'Forbidden · addiction, not power', summary: 'The sacred law is broken. This is a portrait of bloodlust taking control, not another upgrade for the hunter.', traits: ['Broken restraint', 'Blood addiction', 'Unstable state'], companion: 'The shadow of bloodlust', lore: '“Mythical creature blood grants great power… Human blood comes with addiction.” Zara’s history makes that distinction personal. The Duskkin prohibit feeding on humans; this archive visualises the cost of losing that restraint.', best: 'An archive of what Zara fights to overcome.' }
+    { id: 'forbidden', name: 'Human Blood', title: 'The price of hunger', source: 'Forbidden human blood', color: '#ff3c60', rgb: '255, 60, 96', effect: 'unstable', role: 'Forbidden · addiction, not power', summary: 'The sacred law is broken. This is a portrait of bloodlust taking control, not another upgrade for the hunter.', traits: ['Broken restraint', 'Blood addiction', 'Unstable state'], companion: 'The shadow of bloodlust', lore: '“Mythical creature blood grants great power… Human blood comes with addiction.” The Duskkin forbid feeding on humans. This study imagines the danger behind that law.', best: 'A study of the Duskkin prohibition.' }
   ];
   const asset = (kind, id) => `/images/blood-resonance/${kind}-${id}.webp`;
   const icon = (name) => ({ shuffle: '↝', compare: '◧', sound: '♪', share: '↗', replay: '⟳', reset: '◇', close: '×' }[name] || '');
@@ -48,7 +48,7 @@
       <div class="br-viewer">
         <div class="br-stage" data-effect="blood" role="group" aria-label="Zara transformation artwork">
           <div class="br-art">
-            <img class="br-art-current" src="${asset('form', 'base')}" width="1200" height="1800" alt="Zara in black Duskkin armour with a crimson core beside her shadow wolf, in a moonlit gothic city." loading="lazy" decoding="async" draggable="false">
+            <img class="br-art-current" src="${asset('form', 'base')}" width="1200" height="1800" alt="Zara in black Duskkin armour with a glowing crimson core." loading="lazy" decoding="async" draggable="false">
             <img class="br-art-next" src="${asset('form', 'base')}" width="1200" height="1800" alt="" aria-hidden="true" draggable="false">
             <div class="br-compare-base" hidden><img src="${asset('form', 'base')}" width="1200" height="1800" alt="Original Duskkin form for comparison." loading="lazy" decoding="async" draggable="false"></div>
             <div class="br-compare-line" hidden></div>
@@ -57,7 +57,7 @@
           <div class="br-particles" aria-hidden="true">${Array.from({length:16}, (_, i) => `<i style="--i:${i};--x:${(i * 29 + 7) % 100}%;--delay:${-(i * 0.7)}s;--duration:${5 + i % 6}s"></i>`).join('')}</div>
           <div class="br-resonance-fx" aria-hidden="true"><div class="br-energy-thread"></div><div class="br-core-ring"></div><div class="br-scan"></div></div>
           <div class="br-stage-top"><span class="br-live-label"><i></i> HUNTER LINK ACTIVE</span><span class="br-stage-index">FORM 00 / 08</span></div>
-          <div class="br-stage-bottom"><p class="br-stage-kicker">ZARA + SHADOW COMPANION</p><p class="br-stage-title">The hunter within</p><p class="br-stage-prompt">Choose a vial to awaken a new form</p></div>
+          <div class="br-stage-bottom"><p class="br-stage-kicker">ZARA · DUSKKIN HUNTER</p><p class="br-stage-title">The hunter within</p><p class="br-stage-prompt">Choose a vial to awaken a new form</p></div>
           <div class="br-loading" role="status" hidden>Drawing essence…</div>
           <div class="br-compare-labels" hidden><span>ORIGINAL</span><span class="br-compare-form">SELECTED FORM</span></div>
         </div>
@@ -98,7 +98,7 @@
   let discovered = new Set();
   try { discovered = new Set(JSON.parse(localStorage.getItem('sc-blood-resonance-discovered') || '[]').filter(id => forms.some(f => f.id === id && id !== 'base'))); } catch { /* Storage is optional. */ }
   const cache = new Map();
-  const artDescription = form => form.id === 'forbidden' ? 'Zara consumed by forbidden human bloodlust in red, fractured armour. A depiction of addiction, not power.' : `Zara’s ${form.name} manifestation with ${form.companion.toLowerCase()}, in a moonlit gothic city. ${form.summary}`;
+  const artDescription = form => form.id === 'base' ? 'Zara in black Duskkin armour with a glowing crimson core.' : form.id === 'forbidden' ? 'Zara consumed by forbidden human bloodlust in red, fractured armour. A depiction of addiction, not power.' : `Zara’s ${form.name} manifestation with ${form.companion.toLowerCase()}, in a moonlit gothic city. ${form.summary}`;
   const stableStatus = () => selected.id === 'base' ? 'Awaiting blood sample' : selected.id === 'forbidden' ? 'Archive open · human blood is forbidden' : `Resonance stable · ${selected.name}`;
   function setBusy(value) {
     busy = value;
@@ -165,7 +165,8 @@
     $('.br-summary').textContent = form.summary;
     $('.br-traits').replaceChildren(...form.traits.map(trait => { const item = document.createElement('span'); item.textContent = trait; return item; }));
     $('.br-companion-name').textContent = form.companion;
-    $('.br-companion').hidden = form.id === 'forbidden';
+    $('.br-companion').hidden = form.id === 'forbidden' || form.id === 'base';
+    $('.br-stage-kicker').textContent = form.id === 'base' || form.id === 'forbidden' ? 'ZARA · DUSKKIN HUNTER' : 'ZARA + KOBU';
     $('.br-lore-copy').textContent = form.lore;
     $('.br-best').textContent = form.best;
     $('.br-stage-title').textContent = form.title;

@@ -312,25 +312,42 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "@id": "https://thesecretsofsilverclouds.com/enchanted-ink#webpage",
   "name": "Enchanted Ink | The Secrets of Silver Clouds",
   "url": "https://thesecretsofsilverclouds.com/enchanted-ink",
   "inLanguage": "en-GB",
   "isPartOf": {
     "@type": "WebSite",
+    "@id": "https://thesecretsofsilverclouds.com/#website",
     "name": "The Secrets of Silver Clouds",
     "url": "https://thesecretsofsilverclouds.com/"
   },
   "about": {
     "@type": "Book",
+    "@id": "https://thesecretsofsilverclouds.com/#book",
     "name": "The Secrets of Silver Clouds",
     "author": {
       "@type": "Person",
+      "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver",
       "name": "Silent Silver"
     }
   },
-  "description": "The only moving tattoo parlour in the universe, where beings from across realms seek living art etched in magic and starlight"
+  "description": "The only moving tattoo parlour in the universe, where beings from across realms seek living art etched in magic and starlight",
+  "image": "https://thesecretsofsilverclouds.com/images/codex-refresh/enchanted-ink.webp",
+  "mainEntity": {
+    "@type": "Thing",
+    "name": "Enchanted Ink",
+    "subjectOf": {
+      "@type": "CreativeWork",
+      "@id": "https://thesecretsofsilverclouds.com/partners/#silver-clouds-universe",
+      "name": "The Secrets of Silver Clouds",
+      "creator": {
+        "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver"
+      }
+    }
+  }
 }
-    </script>
+</script>
     <link rel="stylesheet" href="/css/lore-shell.css">
     <script src="/js/lore-shell.js?v=20261106" defer></script>
 </head>
@@ -356,6 +373,12 @@
         <section class="lore-section">
             <h2>Summary</h2>
             <p>Enchanted Ink is London's parlour for living tattoos, attracting clients from across the realms. Its magical designs move with their wearers, from the <a href="/demons-legion" class="codex-link">Demon's Legion</a>'s shifting patterns to <a href="/rose" class="codex-link">Rose</a>'s blooming flowers, turning skin into art that never quite stands still.</p>
+        </section>
+
+        <section class="lore-section" id="in-the-world">
+            <h2>Before you roll up your sleeve</h2>
+            <p>The first problem with choosing a tattoo at Enchanted Ink is that the design you liked a moment ago has gone and changed on you. Give it a minute. The petals will open again.</p>
+            <p>Some customers come all the way from the <a href="/onari" class="codex-link">Onari</a> groves for a piece of living nature. A <a href="/duskkin" class="codex-link">Duskkin</a> visitor might be drawn to a shape that moves in shadow. If you’re wondering what it’s like to wear your feelings where everybody can see them, watch the flowers on <a href="/rose" class="codex-link">Rose’s</a> arms when she’s trying to keep a straight face.</p>
         </section>
     
         <section class="lore-section">
@@ -404,7 +427,8 @@
             <p style="color: #8ab4d4; font-size: 0.95rem; margin-bottom: 1rem;">Discover where your allegiance lies in the world of Silver Clouds.</p>
             <a href="/faction-quiz" style="display: inline-block; padding: 0.8rem 2rem; background: rgba(15, 76, 117, 0.15); border: 1px solid rgba(50, 130, 184, 0.3); color: #3282b8; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.3s ease;">Take the Faction Assessment</a>
         </section>
-    </main>
+    <p class="world-guide-link" style="text-align:center;margin:2rem auto"><a href="/world-guide/#legion" style="color:#92e5f8;text-underline-offset:4px">World Guide · The Demon’s Legion, on stage and off</a></p>
+</main>
 
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">×</span>

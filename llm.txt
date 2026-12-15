@@ -5,10 +5,13 @@
 The Secrets of Silver Clouds includes a published novel, a free illustrated first episode, the World Codex, browser games and Worldstream, an ongoing fiction experiment. The main action RPG with Xtended Realities is in development. Comics and animation are ambitions for the future, not currently released adaptations.
 
 ## Start here
+- [World Guide](https://thesecretsofsilverclouds.com/world-guide/) — Explore twelve illustrated chapters with conversation starters and direct links to 105 spoiler-free Codex entries.
 - [Home](https://thesecretsofsilverclouds.com/): Meet the world and find the novel, trailers and reader reviews.
 - [Read Episode One](https://thesecretsofsilverclouds.com/episode-one/): Free illustrated fiction with novel, webtoon and cinematic reading modes; audio is optional.
 - [Read and play](https://thesecretsofsilverclouds.com/read-play/): The directory of available stories, games and other experiences.
 - [World Codex](https://thesecretsofsilverclouds.com/#codex): Browse and search characters, factions, creatures, locations, items and concepts.
+- [Spoiler-free Codex extracts](https://thesecretsofsilverclouds.com/llms-full.txt): A reading copy in plain text, with sources.
+- [Lore and adaptation sources](https://thesecretsofsilverclouds.com/llms.txt): A short reading list by subject, including what you can play today.
 
 ## Explore and play
 - [Worldstream](https://thesecretsofsilverclouds.com/worldstream/): A public experiment in ongoing fiction set in magical London.
@@ -25,6 +28,10 @@ The Secrets of Silver Clouds includes a published novel, a free illustrated firs
 
 ## A few doors into the lore
 - [Duskkin](https://thesecretsofsilverclouds.com/duskkin): Cybernetic vampires powered by mythical blood, with Zara's hunt video concept.
+- [Zara](https://thesecretsofsilverclouds.com/zara): Duskkin hunter, Eirik’s pupil and Kobu’s partner. Includes a written guide to Blood Resonance.
+- [Kobu](https://thesecretsofsilverclouds.com/kobu): A Shadow Beast and his bond with a Duskkin hunter.
+- [The Urban Jungle](https://thesecretsofsilverclouds.com/urban-jungle): A silent commute, the price of passage and how to reach the hunt in Soul Sips.
+- [The Onari village](https://thesecretsofsilverclouds.com/onari#village) — Follow a young shapeshifter’s first change to the sacred grove of Yaluma.
 - [SUGARSAINT — Mina & Nari](https://thesecretsofsilverclouds.com/sugarsaint): Gospel-raised twin singers whose harmony heals each other in magical combat; includes their concept film and artwork.
 - [Sanctuary in the Sky](https://thesecretsofsilverclouds.com/sanctuary-in-the-sky): The floating nightclub above London.
 - [Demon's Legion](https://thesecretsofsilverclouds.com/demons-legion): A gang turned band and found family.

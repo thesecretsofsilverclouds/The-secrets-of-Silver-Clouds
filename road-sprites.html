@@ -320,32 +320,42 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "@id": "https://thesecretsofsilverclouds.com/road-sprites#webpage",
   "name": "Road Sprites | The Secrets of Silver Clouds",
   "url": "https://thesecretsofsilverclouds.com/road-sprites",
   "inLanguage": "en-GB",
-  "image": {
-    "@type": "ImageObject",
-    "url": "https://thesecretsofsilverclouds.com/images/codex-refresh/road-sprites-streamliner.webp",
-    "width": 1672,
-    "height": 941,
-    "caption": "Five Road Sprites in bright streetwear tinker with the Streamliner as it races above moonlit London."
-  },
   "isPartOf": {
     "@type": "WebSite",
+    "@id": "https://thesecretsofsilverclouds.com/#website",
     "name": "The Secrets of Silver Clouds",
     "url": "https://thesecretsofsilverclouds.com/"
   },
   "about": {
     "@type": "Book",
+    "@id": "https://thesecretsofsilverclouds.com/#book",
     "name": "The Secrets of Silver Clouds",
     "author": {
       "@type": "Person",
+      "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver",
       "name": "Silent Silver"
     }
   },
-  "description": "London’s scrap-clad mischief-makers know its machinery and hidden corners. They can start a magical disaster with a stumble—and help repair it with whatever the city has thrown away."
+  "description": "London’s scrap-clad mischief-makers know its machinery and hidden corners. They can start a magical disaster with a stumble—and help repair it with whatever the city has thrown away.",
+  "image": "https://thesecretsofsilverclouds.com/images/codex-refresh/road-sprites-streamliner.webp",
+  "mainEntity": {
+    "@type": "Thing",
+    "name": "Road Sprites",
+    "subjectOf": {
+      "@type": "CreativeWork",
+      "@id": "https://thesecretsofsilverclouds.com/partners/#silver-clouds-universe",
+      "name": "The Secrets of Silver Clouds",
+      "creator": {
+        "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver"
+      }
+    }
+  }
 }
-    </script>
+</script>
     <link rel="stylesheet" href="/css/lore-shell.css">
     <script src="/js/lore-shell.js?v=20261106" defer></script>
 </head>
@@ -357,7 +367,7 @@
         </nav>
     </header>
 
-    <main class="lore-container">
+    <main class="lore-container" data-spoiler-free>
         <section class="lore-hero" data-codex-art="20261212"><img width="1672" height="941" src="/images/codex-refresh/road-sprites-streamliner.webp" srcset="/images/codex-refresh/road-sprites-streamliner-thumb.webp 520w, /images/codex-refresh/road-sprites-streamliner.webp 1672w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1240px) calc(50vw - 50px), 570px" alt="Five Road Sprites in bright streetwear tinker with the Streamliner as it races above moonlit London." decoding="async" fetchpriority="high"></section>
 
         <section class="lore-title">
@@ -373,12 +383,17 @@
             <p>Road Sprites are London's small urban scavengers, dressed in reclaimed scraps and skilled with machinery. Their mischief can send a market relic spinning out of control, but their knowledge of the city's discarded treasures also makes them a useful repair crew.</p>
         </section>
     
-        <section class="lore-section">
-            <h2>Description</h2>
-            <p>A road sprite’s outfit is a collection of reclaimed odds and ends, and its best workshop is the city itself. Skin textured like weathered street posters helps it blend into graffiti-covered walls. These quick little scavengers understand machines, shortcuts and the useful things everyone else overlooks. That makes them valuable neighbours, provided their enthusiasm does not knock a dangerous relic off a market stall.</p>
-            <p>When exactly that happens, Yukon turns the culprits into a repair crew. They dart through the crowd to gather the strange components Whisper needs, trading aimless mischief for a job that matters. In London, the creatures making a mess may also know how to put it right.</p>
-            <h3>Background</h3>
-            <p>Road sprites are the magical misfits of London. These small, nimble creatures possess glowing eyes that shimmer in the city lights. Their skin is textured like weathered street posters, allowing them to blend into graffiti-covered walls. With an innate understanding of magic and technology, road sprites can manipulate small machines and electronic devices—though their mischievous nature often leads to accidental trouble. Traffic lights changing at inopportune moments, vending machines dispensing random items, or streetlamps flickering in peculiar patterns are telltale signs of road sprite mischief. Despite their playful troublemaking, they play a crucial role in maintaining the city&#x27;s magical infrastructure, ensuring the smooth operation of enchanted transportation systems like the Streamliner when they&#x27;re not busy causing harmless chaos.</p>
+        <section class="lore-section" id="in-the-world">
+            <h2>Who’s been at the vending machine?</h2>
+            <p>The streetlamp’s flickering in a curious rhythm. The vending machine’s just given you something you certainly didn’t ask for. There’s a pair of bright eyes looking out of an old poster on the wall.</p>
+            <p>Look again. The poster’s got knees.</p>
+            <p>A Road Sprite’s skin has the texture of weathered paper. Between that and a wardrobe pieced together from other people’s cast-offs, a whole gang can disappear against a wall covered in graffiti.</p>
+            <h3>A good eye for rubbish</h3>
+            <p>At London’s night market, a bit of backchat with a stallholder ends in a tangle of knobbly legs. Down comes a relic. Now <a class="codex-link" href="/whisper">Whisper</a> needs some very particular parts in a hurry.</p>
+            <p><a class="codex-link" href="/yukon">Yukon</a> knows who to ask. The little culprits scatter into the streets. They know their way round the city, they can work the smallest machines and they’ve a fair idea where London’s thrown out just the thing you need.</p>
+            <h3>A job on the railway</h3>
+            <p>The rail companies have found a use for all that energy. Road Sprites can run along the roof of the <a class="codex-link" href="/streamliner">Streamliner</a> at full speed and squeeze into places a human hand won’t fit.</p>
+            <p>Join Shades, Blue and Orange in the <a class="codex-link" href="/streamliner-carriage/">Streamliner maintenance carriage</a>. There’s a spare place at the workbench if you’d like to help with a repair. Mind what Orange calls salvage.</p>
         </section>
     
         <section class="lore-section">
@@ -409,7 +424,8 @@
             <p style="color: #8ab4d4; font-size: 0.95rem; margin-bottom: 1rem;">Discover where your allegiance lies in the world of Silver Clouds.</p>
             <a href="/faction-quiz" style="display: inline-block; padding: 0.8rem 2rem; background: rgba(15, 76, 117, 0.15); border: 1px solid rgba(50, 130, 184, 0.3); color: #3282b8; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.3s ease;">Take the Faction Assessment</a>
         </section>
-    </main>
+    <p class="world-guide-link" style="text-align:center;margin:2rem auto"><a href="/world-guide/#streamliner" style="color:#92e5f8;text-underline-offset:4px">World Guide · Getting round the city</a></p>
+</main>
 
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">×</span>

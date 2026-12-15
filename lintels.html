@@ -110,25 +110,42 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "@id": "https://thesecretsofsilverclouds.com/lintels#webpage",
   "name": "Lintels | The Secrets of Silver Clouds",
   "url": "https://thesecretsofsilverclouds.com/lintels",
   "inLanguage": "en-GB",
   "isPartOf": {
     "@type": "WebSite",
+    "@id": "https://thesecretsofsilverclouds.com/#website",
     "name": "The Secrets of Silver Clouds",
     "url": "https://thesecretsofsilverclouds.com/"
   },
   "about": {
     "@type": "Book",
+    "@id": "https://thesecretsofsilverclouds.com/#book",
     "name": "The Secrets of Silver Clouds",
     "author": {
       "@type": "Person",
+      "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver",
       "name": "Silent Silver"
     }
   },
-  "description": "Little living clouds drift over London, feeding on loose magic. When a market relic erupts, their gentle glow becomes part of the effort keeping the street intact."
+  "description": "Little living clouds drift over London, feeding on loose magic. When a market relic erupts, their gentle glow becomes part of the effort keeping the street intact.",
+  "image": "https://thesecretsofsilverclouds.com/images/codex-refresh/lintel-cloud.webp",
+  "mainEntity": {
+    "@type": "Thing",
+    "name": "Lintels",
+    "subjectOf": {
+      "@type": "CreativeWork",
+      "@id": "https://thesecretsofsilverclouds.com/partners/#silver-clouds-universe",
+      "name": "The Secrets of Silver Clouds",
+      "creator": {
+        "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver"
+      }
+    }
+  }
 }
-    </script>
+</script>
     <link rel="stylesheet" href="/css/lore-shell.css">
     <script src="/js/lore-shell.js?v=20261106" defer></script>
 </head>
@@ -138,7 +155,7 @@
             <a href="/#codex" class="back-btn">← Back to Codex</a>
         </nav>
     </header>
-    <main class="lore-container">
+    <main class="lore-container" data-spoiler-free>
         <section class="lore-hero" data-codex-art="20260916"><img width="941" height="1672" src="/images/codex-refresh/lintel-cloud.webp" alt="A small blue-eyed cloud creature with a curled white beard, leafy flowers and pointed ears floats in a pastel sky." decoding="async" fetchpriority="high"></section>
         <section class="lore-title">
             <h1>Lintels</h1>
@@ -151,27 +168,16 @@
             <h2>Summary</h2>
             <p>Lintels are little living clouds formed from Holy Item radiation and atmospheric pollution. They drift over London feeding on loose magic, their gentle glow lighting market stalls while they absorb stray energy that could otherwise threaten the street.</p>
         </section>
-        <section class="lore-section">
-            <h2>Description</h2>
-            <p>A lintel can look like a scrap of cloud that has wandered too close to the rooftops. In the countryside, they drift towards lingering natural magic; in London, they gather above enchanted buildings and feed on the energy leaking into the air. Their existence begins with an unlikely mixture: celestial radiation and the pollution people leave behind.</p>
-            <p>Their softness is useful. When a relic runs wild in the night market, lintels float between the stalls, lighting the wares while absorbing the stray magic threatening the street. The creatures that make the city look gentler are helping it survive its own enchantments.</p>
-            <h3>Background</h3>
-            <p>In the world of Silver Clouds, Lintels are unique ethereal creatures that embody the duality of nature and magic. Born from a blend of holy radiation and residual pollution, they represent both celestial purity and the scars of mortal industry. This paradoxical nature makes them symbols of balance and resilience in the ever-evolving tapestry of the world.</p>
-
-            <h3>Origins and Nature</h3>
-            <p>Lintels are believed to have originated from the aftermath of the great celestial tragedy—the Holy Tragedy—that tore at the fabric of the universe. When the ancient astral being fell from the sky, its cosmic fragments released holy radiation that mingled with the atmospheric pollution of the mortal realm. Over time, this fusion of divine energy and earthly residue gave rise to the Lintels.</p>
-            
-            <h3>Physical Appearance</h3>
-            <p>Lintels appear as delicate, cloud-like entities floating through the sky. Their forms are ever-shifting, composed of translucent, wispy tendrils that glow with an inner light. Up close, they reveal intricate patterns and glowing veins of holy radiation intertwined with dark, swirling streaks of pollution. This contrast gives them a mesmerising, otherworldly appearance, with colours ranging from shimmering silver and ethereal whites to shiny pinks and muted pastels.</p>
-
-            <h3>Behaviour and Temperament</h3>
-            <p>Lintels are serene, gentle creatures known for their calming presence. They drift aimlessly through the skies, drawn to areas where natural magic is strong. Their existence is a testament to the resilience and adaptability of nature, thriving despite their polluted origins. Despite their immense latent power, Lintels are peaceful beings who avoid conflict, using their abilities for healing and restoration rather than destruction.</p>
-
-            <h3>Cultural Significance</h3>
-            <p>Lintels hold a special place in the mythology and culture of Silver Clouds. Encountering a Lintel during a journey is considered a sign of divine protection, with many believing they guide travellers towards their destinies and shield them from harm. When Lintels appear in large numbers, they are believed to foreshadow significant events or changes—a belief that evokes both awe and apprehension among witnesses.</p>
-
-            <h3>Interaction with Other Beings</h3>
-            <p>Lintels are generally passive, avoiding direct interaction with other beings. However, their presence is especially notable around individuals with strong magical auras or those attuned to nature. A special bond exists between Lintels and various sprite breeds, particularly canopy and cloudian sprites, who often ride on Lintels to traverse long distances swiftly and safely. Wielders of Holy Items find Lintels to be powerful allies, as the cosmic connection between them allows wielders to amplify their artefacts' power by drawing on the Lintels' energy.</p>
+        <section class="lore-section" id="in-the-world">
+            <h2>The Guardian’s Blessing</h2>
+            <p>See a Lintel on your travels and you may hear someone call it the Guardian’s Blessing. There’s an old belief that a little cloud crossing your path means you’re under divine protection. See a sky full of them and the story changes. Something’s about to happen. Nobody’s quite so sure it’ll be good.</p>
+            <h3>What draws them to a market?</h3>
+            <p>Out in the countryside they follow the natural magic lingering in the air. In London’s night market there’s a feast of stray magic among the stalls. A Lintel can soak up the excess from a runaway relic while its glow lights the goods beneath it.</p>
+            <p>Up close, the silver and pink wisps have dark streaks running through them. That’s the pollution which mingled with <a class="codex-link" href="/holy-item-radiation">Holy Item radiation</a> to give them life. More pollution can still harm them. Mages and scholars have set aside sanctuaries where natural magic runs strong.</p>
+            <h3>A lift for a sprite</h3>
+            <p>Canopy and Cloudian sprites ride on Lintels over long distances and look after them in return. Other travellers may feel a cooling breeze or the relief of a small wound beginning to heal. A Holy Item wielder can even draw on a Lintel’s energy to strengthen an artefact.</p>
+            <p>If the cloud’s on four legs and helping itself to your crumbs, you’ve probably met <a class="codex-link" href="/nimbus">Nimbus</a>.</p>
+            <p>You can look after a little cloud of your own in the browser game <a class="codex-link" href="/#game">Lintelgotchi</a>.</p>
         </section>
         <section class="lore-section">
             <h2>Abilities</h2>
@@ -191,7 +197,8 @@
             <p style="color: #8ab4d4; font-size: 0.95rem; margin-bottom: 1rem;">Discover where your allegiance lies in the world of Silver Clouds.</p>
             <a href="/faction-quiz" style="display: inline-block; padding: 0.8rem 2rem; background: rgba(15, 76, 117, 0.15); border: 1px solid rgba(50, 130, 184, 0.3); color: #3282b8; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.3s ease;">Take the Faction Assessment</a>
         </section>
-    </main>
+    <p class="world-guide-link" style="text-align:center;margin:2rem auto"><a href="/world-guide/#streamliner" style="color:#92e5f8;text-underline-offset:4px">World Guide · Getting round the city</a></p>
+</main>
 
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">×</span>

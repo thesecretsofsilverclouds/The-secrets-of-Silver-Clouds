@@ -20,7 +20,7 @@
     restaurant: { label: 'Restaurant', note: 'Recreation restricted', net: 'venue', layers: { venue: 'open', messages: 'held', streams: 'closed' },
       scene: 'A low-lit restaurant. The outside network stops at the door, so the only thing on tonight is the person across from you.' },
     school: { label: 'School', note: 'Approved network only', net: 'approved', layers: { venue: 'approved', messages: 'closed', streams: 'closed' },
-      scene: 'A classroom. The school’s approved network is open. Everything else waits outside.' },
+      scene: 'A classroom. You can use the school archive and share work with your class. Messages from outside wait for the bell.' },
     facility: { label: 'Sealed facility', note: 'External access sealed', net: 'sealed', layers: { venue: 'closed', messages: 'closed', streams: 'closed' },
       scene: 'A sealed government facility. External access ends at the threshold. Your own mind does not.' }
   };
@@ -48,8 +48,8 @@
       label: 'Look up Prowlers', steps: ['Querying the archive', '214 results', 'Sorting by relevance'], confirm: 'Open the first',
       result: {
         human: '214 results. You open the first and start reading.',
-        child: 'Everything on record about Prowlers is in your head at once. Most of it is boring. Some of it is wrong.',
-        adult: 'Every recorded Prowler sighting arrives the way a remembered name does. Knowing all of it is not the same as knowing where one will be tonight.'
+        child: 'The whole set lands in your head at once. Most of it is boring. Hang on. Did two people see the same Prowler?',
+        adult: 'The sightings in the archive arrive the way a remembered name does. You still have to work out where a Prowler might be tonight.'
       },
       prefix: { approved: 'The school’s approved archive answers. ' },
       blocked: { venue: 'The outside network stopped at the door. The Prowlers can wait until after dinner.', sealed: 'Sealed. What you already know is all you have in here, and it is still yours.' }
@@ -96,7 +96,7 @@
 
   host.innerHTML = `
     <header class="nos-head">
-      <div><p class="dk-kicker">An ordinary evening</p><h2 id="nos-title">Duskkin <span>Neural OS</span></h2></div>
+      <div><p class="dk-kicker">Everyday life</p><h2 id="nos-title">Duskkin <span>Neural OS</span></h2></div>
       <button class="nos-story-navigation" type="button" hidden>Explore the OS</button>
     </header>
     <section class="nos-story-shelf" aria-labelledby="nos-story-shelf-title" hidden></section>
@@ -210,7 +210,7 @@
     const { place, mind, failed } = state;
     const watching = state.stream && streamsAllowed();
     if (failed) return mind === 'human'
-      ? 'Every Duskkin around you looks up at once, as if someone had stopped speaking mid-sentence.'
+      ? 'Around you, people on the network look up at once, as if someone had stopped speaking mid-sentence.'
       : 'Conversations stop mid-thought. A city that talks without speaking has gone silent.';
     if (place === 'street') {
       if (mind === 'human') return 'The street seems hushed to you. Dozens of conversations are passing on a network you only half hear.';
@@ -228,7 +228,7 @@
   function renderStrip() {
     const layers = PLACES[state.place].layers;
     const word = { open: 'open', held: 'held', approved: 'approved only', closed: 'closed' };
-    const items = [['core', 'Core', 'yours'], ['venue', 'Venue', word[layers.venue]], ['messages', 'Messages', word[layers.messages]], ['streams', 'Streams', word[layers.streams]]];
+    const items = [['core', 'Core', 'yours'], ['venue', 'Venue', word[layers.venue]], ['messages', 'Outside messages', word[layers.messages]], ['streams', 'Streams', word[layers.streams]]];
     view.strip.innerHTML = items.map(([id, label, value]) => {
       const off = state.failed && id !== 'core';
       const cls = id === 'core' ? 'is-core' : off || value === 'closed' ? 'is-closed' : value === 'held' || value === 'approved only' ? 'is-held' : '';

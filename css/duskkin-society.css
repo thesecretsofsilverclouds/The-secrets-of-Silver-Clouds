@@ -15,6 +15,11 @@
 .dk-society p, .nos p { margin: 0; }
 
 /* ---------- Society: opening ---------- */
+#turning-and-care { padding-inline: clamp(20px, (100% - 76ch)/2, 170px); }
+#turning-and-care h3 { color: #f5d7bc; font: 400 1.45rem/1.4 Georgia, serif; margin: 1.5em 0 .7em; }
+#turning-and-care blockquote { margin: 24px 0 4px; padding: 8px 0 8px clamp(16px, 3vw, 32px); border-left: 2px solid #e1b882; }
+#turning-and-care blockquote p { color: #ffe5c4; margin: 0; font: 400 clamp(1.14rem, 1.6vw, 1.34rem)/1.5 Georgia, serif; }
+#turning-and-care blockquote p:nth-child(2) { color: #c7d3e2; margin: 18px 0; }
 .dk-society { max-width: 1192px; margin: 64px auto 48px; scroll-margin-top: 96px; }
 .dk-society-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-bottom: 40px; }
 .dk-kicker { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--dk-blood); margin-bottom: 14px !important; }
@@ -50,6 +55,11 @@
 .dk-chapter a, .dk-open a { color: #f08a99; text-underline-offset: 4px; }
 .dk-chapter a:hover { color: #ffb3be; }
 
+#growing-up-connected { max-width: 68ch; }
+#growing-up-connected h4 { margin: 22px 0 14px; font: 400 1.25rem/1.4 'Cinzel', Georgia, serif; color: var(--dk-ink); }
+#growing-up-connected p { font-size: 17px; line-height: 1.75; margin: 0 0 15px; color: #e2dade; }
+#growing-up-connected p:has(> em:only-child) { padding-left: 16px; border-left: 2px solid var(--dk-blood); }
+#growing-up-connected a.nos-entry { margin: 4px 0; color: var(--dk-ink); }
 .dk-more { margin-top: 18px; }
 .dk-more > summary {
   display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; cursor: pointer; list-style: none;
@@ -282,8 +292,11 @@
   margin: 0 0 12px; color: var(--nos-muted); font-size: 15px; font-weight: 400;
 }
 .nos-story-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+@media (min-width: 641px) and (max-width: 1050px) {
+  .nos-story-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .nos button.nos-story-card {
-  display: grid; position: relative; padding: 0; overflow: hidden; min-width: 0; text-align: left;
+  display: grid; align-content: start; position: relative; padding: 0; overflow: hidden; min-width: 0; text-align: left;
   border-color: #805368; border-radius: 8px; background: #1c111b;
 }
 .nos-story-card img {
@@ -314,6 +327,11 @@
   transition: opacity .4s;
 }
 .nos-run[data-phase="blackout"] .nos-run-head::before { opacity: .26; }
+.nos-story-card[data-story="classroom"] img { object-position: 50% 33%; }
+.nos-run[data-story="classroom"] .nos-run-head::before {
+  background: linear-gradient(90deg, #0e1023 10%, transparent 64%), linear-gradient(0deg, #100d20bf, transparent 62%),
+    url('/images/codex-refresh/prowlers.webp') right 34% / 69% auto no-repeat, #0e1023;
+}
 .nos-run[data-story="tea"] { border-color: #866050; background: #1e1317; }
 .nos-run[data-story="tea"] .nos-run-head { min-height: clamp(148px, 28vw, 340px); }
 .nos-run[data-story="tea"] .nos-run-head::before {

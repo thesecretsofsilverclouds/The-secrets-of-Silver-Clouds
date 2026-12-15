@@ -312,25 +312,42 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "@id": "https://thesecretsofsilverclouds.com/streamliner#webpage",
   "name": "The Streamliner | The Secrets of Silver Clouds",
   "url": "https://thesecretsofsilverclouds.com/streamliner",
   "inLanguage": "en-GB",
   "isPartOf": {
     "@type": "WebSite",
+    "@id": "https://thesecretsofsilverclouds.com/#website",
     "name": "The Secrets of Silver Clouds",
     "url": "https://thesecretsofsilverclouds.com/"
   },
   "about": {
     "@type": "Book",
+    "@id": "https://thesecretsofsilverclouds.com/#book",
     "name": "The Secrets of Silver Clouds",
     "author": {
       "@type": "Person",
+      "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver",
       "name": "Silent Silver"
     }
   },
-  "description": "London’s enchanted train takes the direct route—even through buildings. Inside, noise-cancelling charms make passing through solid walls feel like an ordinary journey home."
+  "description": "London’s enchanted train takes the direct route—even through buildings. Inside, noise-cancelling charms make passing through solid walls feel like an ordinary journey home.",
+  "image": "https://thesecretsofsilverclouds.com/images/codex-refresh/streamliner.webp",
+  "mainEntity": {
+    "@type": "Thing",
+    "name": "The Streamliner",
+    "subjectOf": {
+      "@type": "CreativeWork",
+      "@id": "https://thesecretsofsilverclouds.com/partners/#silver-clouds-universe",
+      "name": "The Secrets of Silver Clouds",
+      "creator": {
+        "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver"
+      }
+    }
+  }
 }
-    </script>
+</script>
     <link rel="stylesheet" href="/css/lore-shell.css">
     <script src="/js/lore-shell.js?v=20261106" defer></script>
 <link rel="stylesheet" href="/css/streamliner-boarding.css">
@@ -344,7 +361,7 @@
         </nav>
     </header>
 
-    <main class="lore-container">
+    <main class="lore-container" data-spoiler-free>
         <section class="lore-hero" data-codex-art="20260916"><img width="941" height="1672" src="/images/codex-refresh/streamliner.webp" alt="Existing illustration of The Streamliner." decoding="async" fetchpriority="high"></section>
 
         <section class="lore-title">
@@ -378,12 +395,16 @@
           <div class="sc-boarding-rail" aria-hidden="true"><span>CAR 03</span><i></i><span>WARDS HOLDING</span></div>
         </section>
 
-        <section class="lore-section">
-            <h2>Description</h2>
-            <p>Outside the window, a building is coming straight towards the carriage. The Streamliner passes through it, edges blurring into ghostly afterimages before the train becomes solid again. Spatial magic, directed through its control matrix, has made obstacles someone else’s problem.</p>
-            <p>Inside, arcane symbols glow around plush seats and noise-cancelling charms soften the city. Goaden listens to music with a small dragon asleep on his shoulder. The wonder of London’s transport is how quickly its passengers can become bored with the impossible.</p>
-            <h3>Background</h3>
-            <p>Sleek and elegant, the Streamliner represents the pinnacle of technomagic integration in modern London. Its lightweight alloy exterior is infused with magical properties that enable it to phase through solid matter—buildings, underground structures, and urban obstacles—making direct and uninterrupted travel paths possible. The train&#x27;s surface shimmers with subtly etched arcane symbols, while inside, enchanted carriages offer expanded space, noise cancellation charms, and ergonomically designed seating that magically adjusts to individual preferences. More than transportation, the Streamliner symbolizes progress and innovation, a testament to the harmonious blend of magic and technology.</p>
+        <section class="lore-section" id="in-the-world">
+            <h2>The view from the other side of the glass</h2>
+            <p>There’s a moment on the Streamliner when <a class="codex-link" href="/goaden-reeves">Goaden</a> starts laughing to himself. He’s been tapping out the rhythm of a song on his knee, watching a building come closer and closer. Now he’s wondering what this looks like to the people in it.</p>
+            <p>For an instant the edges of the train blur like wet watercolours. A pale impression of a carriage hangs in the air. By the time it fades, the train’s solid again and well on its way.</p>
+            <h3>How do you fit a railway through London?</h3>
+            <p>Spatial magic lets the Streamliner pass through buildings, even underground. Its navigation draws on both artificial intelligence and divination. With fewer detours to make, the train cuts journey times and takes some of the strain off London’s roads.</p>
+            <p>Inside, the same journey feels remarkably unhurried. An enchantment gives the carriage more room than you’d guess from the platform. The seat adjusts to suit you. <a class="codex-link" href="/kai">Kai</a>’s got a perfectly good place on Goaden’s shoulder and is sending up little wisps of silver smoke in his sleep.</p>
+            <h3>Between stops</h3>
+            <p>Kinetic spells help the electric motors along. Every time the train brakes for a stop it recovers some of that energy.</p>
+            <p>How much power does a reading lamp really need? In the next carriage two <a class="codex-link" href="/road-sprites">Road Sprites</a> are rather enjoying an argument on the subject. <a class="codex-link" href="/streamliner-carriage/between-stops.html">Read Between Stops</a> to hear their side of the journey.</p>
         </section>
     
         <section class="lore-section">
@@ -422,7 +443,8 @@
             <p style="color: #8ab4d4; font-size: 0.95rem; margin-bottom: 1rem;">Discover where your allegiance lies in the world of Silver Clouds.</p>
             <a href="/faction-quiz" style="display: inline-block; padding: 0.8rem 2rem; background: rgba(15, 76, 117, 0.15); border: 1px solid rgba(50, 130, 184, 0.3); color: #3282b8; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.3s ease;">Take the Faction Assessment</a>
         </section>
-    </main>
+    <p class="world-guide-link" style="text-align:center;margin:2rem auto"><a href="/world-guide/#streamliner" style="color:#92e5f8;text-underline-offset:4px">World Guide · Getting round the city</a></p>
+</main>
 
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">×</span>

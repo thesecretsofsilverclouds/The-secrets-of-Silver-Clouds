@@ -14,16 +14,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Duskkin | The Secrets of Silver Clouds</title>
-    <meta name="description" content="Cybernetic vampires power their armour with the blood of mythical prey. In their neon wilderness, passage can come at the price of a ritual hunt—and feeding on humans breaks their most sacred law.">
+    <meta name="description" content="Can a human become a Duskkin? Meet the vampires of the Urban Jungle, from hunters in blood-powered armour to the people who help the newly turned.">
     <meta property="og:title" content="Duskkin | The Secrets of Silver Clouds">
-    <meta property="og:description" content="Cybernetic vampires power their armour with the blood of mythical prey. In their neon wilderness, passage can come at the price of a ritual hunt—and feeding on humans breaks their most sacred law.">
+    <meta property="og:description" content="Can a human become a Duskkin? Meet the vampires of the Urban Jungle, from hunters in blood-powered armour to the people who help the newly turned.">
     <meta property="og:image" content="https://thesecretsofsilverclouds.com/images/asset-injection-20260916/duskkin-zara-portrait.webp">
     <meta property="og:url" content="https://thesecretsofsilverclouds.com/duskkin">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="The Secrets of Silver Clouds">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Duskkin | The Secrets of Silver Clouds">
-    <meta name="twitter:description" content="Cybernetic vampires power their armour with the blood of mythical prey. In their neon wilderness, passage can come at the price of a ritual hunt—and feeding on humans breaks their most sacred law.">
+    <meta name="twitter:description" content="Can a human become a Duskkin? Meet the vampires of the Urban Jungle, from hunters in blood-powered armour to the people who help the newly turned.">
     <meta name="twitter:image" content="https://thesecretsofsilverclouds.com/images/asset-injection-20260916/duskkin-zara-portrait.webp">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
     <style>
@@ -110,32 +110,49 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "@id": "https://thesecretsofsilverclouds.com/duskkin#webpage",
   "name": "Duskkin | The Secrets of Silver Clouds",
   "url": "https://thesecretsofsilverclouds.com/duskkin",
   "inLanguage": "en-GB",
   "isPartOf": {
     "@type": "WebSite",
+    "@id": "https://thesecretsofsilverclouds.com/#website",
     "name": "The Secrets of Silver Clouds",
     "url": "https://thesecretsofsilverclouds.com/"
   },
   "about": {
     "@type": "Book",
+    "@id": "https://thesecretsofsilverclouds.com/#book",
     "name": "The Secrets of Silver Clouds",
     "author": {
       "@type": "Person",
+      "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver",
       "name": "Silent Silver"
     }
   },
-  "description": "Cybernetic vampires power their armour with the blood of mythical prey. In their neon wilderness, passage can come at the price of a ritual hunt—and feeding on humans breaks their most sacred law."
+  "description": "Can a human become a Duskkin? Meet the vampires of the Urban Jungle, from hunters in blood-powered armour to the people who help the newly turned.",
+  "image": "https://thesecretsofsilverclouds.com/images/asset-injection-20260916/duskkin-zara-portrait.webp",
+  "mainEntity": {
+    "@type": "Thing",
+    "name": "Duskkin",
+    "subjectOf": {
+      "@type": "CreativeWork",
+      "@id": "https://thesecretsofsilverclouds.com/partners/#silver-clouds-universe",
+      "name": "The Secrets of Silver Clouds",
+      "creator": {
+        "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver"
+      }
+    }
+  }
 }
-    </script>
+</script>
     <link rel="stylesheet" href="/css/lore-shell.css">
-    <script src="/js/lore-shell.js?v=20261106" defer></script>
+    <script src="/js/lore-shell.js?v=20261215" defer></script>
     <link rel="stylesheet" href="/css/blood-resonance.css?v=20261013">
-    <script src="/js/blood-resonance.js?v=20261013" defer></script>
-    <link rel="stylesheet" href="/css/duskkin-society.css?v=20261206f">
-    <script src="/js/duskkin-neural-os.js?v=20261206d" defer></script>
-    <script src="/js/duskkin-stories.js?v=20261206b" defer></script>
+    <script src="/js/blood-resonance.js?v=20261215" defer></script>
+    <link rel="stylesheet" href="/css/duskkin-society.css?v=20261215b">
+    <script src="/js/duskkin-neural-os.js?v=20261215b" defer></script>
+    <script src="/js/duskkin-stories.js?v=20261215a" defer></script>
 </head>
 <body>
     <header class="lore-header">
@@ -143,16 +160,16 @@
             <a href="/#codex" class="back-btn">← Back to Codex</a>
         </nav>
     </header>
-    <main class="lore-container">
-        <section class="lore-hero sc-lore-trailer" aria-labelledby="duskkin-film-title">
-            <video controls playsinline preload="none" width="1920" height="1080" poster="/images/duskkin-hunt-poster.webp" aria-label="Zara and the Duskkin hunt — video concept">
+    <main class="lore-container" data-spoiler-free>
+        <section class="lore-hero sc-lore-trailer" id="duskkin-film-title" aria-labelledby="duskkin-film-caption">
+            <video id="duskkin-film" controls playsinline preload="none" width="1920" height="1080" poster="/images/duskkin-hunt-poster.webp" aria-label="Zara and the Duskkin hunt — video concept">
                 <source src="/videos/zara-duskkin-hunt.webm" type="video/webm">
                 <source src="/videos/zara-duskkin-hunt.mp4" type="video/mp4">
                 <a href="/videos/zara-duskkin-hunt.mp4">Watch the Duskkin hunt video concept</a>
             </video>
             <div class="sc-trailer-caption">
-                <h2 class="sc-trailer-title" id="duskkin-film-title">Zara · The Duskkin Hunt</h2>
-                <p>A video concept of the Duskkin hunt. Step into the Urban Jungle with Zara. Press play to watch with sound.</p>
+                <h2 class="sc-trailer-title" id="duskkin-film-caption">Zara · The Duskkin Hunt</h2>
+                <p>A burning feather on the cobbles of the Urban Jungle. Pick up the trail with <a class="codex-link" href="/zara">Zara</a> and <a class="codex-link" href="/kobu">Kobu</a> in this 35-second concept film. Press play for sound.</p>
             </div>
         </section>
         <section class="lore-title">
@@ -164,40 +181,64 @@
         </section>
         <section class="lore-section">
             <h2>Summary</h2>
-            <p>The Duskkin are cybernetic vampires whose armour draws power from the blood of mythical prey; feeding on humans breaks their sacred law. In their Urban Jungle, visitors may earn passage through a ritual hunt that tests respect as well as strength.</p>
+            <p>The Duskkin are known as cybernetic vampires. Their hunters wear armour that feeds on the blood of mythical creatures in the <a class="codex-link" href="/urban-jungle">Urban Jungle</a>. Their most sacred law is simple. Never feed on a human.</p>
+            <p><a class="codex-link" href="#blood-resonance">Compare Zara’s forms</a>, find out <a class="codex-link" href="#turning-and-care">what happens when a human is turned</a>, or see how <a class="codex-link" href="#growing-up-connected">children learn to send a thought</a>.</p>
             <a class="nos-entry" href="#neural-os">Enter the Neural OS <span aria-hidden="true">↓</span></a>
-            <p><a class="codex-link" href="/partners/duskkin-hunt/">Read the creature-hunting game development brief</a>.</p>
         </section>
         <section id="blood-resonance" data-blood-resonance>
-            <noscript><h2>Blood Resonance System</h2><p>Enable JavaScript to choose a blood vial and explore Zara’s transformations.</p><img src="/images/blood-resonance/form-base.webp" width="1200" height="1800" alt="Zara in her original Duskkin armour beside her shadow companion." loading="lazy" style="width:100%;height:auto;max-width:480px"></noscript>
+            <noscript><h2>Blood Resonance System</h2><p><a href="/zara#forms-in-the-study">Read about the eight blood samples</a> or enable JavaScript to compare the transformations.</p><img src="/images/blood-resonance/form-base.webp" width="1200" height="1800" alt="Zara in black Duskkin armour with a glowing crimson core." loading="lazy" style="width:100%;height:auto;max-width:480px"></noscript>
         </section>
 
-        <section class="lore-section">
-            <h2>Description</h2>
-            <p>Blood moves through the tubes of a Duskkin hunter’s armour, changing its colour with each pulse. Their machinery runs on the creatures they hunt: a powerful quarry can lend its strength to the hunter, and a successful hunt earns standing as well as sustenance. Human blood is forbidden. The appetite remains; their laws exist because restraint takes work.</p>
-            <p>In the Urban Jungle, steel grows tangled with ancient trees and the price of passage can be a ritual hunt. Eirik and Zara expect visitors to face a behemoth whose hide reflects magic. Surviving is only part of the test. The blood they collect carries resilience, but accepting it also means accepting a duty to protect the living city.</p>
-            <h3>Background</h3>
-            <p>Nestled in the secluded northern reaches lies the enigmatic Duskkin Clan, a race of vampiric beings descended from ancient vampiric nobility. Renowned for their unique fusion of cybernetics and blood magic, the Duskkin have long embraced alchemical arts to augment and transcend their natural abilities.</p>
-            
-            <h3>Origins & Evolution</h3>
-            <p>Over generations, the Duskkin's relentless pursuit of power and perfection led them down the path of experimentation, culminating in a groundbreaking synthesis of technology and vampiric magic. Their slender forms are often sheathed in sleek, futuristic armour that gleams dully in the shadows—a testament to their technological prowess. This armour, adorned with strange tubing and cables, integrates seamlessly with their physiology, enhancing their natural capabilities.</p>
-            
-            <p>In the annals of Duskkin history, there was a time when these vampiric beings were not so different from the savage, human-preying vampires of legend. However, the turning point came with the Great Revelation—a period of enlightenment that swept through Duskkin society. The Duskkin elders, in their wisdom, recognised that the path of unrestrained human feeding would ultimately lead to their downfall.</p>
-            
-            <p>Thus began the Great Transition, a time of profound change and adaptation. The Duskkin learned to harness the power of the blood of mythical creatures, discovering that this potent essence could sustain them in ways that human blood never could. This transformation established their cardinal law: never feed on humans—a prohibition enforced with brutal efficiency.</p>
+        <section class="lore-section" id="law-of-the-hunt">
+            <h2>Why is human blood forbidden?</h2>
+            <p>Once, the Duskkin hunted us. Descended from the old vampire nobility of the north, they had every reason to fear their own appetites. During the <strong>Great Revelation</strong>, their elders came to believe that feeding freely on humans would bring about the ruin of their people.</p>
+            <p>Learning to live another way took rather longer. The Duskkin call that period the <strong>Great Transition</strong>. They discovered that the blood of mythical creatures could sustain them and even pass on something of the creature itself.</p>
+            <p>The craving for human blood survived the change. Feeding on a human can mean exile from the city. Respect for the creatures that sustain them is one of the first lessons <a class="codex-link" href="/zara#eirik-and-kobu">a Duskkin hunter</a> learns.</p>
+        </section>
 
-            <h3>Sanguine Forging & Blood Potency</h3>
-            <p>A cornerstone of Duskkin innovation is the practice of "sanguine forging"—a sacred ritual where blood is directly converted into energy. This energy is then used to power and fuse with mechanical body parts and weaponry, transforming the Duskkin into formidable cybernetic predators. This process symbolises a rite of passage, marking the transition from mere vampiric beings to apex hunters.</p>
-            
-            <p>The blood potency system has created a complex hierarchy within Duskkin society. A hunter who feeds on a Prowler's blood might exhibit enhanced agility and stealth, their movements taking on feline grace. Feed on an Iron Bloom Behemoth, and your skin develops a metallic sheen whilst your strength multiplies exponentially. These manifestations serve as both mark of prowess and warning to adversaries.</p>
+        <section class="lore-section" id="turning-and-care" aria-labelledby="turning-title">
+            <h2 id="turning-title">Can a human become a Duskkin?</h2>
+            <p>Yes. A Duskkin can turn a human. Under Duskkin law, turning someone is illegal even if they ask you to do it. The Duskkin who turned them answers for that decision. The person they turned has committed no offence by being turned.</p>
+            <p>A newly turned human comes rather close to the vampires of the old stories. They need blood to sustain them and may find themselves craving human blood. Even without a single augmentation, a natural-born Duskkin is considerably stronger. Generations of feeding on mythical creatures have left their mark on the children born to them.</p>
+            <p>Then there’s the matter of the quiet.</p>
+            <p>Picture your first journey on a <a class="codex-link" href="/urban-jungle#street-life">crowded train beneath the Urban Jungle</a>. The woman opposite you bursts out laughing. Her friend at the other end of the carriage grins. You’ve been a Duskkin for a week and you still haven’t heard a word.</p>
+            <p>Turning someone doesn’t give them a neural implant. Duskkin children receive theirs at birth and <a class="codex-link" href="#growing-up-connected">spend years learning to use them</a>. For a newly turned passenger, the only clue that somebody’s just told a very good joke is the woman trying to keep a straight face opposite.</p>
+            <h3 id="a-bag-of-groceries">A bag of groceries</h3>
+            <p>Duskkin charities help people who’ve been turned and Duskkin who struggle with the craving for human blood. Sometimes the first question is a very ordinary one.</p>
+            <p>Imagine you’ve grown up hearing stories about vampires. Now you’re convinced you’ve become the monster in every one of them. You’re terrified you’re going to hurt somebody.</p>
+            <p>A Duskkin charity worker arrives with a <a class="codex-link" href="#food">bag of groceries</a>, sits down beside you and asks,</p>
+            <blockquote>
+                <p>“When was the last time you ate?”</p>
+                <p>“I don't think you understand what I've become.”</p>
+                <p>“I understand perfectly. That's why I've brought you something to eat.”</p>
+            </blockquote>
+        </section>
 
-            <h3>The Urban Jungle</h3>
-            <p>The Duskkin territory, known as the <a href="/urban-jungle" class="codex-link">Urban Jungle</a>, is a vast and sprawling landscape—a fusion of ancient magic and modern technology. Within this techno-organic maze roam mythical creatures of extraordinary power: Prowlers with spectral forms, Iron Bloom Behemoths whose metallic hides can withstand artillery, Shadow Beasts bound to elite warriors through blood magic rituals, and countless other specimens drawn to the territory's unique energy signature.</p>
+        <section class="lore-section" id="food">
+            <h2>Blood on the shopping list</h2>
+            <p>Ask a Duskkin where they get their blood and there’s a fair chance they’ll give you directions to the supermarket.</p>
+            <p>Duskkin eat ordinary food. A Duskkin can polish off a pie, ask what’s for pudding and mean it. Only blood can fully sustain them, though, and over the years they’ve found some rather lovely ways of working it into both courses.</p>
+            <p>Some mythical creatures carry so little magic that even a magnificent specimen would be of very little interest to a hunter looking to borrow its gifts. They feed a city. Blood can be nourishing and have next to nothing to offer a hunter in a fight.</p>
+            <p>Plenty of hunters farm as well. They rear those milder creatures in large numbers and sell the blood to supermarkets across the <a class="codex-link" href="/urban-jungle#shopping">Urban Jungle</a>. A hunter can draw blood without killing the animal. On a farm, there’s a good deal to be said for having it there next season.</p>
+            <p>The family buying the same bottle every Friday care whether it tastes the way it did last Friday. A hunter going after an <a class="codex-link" href="/iron-bloom-behemoth#two-hunts">Iron Bloom</a> is after something far harder to come by. The strength of its blood can vary tremendously from one beast to the next.</p>
+        </section>
 
-            <h3>The Great Hunts</h3>
-            <p>The Great Hunts are the spiritual cornerstone of Duskkin culture—ritualistic pursuits where cybernetically enhanced vampires clad in specialised armour track their quarry through neon-lit alleyways and biomechanical forests. Those who consistently bring down the most powerful prey are accorded immense respect and status. Their cybernetic modifications grow more elaborate with each successful hunt—additional data processing implants allow instant environmental analysis, blood magic receivers stream tactical information directly into their minds, enhanced sensory suites track prey across dimensions.</p>
-            
-            <p>They're no longer merely vampires. They're apex predators engineered for perfection.</p>
+        <section class="lore-section" id="sanguine-forging">
+            <h2>What the blood remembers</h2>
+            <p>Watch the tubes running through <a class="codex-link" href="/eirik">Eirik’s armour</a>. With each pulse the colour shifts. When a hunter takes blood, the suit sends out tubes to draw it in and store it. <a href="/iron-bloom-behemoth#two-hunts" class="codex-link">The quarry can live through it.</a> A kill leaves the hunter with a larger reserve. The ritual that turns blood into energy and binds machinery to living flesh is called <strong>sanguine forging</strong>. It’s a hunter’s rite of passage.</p>
+            <p>Take in the blood and, for a time, you borrow some of the creature’s abilities. How much power you gain depends on the individual beast. A mature creature in its prime has far more to give than a young one of the same species.</p>
+            <p>A metallic sheen on a hunter’s skin might tell you they’ve taken the blood of an <a href="/iron-bloom-behemoth" class="codex-link">Iron Bloom Behemoth</a>. The strength and resilience come with it. A hunter who’s taken <a class="codex-link" href="/prowlers">Prowler</a> blood might slip past with a cat’s soft tread whilst you’re still looking.</p>
+            <p>The more elusive and powerful the quarry, the greater the standing a hunter can earn in the <strong>Great Hunts</strong>. Even a visitor might be asked to <a class="codex-link" href="/zara#ritual-hunt">join a hunt</a>. To take a creature’s strength is to accept a share in protecting the city it calls home.</p>
+            <p>The <a class="codex-link" href="/zara#forms-in-the-study">Blood Resonance study</a> is a visual experiment. It imagines how Zara’s armour might change with different samples, from the luminous tendrils of a young kraken to the silver mist of a Mistwraith Stag.</p>
+        </section>
+
+        <section class="lore-section" id="off-duty">
+            <h2>A quiet game of cards</h2>
+            <p>Imagine squeezing in beside a Duskkin at the bar in <a class="codex-link" href="/sanctuary-in-the-sky">Sanctuary</a>. You might want to check that empty space by your feet. A pair of eyes in the shadows could belong to a <a class="codex-link" href="/duskkin-shadow-beasts">familiar</a>.</p>
+            <p>Even a quiet game of cards can take some getting used to. Duskkin play with cards worked in blood magic. The moment one touches the table, ripples of crimson light spread outwards and the air takes on a metallic tang.</p>
+            <p>It’s one thing having a good hand. Quite another when the creature on the card hauls itself up out of the table and looks you in the eye.</p>
+            <p>Fancy a hand on the safer side of the bar? <a class="codex-link" href="/soulsip/">Play Soul Sips</a> to mix emotions into cocktails at Sanctuary and unlock Zara’s creature hunts.</p>
+            <p>For a look at a separate game proposal, <a class="codex-link" href="/partners/duskkin-hunt/">read the Duskkin Hunt development brief</a>.</p>
         </section>
 
         <section class="dk-society" id="duskkin-society" aria-labelledby="dk-society-title">
@@ -228,14 +269,27 @@
                     <p class="dk-num" aria-hidden="true">01</p>
                     <h3 id="dk-born-title">Born Connected</h3>
                     <p class="dk-sub">Neural development</p>
-                    <p class="dk-lead">Every Duskkin receives a neural operating system at birth. They do not learn to use it the way a human learns to use a phone. They grow into it, the way a child grows into their own hands.</p>
+                    <p class="dk-lead">Think of the tiny fingers of a newborn curling round one of yours. Now imagine those same fingers playing the piano. There’s a whole childhood in between.</p>
                     <figure class="dk-figure">
                         <img src="/images/duskkin-society/neural-os-urban-jungle.webp" srcset="/images/duskkin-society/neural-os-urban-jungle-760.webp 760w, /images/duskkin-society/neural-os-urban-jungle.webp 1672w" sizes="(max-width: 900px) 85vw, 760px" width="1672" height="941" alt="Crimson neural glyphs trace the view of a Duskkin looking out over the Urban Jungle and its railways." loading="lazy" decoding="async">
                         <figcaption>The Urban Jungle through a Duskkin’s neural senses.</figcaption>
                     </figure>
+                    <section id="growing-up-connected" aria-labelledby="dk-growing-title">
+                        <h4 id="dk-growing-title">Mummy, are you awake?</h4>
+                        <p>Children born Duskkin receive a neural operating system at birth. The implant grows with the child’s nervous system throughout a childhood much longer than a human’s.</p>
+                        <p>A baby responds instinctively to incoming signals. In early childhood, long before they can hold a conversation over the link, they can send a feeling, a familiar face, a picture of what they want. Imagine getting a sudden, rather mournful impression of an empty bowl. You’ve only just put the washing-up away.</p>
+                        <p>As they grow, children learn to look things up deliberately and carry on a conversation in their heads. Which is how a mother, still awake at three in the morning, might receive a question of some urgency.</p>
+                        <p><em>“Mummy, when a <a class="codex-link" href="/prowlers#in-the-world">Prowler</a> disappears, can it still see its own paws?”</em></p>
+                        <p><em>“Ask me at breakfast.”</em></p>
+                        <p><em>“When’s breakfast?”</em></p>
+                        <p>Alongside maths and literature, Duskkin schools teach neural coordination, etiquette and how to filter information. A pupil might fetch a picture from the approved archive and send it to a partner on the school network. Getting the picture is the easy bit. Leave the whole class selected and everybody’s in on your private joke.</p>
+                        <p>By adolescence, a Duskkin can be following several streams at once. It takes practice to let the right one through. You’ve silenced the chatter on the way home from school. How do you make sure you still catch your little sister asking which train to get on?</p>
+                        <p>By adulthood, much of this happens without conscious effort. Back in the kitchen, a parent can check the time of the next train while pouring the tea. Then a pair of little feet patter down the stairs. It’s breakfast. Somebody’s remembered.</p>
+                        <a class="nos-entry" href="#just-between-us">Play Just Between Us <span aria-hidden="true">↓</span></a>
+                        <noscript><p id="just-between-us">In Just Between Us you choose who receives a drawing during a lesson. Enable JavaScript to try it.</p></noscript>
+                    </section>
                     <details class="dk-more">
                         <summary>Read more <span>Childhood, fluency and consent</span></summary>
-                        <p>Duskkin live far longer than humans, and they take longer to grow up. That long childhood matters. While a young Duskkin’s nervous system is still forming, the implant forms with it, and the two develop in step. By the time they reach biological maturity, executing a familiar computational function is as unremarkable as moving a finger.</p>
                         <p>No Duskkin needs to understand programming to use what is in their head, any more than a human needs to understand anatomy to walk. By the time a young warrior tracks their first <a href="/iron-bloom-behemoth" class="codex-link">Iron Bloom Behemoth</a>, reading the forest through their implant is no longer something they do. It is simply how the forest looks.</p>
                         <p>Human nervous systems are far less accommodating. An augmented human may spend decades working towards the fluency of a Duskkin child, and a ten-year-old Duskkin could still outpace a human who has lived with an implant for thirty years.</p>
                         <blockquote class="dk-quote"><p>To humans, the implant is a modification. To the Duskkin, its absence is a deprivation.</p></blockquote>
@@ -247,12 +301,12 @@
                     <p class="dk-num" aria-hidden="true">02</p>
                     <h3 id="dk-thought-title">The Architecture of Thought</h3>
                     <p class="dk-sub">Computation is not intelligence</p>
-                    <p class="dk-lead">A Duskkin can retrieve almost anything in an instant. That does not mean they understand it. Access to knowledge and the ability to use it are different gifts, and the implant supplies only the first.</p>
+                    <p class="dk-lead">With a neural implant, a Duskkin can retrieve almost anything in an instant. That does not mean they understand it. Access to knowledge and the ability to use it are different gifts, and the implant supplies only the first.</p>
                     <details class="dk-more">
                         <summary>Read more <span>Inventors, philosophers and fools</span></summary>
-                        <p>Universal access to extraordinary technology does not produce extraordinary people. Duskkin society has its philosophers and inventors, its gifted children and ordinary workers, and its fools. Some use their neural systems to develop groundbreaking technomagic. Others spend whole evenings consuming entertainment inside their own heads.</p>
-                        <p>Curiosity, creativity, critical thinking, wisdom, emotional intelligence, scientific aptitude: the implant provides none of them. Any Duskkin can call up every recorded Prowler sighting in the north. <a href="/zara" class="codex-link">Zara</a> knows which alleys the Prowlers favour, because she spent years learning to read the city. The first is a capability. The second is expertise.</p>
-                        <p>It may be why Duskkin scholars still make the journey to <a href="/infinitys-quill" class="codex-link">Infinity’s Quill</a>, the great library near their territory. A network can hand a reader any text at once. It cannot read it for them.</p>
+                        <p>Duskkin society has its philosophers and inventors, its gifted children and ordinary workers, and its fools. Some use their neural systems to develop groundbreaking technomagic. Others spend whole evenings consuming entertainment inside their own heads.</p>
+                        <p>Ask a class to find the Prowler sightings in the school archive. A pupil on the network could have them in an instant. Now ask which alley a Prowler will favour tonight. <a href="/zara" class="codex-link">Zara</a> spent years learning to read the city well enough to answer that.</p>
+                        <p>It may be why Duskkin scholars still make the journey to <a href="/infinitys-quill" class="codex-link">Infinity’s Quill</a>, the great library near their territory. A network can hand a reader a text in an instant. It cannot read it for them.</p>
                     </details>
                 </article>
 
@@ -286,7 +340,7 @@
                         <p>Some establishments make the choice for their guests. Restaurants and social venues often restrict recreational connectivity on the premises to encourage conversation. Schools limit pupils to approved educational networks. Sensitive government facilities seal off external access altogether.</p>
                         <p>These restrictions reach only the outside network. They never touch the operating system itself or any essential bodily function. No Duskkin should ever lose part of themselves by walking through a door.</p>
                         <h4>Saying it aloud</h4>
-                        <p>Because speech is so rarely necessary, it carries weight. Choosing to say something aloud rather than transmit it shows that a Duskkin is deliberately present. Live music, dancing, food, touch and face-to-face conversation still matter to them. Two Duskkin will play a blood-magic card game across a real table with real cards, though the whole game could run inside their heads. The table is the point.</p>
+                        <p>Between two Duskkin who can speak to each other over the link, choosing to say something aloud carries weight. Live music, dancing, food, touch and face-to-face conversation still matter to them. They’ll play a blood-magic card game across a real table with real cards, though the whole game could run inside their heads. The table is the point.</p>
                     </details>
                 </article>
 
@@ -299,7 +353,7 @@
                         <summary>Read more <span>A civilisation that runs on blood</span></summary>
                         <p>Duskkin civilisation stands where three systems meet: biology, computation and magic. It is not an electric city with vampires in it. The Urban Jungle uses blood as an energy resource, and sanguine forging, the conversion of blood into energy, sits beneath its armour, its weapons and its infrastructure.</p>
                         <p>Nor is blood interchangeable. Each creature’s blood carries its own properties, as the <a href="#blood-resonance">Blood Resonance System</a> above shows, which is why the hunt and the workshop are so closely tied. Human blood remains forbidden to them all.</p>
-                        <p>A technomage may draw on computational systems, enchantment, blood magic, engineering and biology at once. That is why universal integration does not make every Duskkin a technomage. Being able to use computation is not the same as knowing how to engineer a technomagical system, and the gap between the two is measured in years of study, rare talent and fees that individuals, institutions and governments still pay.</p>
+                        <p>A technomage may draw on computational systems, enchantment, blood magic, engineering and biology at once. A neural implant alone won’t make a Duskkin a technomage. Designing those systems takes years of study and a talent that individuals, institutions and governments will pay handsomely for.</p>
                         <p>The Duskkin also know what a brilliant invention can cost. <a href="/fade" class="codex-link">Fade</a> was once heralded as a breakthrough: a forbidden technique that burns blood energy for bursts of impossible speed, strength and shadow, at the price of ten years of its user’s life. Its spread brought such suffering that the clan banned it. Not every Duskkin has listened.</p>
                     </details>
                 </article>
@@ -395,12 +449,22 @@
             </aside>
         </section>
 
+        <section class="lore-section" id="after-work">
+            <h2>An evening off the network</h2>
+            <p>On a Duskkin train, you might go the whole journey without hearing a voice. At home it takes a little more effort to get some peace. Your father might have the kettle on, the tea already stewing and a fair idea you’re still half watching a stream.</p>
+            <p>Closing it is good manners. Saying something out loud is rather more personal. For once you can both hear the spoon going round the cup.</p>
+            <p>Spend a few minutes at the kitchen table in <a class="codex-link" href="#before-the-tea-cools">Before the Tea Cools</a>. Or catch <a class="codex-link" href="#the-last-train">The Last Train</a> through the <a class="codex-link" href="/urban-jungle#street-life">Urban Jungle</a>.</p>
+            <p>There’s a more difficult choice in <a class="codex-link" href="#the-other-part">The Other Part</a>. A pianist needs a new hand before a recital. An <a class="codex-link" href="/iron-glyph">Iron Glyph</a> artificer can supply one. What happens to the music if the signal drops?</p>
+            <noscript><p id="before-the-tea-cools">Before the Tea Cools explores the etiquette of switching off.</p>
+            <p id="the-last-train">The Last Train follows a family trying to find one another in a silent carriage.</p>
+            <p id="the-other-part">The Other Part explores the risks of a networked limb. Enable JavaScript to play these short stories.</p></noscript>
+        </section>
         <section class="nos" id="neural-os" data-neural-os aria-labelledby="nos-title">
-            <noscript><h2 id="nos-title">Duskkin Neural OS</h2><p>Enable JavaScript to spend an ordinary evening with a Duskkin operating system: compare a Duskkin’s fluency with an augmented human’s, move between connected and disconnected places, and see what Duskkin law protects when the network fails.</p></noscript>
+            <noscript><h2 id="nos-title">Duskkin Neural OS</h2><p>Read about <a href="#growing-up-connected">growing up connected</a> and <a href="#art-of-disconnecting">choosing to disconnect</a>, or enable JavaScript to try the Duskkin operating system.</p></noscript>
         </section>
 
         <section class="lore-section">
-            <h2>Abilities</h2>
+            <h2>An augmented hunter’s abilities</h2>
             <ul class="abilities-list">
                 <li>Sanguine Forging (Blood to Energy)</li>
                 <li>Cybernetic Integration</li>
@@ -419,7 +483,8 @@
             <p style="color: #8ab4d4; font-size: 0.95rem; margin-bottom: 1rem;">Discover where your allegiance lies in the world of Silver Clouds.</p>
             <a href="/faction-quiz" style="display: inline-block; padding: 0.8rem 2rem; background: rgba(15, 76, 117, 0.15); border: 1px solid rgba(50, 130, 184, 0.3); color: #3282b8; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.3s ease;">Take the Faction Assessment</a>
         </section>
-    </main>
+    <p class="world-guide-link" style="text-align:center;margin:2rem auto"><a href="/world-guide/#duskkin" style="color:#92e5f8;text-underline-offset:4px">World Guide · The Duskkin and the Urban Jungle</a></p>
+</main>
 
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">×</span>

@@ -23,6 +23,11 @@
       title: 'The Other Part', place: 'London · Iron Glyph', slug: 'the-other-part',
       summary: 'Your daughter has saved you a seat at the piano. The Iron Glyph says it can get your left hand playing by tonight.',
       image: '/images/duskkin-society/iron-glyph-artificer-760.webp'
+    },
+    classroom: {
+      title: 'Just Between Us', place: 'Urban Jungle · School', slug: 'just-between-us',
+      summary: 'One drawing. One friend. A whole class still on the link.',
+      image: '/images/codex-refresh/prowlers-thumb.webp'
     }
   };
   const short = 'short';
@@ -130,7 +135,7 @@
       if (panel.hidden || phase !== next) return;
       const headerBottom = document.querySelector('.lore-header')?.getBoundingClientRect().bottom ?? 0;
       const beatTop = beat.getBoundingClientRect().top;
-      if (next === 'platform' || next === 'cup' || next === 'glyph-offer') {
+      if (next === 'platform' || next === 'cup' || next === 'glyph-offer' || next === 'class-drawing') {
         host.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
       else if (beatTop < headerBottom || beatTop > window.innerHeight - 140) {
@@ -234,7 +239,29 @@
       'You leave a space where the left-hand notes should be. She fills it without looking up. On the walk home she asks if you’d like to play it that way again next time. You hadn’t realised there was going to be a next time.',
       endChoices)
   };
-  const startStories = { train: startTrain, tea: startTea, glyph: startGlyph };
+  function startClassroom() {
+    show('class-drawing', 'A pair of spectacles',
+      '“In pairs, please. Send your partner a picture from the school archive.” You find a magnificent winged Prowler. For your best friend’s benefit, you give it your teacher’s little half-moon spectacles. The whole class is still selected from the last exercise.',
+      choice('class-pair', 'Select just your partner and send') + choice('class-send', 'Send it as it is'));
+  }
+  const classroomActions = {
+    'class-send': () => show('class-everyone', 'Twenty-three giggles',
+      'Every head in the classroom turns towards the same pair of spectacles. Your teacher peers at you over the rims. “Was that one for me?”',
+      choice('class-own', '“Sorry, Miss. I meant to send it to one person.”') + choice('class-ask', '“How did everybody get it?”')),
+    'class-own': () => show('ending', 'A private reply',
+      '“Try again. Just me this time.” You narrow the link to your teacher and send a very apologetic Prowler. A picture comes back. The cat’s wearing her cardigan too. You’re the only one who laughs.', endChoices),
+    'class-ask': () => show('class-retry', 'Still on the class link',
+      '“You sent it to the same group as your maths answers. Find your partner’s name. Check it’s the only one there.” Across the room, your friend is trying to look sensible.',
+      choice('class-pair', 'Send a second drawing just to your partner')),
+    'class-pair': () => show('class-permission', 'A small addition',
+      'Only your friend gets this one. A drawing comes back. She’s given the Prowler four tiny slippers. Your teacher asks for a volunteer to share a picture with the class.',
+      choice('class-permit', 'Ask your friend if you can share hers') + choice('class-keep', 'Keep the slippers between you')),
+    'class-permit': () => show('ending', 'Two artists',
+      '“Only if you say I did the feet.” You put both your names on it, select the class and send. Your teacher studies the result. “How on earth did you know I had those slippers?”', endChoices),
+    'class-keep': () => show('ending', 'Just between you',
+      'Somebody else shares a beautiful picture of the night sky. A little later, four slippers drift past the moon, one by one. Across the room your friend has her face buried in her sleeve. Nobody else has seen a thing.', endChoices)
+  };
+  const startStories = { train: startTrain, tea: startTea, glyph: startGlyph, classroom: startClassroom };
 
   function openStory(id) {
     const entry = stories[id];
@@ -309,6 +336,7 @@
     if (id === 'disconnect' || id === 'stay') return sitTogether(id === 'disconnect');
     if (id === 'send-thought' || id === 'say-aloud') return finishTea(id === 'say-aloud');
     if (Object.hasOwn(glyphActions, id)) return glyphActions[id]();
+    if (Object.hasOwn(classroomActions, id)) return classroomActions[id]();
     if (id === 'replay') return openStory(story);
     if (id === 'exit') showShelf(true);
   });

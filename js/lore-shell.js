@@ -34,7 +34,9 @@
     main.prepend(opening);
     intro.append(make('p', 'sc-lore-eyebrow', 'From the Silver Clouds Codex'), title);
     if (summary) { summary.classList.add('sc-lore-summary'); intro.append(summary); }
-    intro.append(make('p', 'sc-lore-orientation', 'An introduction to the world. The full lore below may reveal story details.'));
+    if (!main.hasAttribute('data-spoiler-free')) {
+      intro.append(make('p', 'sc-lore-orientation', 'An introduction to the world. The full lore below may reveal story details.'));
+    }
     const actions = make('div', 'sc-lore-actions');
     actions.append(link('Start the story', '/episode-one/', 'sc-lore-nav-link sc-lore-read'), link('Explore the Codex', '/#codex'));
     intro.append(actions); opening.append(intro, hero);

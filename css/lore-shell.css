@@ -1,6 +1,14 @@
 /* Silver Clouds shared lore shell. Original content, URLs and media remain in place. */
 :root{--primary-dark:#eef3f9;--secondary-dark:#101a2c;--accent-blue:#6fd6e8;--accent-teal:#8bdaea;--accent-gold:#c9d6e3;--text-dark:#c7d3e2;--sc-night:#070b12;--sc-panel:#101a2c;--sc-line:rgba(148,170,200,.2)}
 html{scroll-padding-top:100px;color-scheme:dark}
+/* Size the original hero before enhancement and when scripts are disabled. */
+.lore-container > .lore-hero img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain}
+/* Keep the wordmark and return link together above deep-linked passages. */
+@media(max-width:768px){
+  .lore-header .lore-nav:has(> .sc-lore-wordmark + .back-btn){flex-direction:row}
+}
+@media(max-width:640px){html{scroll-padding-top:86px}}
+@media(max-width:350px){.lore-header .sc-lore-wordmark{font-size:13px}}
 body{background:var(--sc-night);color:#c7d3e2;font-family:'Lato',Arial,sans-serif;line-height:1.75}
 body::before{content:"";position:absolute;top:0;left:0;right:0;height:800px;pointer-events:none;background:radial-gradient(ellipse at 70% 15%,rgba(49,99,142,.15),transparent 70%);z-index:-1}
 a{color:#8bdaea;text-underline-offset:4px}

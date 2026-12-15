@@ -312,25 +312,42 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "@id": "https://thesecretsofsilverclouds.com/prowlers#webpage",
   "name": "Prowlers | The Secrets of Silver Clouds",
   "url": "https://thesecretsofsilverclouds.com/prowlers",
   "inLanguage": "en-GB",
   "isPartOf": {
     "@type": "WebSite",
+    "@id": "https://thesecretsofsilverclouds.com/#website",
     "name": "The Secrets of Silver Clouds",
     "url": "https://thesecretsofsilverclouds.com/"
   },
   "about": {
     "@type": "Book",
+    "@id": "https://thesecretsofsilverclouds.com/#book",
     "name": "The Secrets of Silver Clouds",
     "author": {
       "@type": "Person",
+      "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver",
       "name": "Silent Silver"
     }
   },
-  "description": "Winged feline creatures wrapped in shadow and starlight. A Prowler’s camouflage can hide more than its own body, making the space beneath its wings a sudden refuge."
+  "description": "Winged feline creatures wrapped in shadow and starlight. A Prowler’s camouflage can hide more than its own body, making the space beneath its wings a sudden refuge.",
+  "image": "https://thesecretsofsilverclouds.com/images/codex-refresh/prowlers.webp",
+  "mainEntity": {
+    "@type": "Thing",
+    "name": "Prowlers",
+    "subjectOf": {
+      "@type": "CreativeWork",
+      "@id": "https://thesecretsofsilverclouds.com/partners/#silver-clouds-universe",
+      "name": "The Secrets of Silver Clouds",
+      "creator": {
+        "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver"
+      }
+    }
+  }
 }
-    </script>
+</script>
     <link rel="stylesheet" href="/css/lore-shell.css">
     <script src="/js/lore-shell.js?v=20261106" defer></script>
 </head>
@@ -355,14 +372,17 @@
         
         <section class="lore-section">
             <h2>Summary</h2>
-            <p>Prowlers are great winged felines from <a href="/duskkin" class="codex-link">Duskkin</a> territory, their fur a mixture of shadow and starlight. Their magical camouflage can shelter more than their own bodies: when <a href="/yukon" class="codex-link">Yukon</a> takes this form, his wings become a hiding place for an entire group.</p>
+            <p>Prowlers are great winged felines from <a class="codex-link" href="/duskkin">Duskkin</a> territory, their fur a mixture of shadow and starlight. Their magical camouflage can shelter more than their own bodies.</p>
         </section>
     
+        <section class="lore-section" id="in-the-world">
+            <h2>A shadow big enough for two</h2>
+            <p>Imagine looking down from a rooftop and losing sight of an entire winged cat. Now imagine losing sight of the person standing beside it as well. A Prowler can extend its camouflage to somebody in its care.</p>
+            <p>It’s easy to see what <a class="codex-link" href="/zara#ritual-hunt">a hunter</a> might admire in their silence. In the <a class="codex-link" href="/urban-jungle#marks-of-the-hunt">Urban Jungle</a> an entire wingspan can pass over a street without the slightest sound.</p>
+            <p>The Duskkin revere these creatures as protectors. Their moonlit hunt is a rare honour. A Prowler is a creature of the land, quite distinct from a <a class="codex-link" href="/duskkin-shadow-beasts">Shadow Beast</a> joined to an individual hunter by a blood pact.</p>
+        </section>
         <section class="lore-section">
             <h2>Description</h2>
-            <p>A Prowler brings together a great cat’s grace, an immense wingspan and fur that seems woven from darkness and stars. Its presence is tied to Duskkin territory, where the Duskkin honour it as a protector.</p>
-            <p>Yukon shows what that protection can look like in a London alley. Taking a form he once encountered on a mission, he spreads his wings around his companions and hides the entire group behind magical camouflage. Watching safely from beneath them makes the creature’s beauty immediately practical.</p>
-            <h3>Background</h3>
             <p>These magnificent beings resemble enormous felines with expansive wings, their bodies woven from shadows and starlight, their fur a shimmering tapestry of the night sky. Born in ancient days when the first Duskkin faced annihilation by dark forces, shamans called to the spirits of the land for aid. In response, the mists coalesced, forming into the first Prowlers—protectors imbued with the land&#x27;s essence. Their spectral nature grants them extraordinary abilities: they pass through solid barriers like wisps of cloud and glide silently through the air on wings that make no sound, unseen by all but the most attuned observers. A Prowler&#x27;s gaze can pierce the veil between worlds, revealing the true essence of any being, mortal or otherwise. The bond between Prowlers and Duskkin has endured through ages—revered as sacred guardians and the living embodiment of the clan&#x27;s connection to their territory. In battle, their spectral forms haunt the battlefield&#x27;s edges, striking terror into enemies&#x27; hearts. But they are more than fierce protectors; they are guides and companions whose wisdom helps steer Duskkin society. For a Duskkin to hunt a Prowler through the sacred moonlit rite is considered the highest honour. Their blood grants the elusive phasing ability.</p>
         </section>
     
@@ -396,7 +416,8 @@
             <p style="color: #8ab4d4; font-size: 0.95rem; margin-bottom: 1rem;">Discover where your allegiance lies in the world of Silver Clouds.</p>
             <a href="/faction-quiz" style="display: inline-block; padding: 0.8rem 2rem; background: rgba(15, 76, 117, 0.15); border: 1px solid rgba(50, 130, 184, 0.3); color: #3282b8; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.3s ease;">Take the Faction Assessment</a>
         </section>
-    </main>
+    <p class="world-guide-link" style="text-align:center;margin:2rem auto"><a href="/world-guide/#duskkin" style="color:#92e5f8;text-underline-offset:4px">World Guide · The Duskkin and the Urban Jungle</a></p>
+</main>
 
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">×</span>

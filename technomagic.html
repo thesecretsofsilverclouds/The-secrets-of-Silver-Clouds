@@ -110,25 +110,42 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "@id": "https://thesecretsofsilverclouds.com/technomagic#webpage",
   "name": "Technomagic | The Secrets of Silver Clouds",
   "url": "https://thesecretsofsilverclouds.com/technomagic",
   "inLanguage": "en-GB",
   "isPartOf": {
     "@type": "WebSite",
+    "@id": "https://thesecretsofsilverclouds.com/#website",
     "name": "The Secrets of Silver Clouds",
     "url": "https://thesecretsofsilverclouds.com/"
   },
   "about": {
     "@type": "Book",
+    "@id": "https://thesecretsofsilverclouds.com/#book",
     "name": "The Secrets of Silver Clouds",
     "author": {
       "@type": "Person",
+      "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver",
       "name": "Silent Silver"
     }
   },
-  "description": "A bookmark becomes a vehicle, a train passes through buildings, and a phone call appears in the air. Magic has become something London uses every day."
+  "description": "A bookmark becomes a vehicle, a train passes through buildings, and a phone call appears in the air. Magic has become something London uses every day.",
+  "image": "https://thesecretsofsilverclouds.com/images/codex-refresh/technomagic-approved.webp",
+  "mainEntity": {
+    "@type": "Thing",
+    "name": "Technomagic",
+    "subjectOf": {
+      "@type": "CreativeWork",
+      "@id": "https://thesecretsofsilverclouds.com/partners/#silver-clouds-universe",
+      "name": "The Secrets of Silver Clouds",
+      "creator": {
+        "@id": "https://thesecretsofsilverclouds.com/story/#silent-silver"
+      }
+    }
+  }
 }
-    </script>
+</script>
     <link rel="stylesheet" href="/css/lore-shell.css">
     <script src="/js/lore-shell.js?v=20261106" defer></script>
 </head>
@@ -138,7 +155,7 @@
             <a href="/#codex" class="back-btn">← Back to Codex</a>
         </nav>
     </header>
-    <main class="lore-container">
+    <main class="lore-container" data-spoiler-free>
         <section class="lore-hero" data-codex-art="20260916"><img width="1254" height="1254" src="/images/codex-refresh/technomagic-approved.webp" alt="A phone projects a blue holographic caller beside an engraved bookmark, with London beyond the window." decoding="async" fetchpriority="high"></section>
         <section class="lore-title">
             <h1>Technomagic</h1>
@@ -148,33 +165,29 @@
         </section>
         <section class="lore-section">
             <h2>Summary</h2>
-            <p>Technomagic combines human engineering with knowledge from the realms brought together by the Merging. A bookmark becomes a vehicle, a train passes through buildings and a phone call appears in the air: magic has become part of London's everyday machinery.</p>
+            <p>Technomagic brings human engineering together with the magical knowledge exchanged after <a class="codex-link" href="/the-merging">the Merging</a>. Londoners use it to get to work, ring home and play a surprisingly demanding board game.</p>
         </section>
-        <section class="lore-section">
-            <h2>Description</h2>
-            <p>Technomagic is easiest to understand while commuting. The Streamliner slips through a building instead of going around it; a Rune Rider unfolds from a metallic bookmark; a smartphone puts a caller’s hologram into the space beside you. Spells are part of the machinery.</p>
-            <p>These conveniences grew from an exchange between humans and the beings who crossed into their world. Engineers acquired new forces to work with, and magical craftspeople acquired new tools. The result runs through everyday life, making the extraordinary familiar enough to miss your stop in.</p>
-            <h3>Background</h3>
-            <p>Technomagic represents the bleeding edge of supernatural innovation—a synthesis of arcane principles and cutting-edge technology that is fundamentally reshaping how magic operates in the modern world. What began as experimental tinkering by isolated practitioners has evolved into a full-fledged discipline that threatens to upend millennia of magical tradition.</p>
-            <h3>Origins & Development</h3>
-            <p>The first successful technomagical devices emerged in the late 20th century, when practitioners began incorporating computer processors and electronic components into traditional magical focuses. Early attempts often ended in spectacular failures—circuits overloaded by magical energy, spells corrupted by electrical interference, and devices that developed disturbing levels of autonomous behavior.</p>
-            <p>However, persistent research revealed that certain materials and configurations could harmonize technological and magical frequencies. Silicon infused with powdered dragon scale, copper wound according to geometric patterns derived from ancient sigils, and batteries charged with elemental energy became the building blocks of a new magical revolution.</p>
-            <h3>Applications</h3>
-            <p>Modern technomagic manifests in various forms. Runescripted smartphones allow instant communication across dimensional barriers. Enchanted drones patrol areas inaccessible to human agents. Weapons incorporating both ballistics and mystical energy channels give ordinary humans the ability to harm supernatural entities.</p>
-            <p>The <a href="/duskkin" class="codex-link">Duskkin</a> have proven particularly adept at technomagical integration, their cybernat ure providing natural affinity for blending circuits and spells. Their innovations have produced everything from weapons that drain life force to implants that enhance magical perception.</p>
-            <h3>Controversies</h3>
-            <p>Traditional magical organizations view technomagic with deep suspicion. <a href="/the-church" class="codex-link">The Church</a> condemns it as an abomination that corrupts the purity of divine gifts. <a href="/the-order" class="codex-link">The Order</a> sees it as dangerous hubris that could unleash forces beyond mortal control. Even many independent practitioners worry that relying on technology makes magic accessible to those who haven't earned it through years of study and sacrifice.</p>
-            <p>Despite these objections, technomagic's practical advantages make it increasingly prevalent. In a world where supernatural threats grow more sophisticated and numerous, those who refuse to adapt may find themselves outmatched.</p>
+        <section class="lore-section" id="in-the-world">
+            <h2>Your boss is pacing up and down beside you</h2>
+            <p>All you did was answer the phone.</p>
+            <p>A swipe across the screen and the air beside you shimmers. Runes in a smartphone can put a hologram of the caller right there in the street with you. A screening device takes another approach, combining a computer screen with a crystal ball to let people see and speak over great distances.</p>
+            <p>Holograms still leave a little room for human error. Ask <a class="codex-link" href="/anarchy-balthazar">Anarchy</a> how he managed to mistake a cafeteria for an underground vault. He was reading his holographic map upside down.</p>
+            <h3>Who makes these things?</h3>
+            <p>When the realms opened up, human engineers began working with magic. Craftspeople from the other realms got their hands on new tools in return. Those who learnt to work in both traditions became known as technomages, and factions compete to hire them.</p>
+            <p>You can see the exchange at work on a London commute. Crystal cells in a <a class="codex-link" href="/rune-rider">Rune Rider</a> draw in magic while it’s parked. On the <a class="codex-link" href="/streamliner">Streamliner</a>, kinetic spells help electric motors move a whole train.</p>
+            <h3>Your move</h3>
+            <p>At <a class="codex-link" href="/mi6">MI6</a>, <a class="codex-link" href="/goaden-reeves">Goaden</a> and <a class="codex-link" href="/kartel-hammond">Kartel Hammond</a> sit hunched over a glowing board. The pieces are made of energy. Goaden reaches across with his <a class="codex-link" href="/presence">Presence</a> and the pieces shift into a new formation.</p>
+            <p>Kartel’s reply is to change the shape of the ground beneath them.</p>
         </section>
         <section class="lore-section">
             <h2>Examples</h2>
             <ul class="abilities-list">
-                <li>Runescripted Communication Devices</li>
-                <li>Enchanted Surveillance Systems</li>
-                <li>Hybrid Energy Weapons</li>
-                <li>Dimensional Navigation Tools</li>
-                <li>Cybermagical Implants</li>
-                <li>Automated Ward Networks</li>
+                <li>Holographic phone calls</li>
+                <li>Crystal-ball screening devices</li>
+                <li>Folding Rune Riders</li>
+                <li>The Streamliner</li>
+                <li>Holographic board games</li>
+                <li>Duskkin armour</li>
             </ul>
         </section>
         <section class="lore-section" aria-labelledby="technomagic-reading-title">
@@ -187,7 +200,8 @@
             <p style="color: #8ab4d4; font-size: 0.95rem; margin-bottom: 1rem;">Discover where your allegiance lies in the world of Silver Clouds.</p>
             <a href="/faction-quiz" style="display: inline-block; padding: 0.8rem 2rem; background: rgba(15, 76, 117, 0.15); border: 1px solid rgba(50, 130, 184, 0.3); color: #3282b8; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.3s ease;">Take the Faction Assessment</a>
         </section>
-    </main>
+    <p class="world-guide-link" style="text-align:center;margin:2rem auto"><a href="/world-guide/#streamliner" style="color:#92e5f8;text-underline-offset:4px">World Guide · Getting round the city</a></p>
+</main>
 
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">×</span>
