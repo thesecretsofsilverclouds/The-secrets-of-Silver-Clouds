@@ -1028,7 +1028,7 @@ window.SCPartnerProjectCatalog = {
       "validation": "How many readers return across two weeks and follow a complete story thread?",
       "status": "Public Worldstream experiment; structured editorial pilot proposed",
       "sources": [
-        "https://thesecretsofsilverclouds.com/worldstream/app/",
+        "https://thesecretsofsilverclouds.com/worldstream/",
         "https://thesecretsofsilverclouds.com/read-play/"
       ]
     },

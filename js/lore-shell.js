@@ -20,7 +20,7 @@
   brand.prepend(make('small', '', 'THE SECRETS OF'));
   nav.prepend(brand);
   nav.setAttribute('aria-label', 'Silver Clouds navigation');
-  nav.append(link('Worldstream', '/worldstream/app/', 'sc-lore-nav-link sc-lore-nav-secondary'));
+  nav.append(link('Worldstream', '/worldstream/', 'sc-lore-nav-link sc-lore-nav-secondary'));
   nav.append(link('Partners', '/partners/', 'sc-lore-nav-link sc-lore-nav-secondary'));
   nav.append(link('Read free', '/episode-one/', 'sc-lore-nav-link sc-lore-read'));
 
@@ -159,7 +159,7 @@
     });
   }
   const footer = make('footer', 'sc-lore-footer');
-  footer.append(make('p', '', 'The Secrets of Silver Clouds · Created by Silent Silver'), link('Read free', '/episode-one/', ''), link('Worldstream', '/worldstream/app/', ''), link('All experiences', '/read-play/', ''), link('Partners', '/partners/', ''));
+  footer.append(make('p', '', 'The Secrets of Silver Clouds · Created by Silent Silver'), link('Read free', '/episode-one/', ''), link('Worldstream', '/worldstream/', ''), link('All experiences', '/read-play/', ''), link('Partners', '/partners/', ''));
   main.append(footer);
   const discovery = document.createElement('script');
   discovery.src = '/js/site-discovery.js?v=20261106';

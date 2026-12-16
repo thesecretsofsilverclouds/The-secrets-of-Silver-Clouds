@@ -3,11 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Worldstream | The Secrets of Silver Clouds</title>
-  <!-- /worldstream/ is the address to share; /worldstream/app/ is where the
-       reader happens to live. The canonical therefore points at this page, so
-       links, shares and search results all settle on the short form and the app
-       path stays free to move. -->
+  <title>WorldStream · Living London | The Secrets of Silver Clouds</title>
+  <meta name="description" content="Explore a shared magical London in real time. Follow characters on a living map, watch illustrated scenes and listen to London Lo-fi and Sanctuary FM.">
   <link rel="canonical" href="https://thesecretsofsilverclouds.com/worldstream/">
   <!-- The redirect below is JavaScript, and social crawlers do not run it. This
        page is what they read, so the card lives here rather than on the reader,
@@ -25,8 +22,20 @@
   <meta name="twitter:title" content="Worldstream — a living epic fantasy novel, unfolding now">
   <meta name="twitter:description" content="One shared magical London, running in real time. The story is there when you arrive.">
   <meta name="twitter:image" content="https://thesecretsofsilverclouds.com/images/worldstream-hero.jpg">
-  <script>location.replace((location.protocol === 'file:' ? 'http://127.0.0.1:4323' : '') + '/worldstream/app/' + location.search + location.hash);</script>
-  <noscript><meta http-equiv="refresh" content="0; url=/worldstream/app/"></noscript>
+
+  <script>
+    // Fragments are only visible in the browser. Keep old links with their original ledger.
+    const legacy = /^#(?:scene[=-]|dispatch(?:-|$)|beat-|discuss-|clocks$|clock-)/.test(location.hash)
+      || new URLSearchParams(location.search).has('legacy');
+    const target = location.protocol === 'file:' ? 'http://127.0.0.1:4323/worldstream/app/'
+      : legacy ? '/worldstream/app/' : 'https://london.thesecretsofsilverclouds.co.uk/worldstream/';
+    location.replace(target + location.search + location.hash);
+  </script>
 </head>
-<body><a href="/worldstream/app/">Worldstream</a></body>
+<body>
+  <h1>WorldStream · Living London</h1>
+  <p>Follow a shared magical London as it unfolds in real time. <a href="https://london.thesecretsofsilverclouds.co.uk/worldstream/">Enter WorldStream</a> or <a href="/world-guide/">meet the people and places in the World Guide</a>.</p>
+  <p><a href="/worldstream/app/?legacy=1">Visit the original reader</a> for earlier scenes and discussions.</p>
+  <noscript>WorldStream needs JavaScript to play scenes and radio.</noscript>
+</body>
 </html>
