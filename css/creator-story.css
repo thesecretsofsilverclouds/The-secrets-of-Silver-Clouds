@@ -11,3 +11,8 @@
 .early-review blockquote{margin:0;font-family:Cinzel,Georgia,serif;font-size:clamp(24px,3vw,36px);line-height:1.5;color:var(--text-hi)}
 .early-review .eyebrow{margin-bottom:14px}.early-review .actions{margin-top:20px}
 @media(max-width:800px){.early-art-grid,.early-review{grid-template-columns:1fr}.early-art-sheet{min-height:0}.early-art-sheet img{max-height:560px}.early-review{gap:24px}}
+@media(max-width:480px){
+  .site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
+  .site-footer .footer-grid > :first-child{grid-column:1/-1}
+}
+@media(max-width:359px){.site-footer .footer-grid{grid-template-columns:minmax(0,1fr)}}
