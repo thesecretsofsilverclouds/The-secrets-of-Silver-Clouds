@@ -2869,7 +2869,7 @@ const updates = [
                 },
                 {
                     date: "October 2025",
-                    content: "📝 The Inevitability of Animantasy - Read my latest LinkedIn article about creating a new genre and why it had to exist. #Animantasy #WritingCommunity",
+                    content: "📝 The Inevitability of Animantasy - Read my latest LinkedIn article on why I use the Animantasy label for the fantasy I write. #Animantasy #WritingCommunity",
                     link: "https://www.linkedin.com/posts/silent-silver-3b8312137_publishing-animantasy-thesecretsofsilverclouds-activity-7382080783756476416-NEDQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAACFT9LwB3twxPC0iUZ9fSGu0vyZWLXwa8u0",
                     linkText: "Read Full Article"
                 }
