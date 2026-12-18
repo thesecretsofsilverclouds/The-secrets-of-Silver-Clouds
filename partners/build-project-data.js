@@ -317,7 +317,7 @@ window.SCPartnerProjectData = {
       id: "wooburn",
       title: "Wooburn Forest",
       hook: "A forest on a floating mountain preserves memories in its trees. Touch a glowing carving, and a moment someone left behind can live again.",
-      audience: "Emotional fantasy and relationship-story audiences. A family memory tale would be a separately selected adaptation; other source scenes include adult romance.",
+      audience: "Readers of reflective fantasy and listeners who enjoy short, character-led stories.",
       status: "Novel scenes, memory lore and forest artwork · dedicated production to develop",
       commercialRoute: "Start with one intimate memory story whose appeal stands on its own, then test whether the setting supports further tales.",
       silentBrings: ["The memory-tree premise, forest ecology and source scenes", "Environment references, creatures and a world that connects intimate memories with adventure"],
@@ -328,9 +328,9 @@ window.SCPartnerProjectData = {
       ],
       recommendedFormats: [
         {
-          id: "audio", label: "A memory told in sound", buyer: "An audio producer or relationship-led fiction publisher",
+          id: "audio", label: "A memory told in sound", buyer: "An audio producer or short fiction publisher",
           commercialRoute: "Commission one short memory encounter before considering a connected audio collection.",
-          pilot: { title: "The moment in the tree", scope: ["Bring one visitor into one preserved memory", "Let the encounter change a present-day relationship or understanding"], existing: ["The memory-tree device and source prose", "Forest, creature and atmospheric visual references"], needed: ["A short script or adaptation with a clear emotional arc", "Performance direction and a contained audio-production plan"] }
+          pilot: { title: "The moment in the tree", scope: ["Bring one visitor into one preserved memory", "Let a sound from the memory take on new meaning as the visitor leaves"], existing: ["The memory-tree device and source prose", "Forest, creature and atmospheric visual references"], needed: ["A short script or adaptation with a clear emotional arc", "Performance direction and a contained audio-production plan"] }
         },
         {
           id: "game", label: "Reflective narrative game", buyer: "A narrative or cozy-game developer and publisher",

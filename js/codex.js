@@ -1183,30 +1183,17 @@ const loreEntries = [
     "name": "Wooburn Forest",
     "type": "location",
     "image": "images/gallery-refresh/wooburn-memory-trees-thumb.webp",
-    "summary": "Look up through the clouds and you might see the roots first. Wooburn Forest grows on the crown of a floating mountain. People come here with their friends, families and sweethearts to leave a little of their time together in the trees.",
-    "description": "A pair of initials, perhaps. A date. The sort of thing you could walk straight past without giving it a second thought.\n\nIn Wooburn, a memory can cling to a carving. Run your fingertips over the glowing lines and for a moment you might find yourself inside somebody else’s afternoon. You can share the experience. There’s something lovely, and slightly daunting, about offering someone your hand before you touch the bark.\n\nOther trees have something different to say. There’s a tree here with notes inscribed in its bark. Give a musician like Goaden a couple of sticks and the whole wood can hear what’s written there.",
+    "summary": "Look up through the clouds and you might see the roots first. Wooburn Forest crowns a floating mountain, and its ancient trees keep the moments people leave behind.",
+    "description": "There’s a glimmer in the folds of the bark. You could blame the dappled sunlight, only the wind’s moved every leaf above your head and the little mark is still shining.\n\nFollow the carving with your fingertips. For a moment you can share a memory with the person who left it there.\n\nAnd if the marks happen to be musical notes, go and find a couple of sticks. Somewhere in Wooburn there’s a tree you can play.",
     "relatedEntries": [
-      "goaden-reeves",
       "mistwraith-stags",
-      "onari",
-      "ashai-bennet"
+      "presence",
+      "infinitys-quill"
     ],
-    "sourceParagraphs": [
-      "P01613",
-      "P01675",
-      "P01679",
-      "P01680",
-      "P01681",
-      "P01683",
-      "P01684",
-      "P01685",
-      "P01687",
-      "P01689",
-      "P01694"
-    ],
+    "sourceParagraphs": [],
     "coverage": "manuscript",
     "topics": [
-      "initials perhaps straight giving second thought memory cling carving fingertips glowing lines moment yourself inside somebody else’s afternoon share experience there’s lovely slightly daunting offering touch trees different notes inscribed musician goaden couple sticks whole what’s written"
+      "floating mountain memory trees glowing carvings music canopy sprites mistwraith stags will-o’-wisps"
     ]
   },
   {

@@ -23,13 +23,37 @@
   <meta name="twitter:description" content="One shared magical London, running in real time. The story is there when you arrive.">
   <meta name="twitter:image" content="https://thesecretsofsilverclouds.com/images/worldstream-hero.jpg">
 
+  <!-- london-destinations -->
+  <meta name="referrer" content="no-referrer">
   <script>
     // Fragments are only visible in the browser. Keep old links with their original ledger.
     const legacy = /^#(?:scene[=-]|dispatch(?:-|$)|beat-|discuss-|clocks$|clock-)/.test(location.hash)
       || new URLSearchParams(location.search).has('legacy');
     const target = location.protocol === 'file:' ? 'http://127.0.0.1:4323/worldstream/app/'
       : legacy ? '/worldstream/app/' : 'https://london.thesecretsofsilverclouds.co.uk/worldstream/';
-    location.replace(target + location.search + location.hash);
+    // Preserve existing reader and replay links. Pass only public destination fields on new visits.
+    function londonVisit(search, allowed) {
+  const params = new URLSearchParams(search);
+  const one = key => params.getAll(key).length === 1 ? params.get(key) : '';
+  const place = one('place');
+  if (!allowed.includes(place)) return null;
+  const result = {place};
+  if (place === 'wooburn') {
+    const tree = one('tree'), mark = one('mark'), memory = one('memory');
+    if (['fork','arch','spring'].includes(tree)) {
+      result.tree = tree;
+      if (['star','leaf','moon','feather'].includes(mark)) result.mark = mark;
+    }
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(memory)) result.memory = memory.toLowerCase();
+    if (one('from') === 'codex') result.from = 'codex';
+  }
+  return result;
+}
+    const visit = londonVisit(location.search, ["enchanted_ink","legion_hideout","mi6","big_ben_plaza","cafe","sanctuary","streamliner","wooburn"]);
+    const reader = legacy || location.protocol === 'file:';
+    const here = target;
+    const query = reader ? location.search : visit && !location.hash ? '?' + new URLSearchParams(visit) : '';
+    location.replace(here + query + location.hash);
   </script>
 </head>
 <body>
