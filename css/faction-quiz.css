@@ -1,0 +1,323 @@
+/* The Secrets of Silver Clouds — faction assessment and invitations */
+:root {
+  color-scheme: dark;
+  --ink: #060c1c;
+  --paper: #fff8ee;
+  --gold: #ffda93;
+  --aqua: #86e9ff;
+  --muted: #b6c5df;
+  --line: #91b8f240;
+  --serif: Georgia, "Times New Roman", serif;
+  --page: min(87%, 1320px);
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, ul { margin: 0 }
+body {
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 24% 30%, #122752, transparent 62%),
+    radial-gradient(ellipse at 96% 56%, #201737, transparent 58%), var(--ink);
+}
+img { display: block; max-width: 100%; height: auto }
+a { text-decoration: none; color: inherit }
+button { cursor: pointer; background: none; border: 0; color: inherit; font: inherit; padding: 0 }
+button:disabled { cursor: default; opacity: .68 }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--aqua); outline-offset: 5px }
+[tabindex="-1"]:focus { outline: none }
+h1,h2,h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; text-wrap: balance }
+h2 { font-size: clamp(1.8rem, 2.8vw, 2.9rem) }
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--page);
+  min-height: 80px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+.mast::after {
+  content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, #eec47b75, #c5d9ff30 60%, #eec47b62);
+}
+.wordmark,.mast nav,#mainNav,.actions,.after { display:flex; align-items:center }
+.wordmark { font: small-caps 600 1.52rem/.98 var(--serif); gap: 12px; letter-spacing: .02em }
+.wordmark svg { width: 42px; color: var(--gold); filter: drop-shadow(0 0 9px #ffbf5360) }
+.wordmark small { display: block; font: 600 .56rem/1.2 system-ui; text-transform: uppercase; letter-spacing: .36em; color: var(--gold); margin: 0 0 3px 1px }
+.mast nav { gap: 18px }
+#mainNav { list-style: none; padding: 0 }
+#mainNav:empty { display: none }
+#mainNav #glory-widget { margin: 0; padding: 6px 13px }
+.shrine-link,.plain,.text-link,.after a { font-size: .93rem; font-weight: 600; color: #e1e9ff }
+.shrine-link::before { content: '✦'; color: var(--gold); margin-right: 9px }
+.text-link,.after a { color: var(--aqua) }
+.shrine-link:hover,.plain:hover,.after a:hover,.text-link:hover { color: var(--gold) }
+.eyebrow,.rule,.progress span,.portrait span {
+  color: var(--aqua);
+  font: 700 .75rem/1.35 "Segoe UI",system-ui,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+}
+.eyebrow { display:flex; align-items:center; gap:14px }
+.eyebrow::after { content:''; height:1px; width:58px; background:linear-gradient(90deg,currentColor,transparent) }
+.hero { position: relative; isolation: isolate; margin-top: -80px; overflow: hidden; background:#060d20 }
+.hero::before, .hero::after, .hero-art {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1;
+}
+.hero-art { object-fit: cover; object-position: 65% 40%; max-width: 2080px; left: 50%; transform: translateX(-50%) }
+.hero::before {
+  content:""; z-index:0;
+  background: linear-gradient(90deg,#050d23db 0%,#080f23a6 25%,transparent 57%),
+    linear-gradient(180deg,#03091bc4, transparent 25%,transparent 69%,#060d20 100%);
+}
+.hero-copy {
+  margin: 0 auto; width: var(--page); position:relative;
+  padding: calc(80px + clamp(50px,6.4vw,110px)) 0 clamp(76px,7vw,130px);
+}
+.hero h1 {
+  margin: 19px 0 21px;
+  font-size: clamp(3.75rem,6.25vw,6.75rem);
+  line-height: .99;
+  letter-spacing: -.045em;
+  text-shadow: 0 3px 26px #030820a8;
+}
+.hero h1 em { color: var(--gold); font-weight: 400 }
+.lede { max-width: min(37vw, 430px); font-size: clamp(1.01rem,1.24vw,1.22rem); line-height: 1.58; color: #f2f2ff; text-shadow: 0 1px 8px #000; text-wrap:balance }
+.actions { gap: 12px; flex-wrap:wrap; margin-top: 26px }
+.primary,.secondary {
+  display:inline-flex; align-items:center; justify-content:center; gap:20px;
+  position: relative; padding: 13px 25px; min-height: 51px;
+  border: 1px solid #7594be; border-radius: 8px;
+  font-weight: 650; font-size: 1rem; line-height:1.35;
+  color: var(--paper); background: #0a1631e0;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.primary {
+  border-color: #ffedb6;
+  background: linear-gradient(162deg,#ffe8ae,#eab361);
+  color:#171023;
+  box-shadow: 0 0 23px #ffae4526, inset 0 0 0 3px #fff3d553;
+}
+.start-btn,.invite .primary { padding: 15px 30px; font-size:1.09rem }
+.primary span { font-family: var(--serif); font-size: 1.5rem; line-height: 1 }
+.primary:hover:enabled,.invite .primary:hover { background: #ffe7aa; box-shadow: 0 0 30px #ffae4552; transform: translateY(-2px) }
+.secondary:hover:enabled { background: #1b3154 }
+.hint { display: block; font-size:.85rem; margin-top:14px; color:#ccdaec }
+.lineup {
+  position:relative;
+  padding: 0 max(6.5%, (100% - 1320px) / 2) 44px;
+  background:linear-gradient(#060d20,#070d1c);
+}
+.rule { display:flex; align-items:center; gap:22px; color:var(--gold); justify-content:center }
+.rule::before,.rule::after {
+  content:''; height: 1px; flex:1;
+  background:linear-gradient(90deg,transparent,#e9c078a6);
+}
+.rule::after { transform: rotate(180deg) }
+.factions { display:grid; grid-template-columns: repeat(5,1fr); gap:clamp(10px,1.3vw,22px); margin-top:23px }
+.faction {
+  display:flex; flex-direction:column; align-items:stretch;
+  border:1px solid #b4c5ec50; border-radius:10px; overflow:hidden;
+  transition: border-color .24s,transform .24s;
+  background:#101931; box-shadow:0 8px 24px #0308198c;
+}
+.faction img { width:100%; aspect-ratio:2/1; object-fit:cover }
+.faction span {
+  border-top:1px solid #ffffff30; padding: 12px 3px;
+  font: 500 clamp(1rem,1.45vw,1.36rem)/1.1 var(--serif);
+}
+.faction:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-4px) }
+
+/* Choices */
+#quiz-screen, #result-screen { width: var(--page); max-width:1150px; margin:auto; padding:clamp(30px,6vh,70px) 0 55px }
+.progress { display: flex; align-items: center; gap: 24px; margin-bottom:clamp(24px,4vh,55px) }
+.track { height:3px; flex:1; background:#344668 }
+#progress-fill { height:100%; background:linear-gradient(90deg,#62e0fa,#ffdc97); transition:width .22s ease; position:relative }
+#progress-fill::after { content:''; position:absolute; right:-3px; top:-3px; width:9px; height:9px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 14px #ffe1a5 }
+.progress span { font-size:.9rem; letter-spacing:.1em; color:var(--gold); font-variant-numeric:tabular-nums }
+#question-container { display:grid; align-items:center; grid-template-columns: 1fr 1fr; gap:clamp(34px,5vw,84px) }
+.scene { animation:appear .32s ease }
+.scene img, .portrait { width:100%; border-radius:14px; border:1px solid #f2d99e85; box-shadow:0 15px 60px #0004; aspect-ratio:1.65; object-fit:cover }
+.scene img[src$="/legion.webp"] { height:auto; aspect-ratio:2/1 }
+.scene-text { margin-top:26px }
+.scene-text p+p { margin-top:13px; font: 400 clamp(1.34rem,1.94vw,1.91rem)/1.38 var(--serif); text-wrap:pretty }
+.answers-grid { display:grid; gap:11px; margin-top:26px }
+.answer-btn {
+  padding: 15px 20px; display: flex; gap:17px; align-items:center; text-align:left;
+  background:linear-gradient(105deg,#152955ed,#101a37a8);
+  font-size: clamp(1rem,1.22vw,1.12rem); line-height:1.38;
+  border-radius: 10px; border:1px solid #778ec661;
+  transition:border-color .18s, background .18s;
+}
+.letter {
+  width:30px; height:30px; flex:none; border-radius:50%; border:1px solid #8ca9d968;
+  color:var(--aqua); font:500 .95rem/1 var(--serif); display:grid; place-items:center;
+}
+.answer-btn.prior { border-color:#a3dff7 }
+@media(hover:hover) {
+  .answer-btn:hover { border-color:var(--aqua); background:#203964 }
+}
+.answer-btn.selected { background: #453754; border-color: var(--gold) }
+.selected .letter { background: var(--gold); color: var(--ink) }
+
+/* Faction, Guardian and Holy Item */
+#result-screen { animation:appear .55s ease }
+.verdict, .gifts { display:grid; grid-template-columns:1fr 1fr; gap:3.6%; align-items:center }
+.portrait { position:relative; overflow:hidden }
+.portrait img { object-fit:cover; width:100%; height:100%; object-position:50% 24% }
+.portrait span { position:absolute; bottom:0; left:0; padding:26px 18px 14px; width:100%; color:var(--gold); background:linear-gradient(transparent,#040b1bf0) }
+.reading h1,.invite h1 { margin:10px 0; font-size:clamp(2.6rem,4.6vw,4.6rem); letter-spacing:-.04em }
+.motto,.invite-line { color:var(--gold); font:italic clamp(1.18rem,1.65vw,1.5rem)/1.3 var(--serif); text-wrap:balance }
+.memory { margin:18px 0 12px; color:#d7dff4 }
+.memory b { display:block; font-size:.83rem; color:var(--aqua); margin-bottom:3px }
+.receipt,.share-status { color:var(--muted); font-size:.87rem }
+#result-screen .rule { margin:34px 0 23px }
+.gifts { align-items:stretch; gap:20px }
+.gift { display:grid; grid-template-columns: 34% 1fr; gap:20px; padding:16px; align-items:center; border:1px solid var(--line); border-radius:14px; background:#101e38a6 }
+.frame { display:grid; align-items:center; justify-items:center }
+.frame img { max-height:210px; border-radius:8px; border:1px solid #ffda938c }
+.gift h3 { font-size: clamp(1.26rem,1.65vw,1.62rem); margin:8px 0; overflow-wrap:anywhere }
+.gift p:last-child { font-size:.92rem; color:#d4def1 }
+.send { text-align:center; margin:34px auto 6px }
+.send h2, .invite h2 { font-size: clamp(1.5rem,2.2vw,2rem) }
+#comparison { color:#d2dbec; margin-top:9px }
+.send .actions { justify-content:center; margin-top:18px }
+.share-status { width:100%; min-height:1.5em; overflow-wrap:anywhere }
+.share-status textarea { display:block; width:min(100%,420px); margin:8px auto; height:110px; font:inherit }
+.preview-card { color:var(--aqua); min-height:44px; padding:0 10px; text-decoration:underline; text-underline-offset:5px }
+.card-view { width:auto; border:0; border-radius:0; text-align:center; background:var(--ink) }
+.card-view img { max-height:calc(90svh - 58px); max-width:94vw }
+.card-view .plain { padding:12px 25px; margin:3px }
+.after { border-top:1px solid var(--line); padding-top:23px; gap:16px 36px; flex-wrap:wrap; justify-content:center }
+.invitation .mast { justify-content:center }
+.invite { text-align:center; width:min(92%,750px); margin:clamp(20px,5vh,70px) auto }
+.invite img { border-radius:16px; border:1px solid #fed78b7a }
+.invite .rule { margin-top:24px }
+.invite h2 { margin:26px 0 18px }
+.invite .details { padding:0 0 30px }
+
+/* The reveal and the optional faction introductions */
+dialog {
+  background:#0c1832; padding:0; width:min(92%,570px);
+  color:inherit; border:1px solid #ffda9385; border-radius:16px;
+  box-shadow:0 30px 96px #0009;
+}
+dialog[open] { animation:appear .22s ease }
+dialog::backdrop { background:#020719cc; backdrop-filter:blur(7px) }
+body:has(dialog[open]) { overflow:hidden }
+.details { padding: clamp(22px,3vw,36px) }
+.details h2 { margin:11px 0 16px }
+.details p:not(.eyebrow,.rule,.invite-line) { color:#dee8fb }
+.details .text-link { display:inline-block; margin-top:19px }
+.dismiss {
+  position:absolute; top:12px; right:12px; background:#060d20dc;
+  border-radius:50%; border:1px solid #fff8;
+  width:42px; height:42px; font:1.7rem/1 system-ui;
+}
+#fate-cinematic {
+  max-height:none; max-width:none; width:100%; height:100%;
+  border:0; border-radius:0; margin:0; overflow:hidden; background:#070e24;
+  text-align:center; isolation:isolate;
+}
+#fate-cinematic[open] { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:25px; padding:0 14px 9svh }
+#fate-cinematic img,#fate-cinematic::before,#fate-cinematic::after { position:absolute; width:100%; height:100%; inset:0; z-index:-1 }
+#fate-cinematic img { object-fit:cover; object-position:50% 33%; animation:arrive 3s ease-out both }
+#fate-cinematic::before { content:''; background:linear-gradient(transparent 50%,#040916de 95%); z-index:0 }
+#fate-cinematic::after { content:''; background:radial-gradient(ellipse at center, #ffcf81, #fff8eb 25%, transparent 72%); animation:light 2.85s ease-out both; z-index:1; pointer-events:none }
+#fate-title { position:relative; font:italic 400 clamp(2.4rem,5.7vw,6.1rem)/1.1 var(--serif); text-shadow:0 4px 19px #091329; animation:appear 1s ease .35s both }
+@keyframes arrive { from {transform:scale(1.1)} to {transform:scale(1)} }
+@keyframes light { 0%,80% {opacity:0} 96% {opacity:.88} 100% {opacity:.65} }
+@keyframes appear { from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:none} }
+@media(min-width:2080px) {
+  .hero-art { mask-image:linear-gradient(90deg,transparent,#000 18%,#000 89%,transparent) }
+}
+@media(max-width:1050px) {
+  :root { --page:91% }
+  .hero::before { background:linear-gradient(90deg,#050d23ed,#070f25a3 35%, transparent 65%),linear-gradient(#020a1bbd,transparent 22%,transparent 68%,#060d20) }
+  .hero-art { object-position: 52% 38% }
+  .lede { max-width:41vw }
+  .answer-btn { padding:13px; gap:12px }
+  #question-container { grid-template-columns:.92fr 1fr }
+  .gift { padding:13px; gap:13px }
+  .faction span { padding:11px 0 }
+}
+@media(max-width:760px) {
+  :root { --page:90% }
+  .mast { min-height:63px }
+  .wordmark { font-size:1.15rem; gap:7px }
+  .wordmark svg { width:31px }
+  .wordmark small { font-size:.48rem }
+  .mast nav { gap:8px }
+  .shrine-link { font-size:.83rem }
+  #mainNav #glory-widget { font-size:.76rem; padding:6px 9px }
+  .hero { margin-top:0 }
+  .hero-art { height:clamp(254px,70vw,386px); object-position:87% 33% }
+  .hero::before { height:clamp(255px,70vw + 1px,387px); background:linear-gradient(transparent 56%,#060d20) }
+  .hero-copy { text-align:center; padding:clamp(230px,62vw,343px) 0 35px }
+  .hero-copy .eyebrow { justify-content:center }
+  .hero-copy .eyebrow::before { content:''; width:58px; height:1px; background:linear-gradient(90deg,transparent,currentColor) }
+  .hero h1 { margin:13px 0 15px; font-size:clamp(3rem,12.8vw,4.1rem) }
+  .lede { max-width:430px; margin:auto; text-wrap:pretty; font-size:1rem; line-height:1.43 }
+  .hero .actions { justify-content:center; margin-top:21px }
+  .hint { margin-top:10px }
+  .start-btn { padding:13px 22px; min-width:210px }
+  .lineup { padding:0 5% 30px }
+  .factions { grid-template-columns: repeat(6,1fr); gap:10px; margin-top:17px }
+  .faction { grid-column:span 2 }
+  .faction:nth-child(-n+2) { grid-column:span 3 }
+  .faction span { font-size:1rem }
+  .faction img { aspect-ratio:auto; height:clamp(76px,21vw,135px) }
+  .eyebrow,.rule { font-size:.69rem }
+  .rule { gap:11px }
+  #quiz-screen,#result-screen { padding:18px 0 32px; max-width:540px }
+  .progress { margin-bottom:16px; gap:17px }
+  #question-container,.verdict,.gifts { grid-template-columns:1fr; gap:20px }
+  .scene img { height:clamp(116px,22svh,235px); border-radius:10px }
+  .scene-text { margin-top:15px }
+  .scene-text p+p { font-size:clamp(1.1rem,4.8vw,1.36rem); margin-top:7px; line-height:1.32 }
+  .question-text { font-size:clamp(1.38rem,5.6vw,1.75rem) }
+  .answers-grid { gap:8px; margin-top:13px }
+  .answer-btn { padding:10px 12px; font-size:.96rem; line-height:1.32; min-height:49px }
+  .letter { width:26px; height:26px; font-size:.85rem }
+  .portrait { aspect-ratio:2/1 }
+  .memory { margin:12px 0 8px }
+  .reading h1 { margin:6px 0 }
+  #result-screen .rule { margin:25px 0 15px }
+  .gifts { gap:11px }
+  .gift p:last-child { font-size:.88rem; line-height:1.38 }
+  .gift h3 { margin:5px 0 }
+  .send { margin-top:24px }
+  .preview-card { flex-basis:100% }
+  .after { gap:16px 18px }
+  .after a,.after .plain { font-size:.88rem }
+  .primary,.secondary { padding:13px 18px }
+}
+@media(max-width:460px) {
+  /* Keep the close button off the faces at the edges of the artwork. */
+  #profile form { position:relative }
+  #profile .dismiss { top:10px }
+  .mast nav:has(.glory-nav-item) .shrine-link { display:none }
+  #retake .actions > * { width:100% }
+}
+@media(max-height:740px) and (max-width:760px) {
+  .hero-art { height:min(66vw,39svh); object-position:90% 38% }
+  .hero::before { height:min(66vw + 1px,39svh + 1px) }
+  .hero-copy { padding: min(58vw,34svh) 0 24px }
+  .hero h1 { font-size:clamp(2.55rem,11vw,3.25rem); margin:10px 0 }
+  .hero .actions { margin-top:13px }
+  .lede { font-size:.95rem }
+}
+@media(max-height:690px) and (max-width:760px) {
+  .scene img { height:99px }
+  #quiz-screen { padding-top:10px }
+  .progress { margin-bottom:10px }
+  #question-container { gap:13px }
+  .scene-text p+p { font-size:1.04rem }
+  .answer-btn { padding:8px; font-size:.94rem }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important }
+}

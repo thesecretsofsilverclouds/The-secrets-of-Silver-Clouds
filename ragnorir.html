@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 
 <head>
     <!-- Google tag (gtag.js) -->
@@ -16,16 +16,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ragnorir | The Secrets of Silver Clouds</title>
     <meta name="description"
-        content="Meet Lad, his Guardian Ten and the Ragnorir, a faction with Viking and Scottish influences and a powerful affinity for storms.">
+        content="Meet the Ragnorir, a Scottish faction in The Secrets of Silver Clouds. Visit a Highland cèilidh and discover how Lad and his Guardian Ten wield the storm.">
     <meta property="og:title" content="Ragnorir | The Secrets of Silver Clouds">
-    <meta property="og:description" content="Meet Lad, his Guardian Ten and the Ragnorir, a faction with Viking and Scottish influences and a powerful affinity for storms.">
+    <meta property="og:description" content="Meet the Ragnorir, a Scottish faction in The Secrets of Silver Clouds. Visit a Highland cèilidh and discover how Lad and his Guardian Ten wield the storm.">
     <meta property="og:image" content="https://thesecretsofsilverclouds.com/images/gallery-refresh/ragnorir-fortress.webp">
     <meta property="og:url" content="https://thesecretsofsilverclouds.com/ragnorir">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="The Secrets of Silver Clouds">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ragnorir | The Secrets of Silver Clouds">
-    <meta name="twitter:description" content="Meet Lad, his Guardian Ten and the Ragnorir, a faction with Viking and Scottish influences and a powerful affinity for storms.">
+    <meta name="twitter:description" content="Meet the Ragnorir, a Scottish faction in The Secrets of Silver Clouds. Visit a Highland cèilidh and discover how Lad and his Guardian Ten wield the storm.">
     <meta name="twitter:image" content="https://thesecretsofsilverclouds.com/images/gallery-refresh/ragnorir-fortress.webp">
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&family=Lato:wght@300;400;700&display=swap"
@@ -400,6 +400,35 @@
                 grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             }
         }
+        .highland-welcome {
+            display: grid;
+            grid-template-columns: 1.04fr 1fr;
+            grid-template-areas: "picture heading" "picture story";
+            grid-template-rows: auto 1fr;
+            column-gap: clamp(24px, 3vw, 44px);
+        }
+        .highland-heading { grid-area: heading }
+        .highland-heading .sc-lore-eyebrow {
+            color: #93dbee;
+            font-size: 0.73rem;
+            margin: 0 0 .5rem;
+        }
+        .highland-story { grid-area: story }
+        .highland-picture { grid-area: picture; align-self: center; cursor: zoom-in }
+        .highland-picture img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            border: 1px solid #82bde74d;
+        }
+        .highland-story p:last-child, #faction-lore > p:last-child { margin-bottom: 0 }
+        .highland-welcome ~ p, #daily-life p, #honour p { max-width: 78ch }
+        @media (max-width: 1050px) {
+            .highland-welcome { display:block }
+            .highland-picture { display:block; margin:0 0 1.25rem }
+            .highland-story p { max-width: 78ch }
+        }
     </style>
 
     <script type="application/ld+json">
@@ -426,7 +455,7 @@
       "name": "Silent Silver"
     }
   },
-  "description": "Meet Lad, his Guardian Ten and the Ragnorir, a faction with Viking and Scottish influences and a powerful affinity for storms.",
+  "description": "Meet the Ragnorir, a Scottish faction in The Secrets of Silver Clouds. Visit a Highland cèilidh and discover how Lad and his Guardian Ten wield the storm.",
   "image": "https://thesecretsofsilverclouds.com/images/gallery-refresh/ragnorir-fortress.webp",
   "mainEntity": {
     "@type": "Thing",
@@ -455,74 +484,70 @@
         </nav>
     </header>
 
-    <main class="lore-container">
+    <main class="lore-container" data-spoiler-free>
         <section class="lore-hero" data-codex-art="20260916"><img width="1672" height="941" src="/images/gallery-refresh/ragnorir-fortress.webp" alt="A blue-lit fortress rises among snowbound cliffs, bridges and frozen stone battlements." decoding="async" fetchpriority="high"></section>
 
         <section class="lore-title">
             <h1>Ragnorir</h1>
             <div class="lore-tags">
                 <span class="lore-tag">Faction</span>
+                <span class="lore-tag">Scotland</span>
             </div>
         </section>
 
 
         <section class="lore-section">
             <h2>Summary</h2>
-            <p>Ragnorir is <a class="codex-link" href="/lad-ragnorir">Lad’s</a> faction. Look for Viking and Scottish influences in the warriors’ dress, a flash of storm light and, if Lad’s about, the great serpent round his shoulders.</p>
+            <p>The Ragnorir are a Scottish faction of warriors, smiths and healers led by <a class="codex-link" href="/lad-ragnorir">Lad</a>. He can split the sky with a swing of his axe. A good many of his people owe their lives to the rain that follows.</p>
+        </section>
+
+        <section class="lore-section" id="faction-lore" aria-labelledby="highland-welcome">
+            <div class="highland-welcome">
+                <div class="highland-heading">
+                    <p class="sc-lore-eyebrow">Faction lore</p>
+                    <h2 id="highland-welcome">A Highland welcome</h2>
+                </div>
+                <a class="highland-picture" href="/images/codex-refresh/ragnorir-welcome.webp" target="_blank" rel="noopener" aria-label="See the bridge to Ragnorir at full size in a new tab">
+                    <img src="/images/codex-refresh/ragnorir-welcome.webp"
+                         srcset="/images/codex-refresh/ragnorir-welcome-small.webp 768w, /images/codex-refresh/ragnorir-welcome.webp 1536w"
+                         sizes="(max-width: 1050px) 90vw, (max-width: 1240px) 47vw, 580px"
+                         width="1536" height="1024" loading="lazy" decoding="async"
+                         alt="A woman in green tartan looks back across a bridge lit by blue flames. The silver knot on her brooch is carved into the stone beside her.">
+                </a>
+                <div class="highland-story">
+                    <p>Imagine you’ve been invited to a cèilidh in the Scottish Highlands. It’s just across the bridge, your host assures you.</p>
+                    <p>“Mind the step.”</p>
+                    <p>You look down. A gust of wind parts the clouds beneath your boots and there, an awfully long way below you, is the floor of the glen.</p>
+                    <p>Blue flames dance along the parapet. There, cut deep into the stone, is the same Celtic knot that fastens her tartan at the shoulder. On her brooch, it fits in the palm of your hand. Here, it comes up to your waist.</p>
+                    <p>Across the bridge, dragons rear from the gables of a great hall. Tower upon tower climbs the mountainside behind it. If the old Norse tales of Asgard ever needed an illustration, this would do nicely.</p>
+                </div>
+            </div>
+            <h3>The trouble with becoming a legend</h3>
+            <p>Inside, the fiddler’s halfway through a reel. By the time you’ve got your breath back from the dancing, somebody’s pulled a bench up to the fire and the stories have started.</p>
+            <p>One fellow’s just reached the bit where he rode a bolt of lightning clean across the glen when a voice pipes up from the back.</p>
+            <p>“Are ye going to tell them where ye landed?”</p>
+            <p>There’s always somebody in the room who was there.</p>
         </section>
 
         <section class="lore-section" id="daily-life">
             <h2>On first-name terms with lightning</h2>
-            <p>The beads in <a class="codex-link" href="/lad-ragnorir">Lad’s</a> beard are carefully arranged. There’s a much bigger ornament round his shoulders, and it’s watching you.</p>
+            <p>Two people sitting opposite <a class="codex-link" href="/lad-ragnorir">Lad</a> can have quite different accounts of the evening. One’s been watching a ripple of light travel down the runes on a great serpent’s scales. The other’s been wondering why Lad keeps talking to his collar.</p>
             <p>“Easy now... Ten, it’s alright, mate.”</p>
-            <p>That’s the sound of Lad settling his <a class="codex-link" href="/ten-lightning-serpent">Guardian</a>. A hand rests on smooth scales. The great coils relax a little. Even a lightning serpent knows the voice of a friend.</p>
+            <p>It takes considerable power to see a Guardian without a Holy Item of your own. <a class="codex-link" href="/ten-lightning-serpent">Ten, the Lightning Serpent</a>, can coil round Lad’s shoulders or wind himself round the haft of <a class="codex-link" href="/stormcleaver">Stormcleaver</a>, Lad’s Holy Item.</p>
+            <p>And if Lad falls quiet halfway through a discussion of battle plans, give him a moment. He may be getting a second opinion from someone who’s been watching battles unfold for millennia.</p>
             <h3>When the rain comes</h3>
-            <p>Someone raised in Ragnorir has another reason to be glad of a gathering storm. In the hands of their healers rain can close a wound. Even thunder has its uses when there’s a bone to set.</p>
+            <p>The wood in that haft came from Yggdrasil, the World Tree of Norse mythology. Dwarven smiths forged the twin blades from fallen star-metal in the heart of a volcano. The same ancient power that hums along their edges gave Ten life.</p>
+            <p>In Lad’s hands, Stormcleaver can send a wall of wind roaring across a battlefield. Let him reverse the flow of magic through the axe and rain begins to fall, closing wounds as it runs over the skin.</p>
+            <p>Among the Ragnorir, storm healing passes from one generation to the next. Their healers can draw infection from a wound with lightning and set a broken bone with thunder. You can see why, in this particular corner of Scotland, a clear sky might come as a disappointment.</p>
         </section>
 
-        <section class="lore-section">
-            <h2>Description</h2>
-            <p>A stranger might notice the armour first. Look a little closer at the braids and beads, the hair worn long, the carefully groomed beard. Lad carries his people’s northern heritage into every meeting.</p>
-            <p>There’s a gulf between the reputation of Ragnorir’s storm wielders and the warmth of a laugh in a thick Scottish burr. Both belong to the same man.</p>
-            <h3>Background</h3>
-            <p>In the frozen northern reaches, where mountains pierce clouds and ancient forests whisper saga, stands
-                Ragnorir—a faction forged from Viking blood and tempered by storm. Not merely warriors. Descendants of
-                legends, children of thunder, heirs to a tradition that predates written history.</p>
-
-            <h3>Purpose</h3>
-
-            <p>When the Celestial Shattering merged realms and shattered the old world order, most civilisations
-                scrambled to adapt. Ragnorir didn't need to. They'd been preparing for Ragnarok since the first longship
-                touched foreign shores. The faction's culture revolves around a singular truth: strength is earned
-                through trial, honour is proven in battle, and glory is measured by the legends you leave behind. Their
-                territory is as brutal as their people—harsh terrain where only the strong survive, where volcanic
-                forges burn eternal and the World Tree's roots run deep beneath frozen earth. Their healing
-                traditions—passed down through generations—harness storm energy for restoration as readily as
-                destruction.</p>
-
-            <h3>Structure</h3>
-
-            <p>Life-giving rains that mend wounds. Lightning that purges infection. Thunder that resets broken bones.
-                This duality makes Ragnorir self-sufficient in ways other factions envy, capable of sustaining prolonged
-                campaigns without external support. In the complex political landscape following the realm merging,
-                Ragnorir maintains careful neutrality—not from weakness, but from strength. They don't need alliances.
-            </p>
-
-            <h3>Methods &amp; culture</h3>
-
-            <p>Don't need treaties. Their reputation alone ensures respect. When MI6 overreaches, when The Order
-                becomes too zealous, when <a href="/the-church" class="codex-link">the Church</a> pushes too
-                hard—Ragnorir reminds everyone why you don't anger the descendants of those who raided coasts and
-                toppled empires. But they're not isolationists. Ragnorir trades—weapons, storm-essence, magic
-                items—commanding premium prices for their unmatched craftsmanship. Their warriors serve as mercenaries,
-                though they choose contracts carefully, refusing any that dishonour their codes.</p>
-
-            <h3>Influence</h3>
-
-            <p>Some say they're testing the other factions, gathering intelligence, preparing for some future conflict.
-                Others claim they're simply maintaining the warrior tradition, keeping their edge sharp for when the
-                true threat emerges. Lad has made it abundantly clear that any who seek to claim their homeland will pay
-                a price too steep for any sane leader to consider.</p>
+        <section class="lore-section" id="honour">
+            <h2>What a warrior owes</h2>
+            <p>For all the tales of glorious battles, there’s a good deal to be said for bringing everyone home from one. Lad can ride lightning. He’s also quite prepared to put his axe away and have a word.</p>
+            <p>Long before <a class="codex-link" href="/the-merging">the Merging</a>, the Viking ancestors of the Ragnorir were preparing for Ragnarök. The old stories put the roots of Yggdrasil deep beneath the frozen ground of their homeland. Above them, the fires of the volcanic forges still burn.</p>
+            <p>With smiths and healers of their own, a company of Ragnorir warriors can see out a long campaign without having to ask another faction for help. That independence suits them. They’ve guarded their neutrality ever since the realms came together.</p>
+            <p>Other factions pay handsomely for their weapons, storm essence and enchanted goods. They can hire Ragnorir warriors, too, provided the work sits well with the people asked to do it.</p>
+            <p>There’s a question worth putting to anyone offering you a small fortune to draw your blade. When you’re back on that bench by the fire, how much of the story will you be happy to tell?</p>
         </section>
 
         <section class="lore-section">
@@ -539,7 +564,7 @@
             </ul>
         </section>
 
-        <section class="lore-section sc-art-gallery"><h2>Gallery</h2><p class="sc-art-hint">Select an artwork to see the complete image.</p><div class="image-gallery"><div class="gallery-item" data-full-src="/images/codex-refresh/ragnorir.webp" data-caption="Ragnorir."><img src="/images/codex-refresh/ragnorir-thumb.webp" alt="Existing illustration of Ragnorir." loading="lazy" decoding="async"><p class="sc-art-caption">Ragnorir.</p></div><div class="gallery-item" data-full-src="/images/gallery-refresh/ragnorir-fortress.webp" data-caption="Ragnorir — the frozen fortress."><img src="/images/gallery-refresh/ragnorir-fortress-thumb.webp" alt="A blue-lit fortress rises among snowbound cliffs, bridges and frozen stone battlements." loading="lazy" decoding="async"><p class="sc-art-caption">Ragnorir — the frozen fortress.</p></div></div></section>
+        <section class="lore-section sc-art-gallery"><h2>Gallery</h2><p class="sc-art-hint">Select an artwork to see the complete image.</p><div class="image-gallery"><div class="gallery-item" data-full-src="/images/codex-refresh/ragnorir.webp" data-caption="Ragnorir."><img src="/images/codex-refresh/ragnorir-thumb.webp" alt="Dragon-headed longships moored below timber halls and glowing runes in Ragnorir." loading="lazy" decoding="async"><p class="sc-art-caption">Ragnorir.</p></div><div class="gallery-item" data-full-src="/images/gallery-refresh/ragnorir-fortress.webp" data-caption="Ragnorir — the frozen fortress."><img src="/images/gallery-refresh/ragnorir-fortress-thumb.webp" alt="A blue-lit fortress rises among snowbound cliffs, bridges and frozen stone battlements." loading="lazy" decoding="async"><p class="sc-art-caption">Ragnorir — the frozen fortress.</p></div></div></section>
 
         <section class="lore-section">
             <h2>Related Entries</h2>
@@ -554,9 +579,8 @@
 
         <div class="quiz-promo-banner">
             <h2>Do you belong here?</h2>
-            <p>Storm forges the worthy. Prove your mettle — take the Faction Assessment and discover where you truly
-                stand.</p>
-            <a href="/faction-quiz" class="quiz-promo-btn">Take the Assessment →</a>
+            <p>Would the Ragnorir count you among their own? Twelve choices will reveal your faction, Guardian and Holy Item.</p>
+            <a href="/faction-quiz" class="quiz-promo-btn">Find my faction →</a>
         </div>
 
     <p class="world-guide-link" style="text-align:center;margin:2rem auto"><a href="/world-guide/#realms" style="color:#92e5f8;text-underline-offset:4px">World Guide · Beyond London</a></p>

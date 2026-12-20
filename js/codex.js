@@ -1966,8 +1966,8 @@ const loreEntries = [
     "name": "Ragnorir",
     "type": "faction",
     "image": "images/gallery-refresh/ragnorir-fortress-thumb.webp",
-    "summary": "Ragnorir is Lad’s faction. Look for Viking and Scottish influences in the warriors’ dress, a flash of storm light and, if Lad’s about, the great serpent round his shoulders.",
-    "description": "The beads in Lad’s beard are carefully arranged. There’s a much bigger ornament round his shoulders, and it’s watching you.\n\n“Easy now... Ten, it’s alright, mate.”\n\nThat’s the sound of Lad settling his Guardian. A hand rests on smooth scales. The great coils relax a little. Even a lightning serpent knows the voice of a friend.",
+    "summary": "The Ragnorir are a Scottish faction of warriors, smiths and healers led by Lad. He can split the sky with a swing of his axe. A good many of his people owe their lives to the rain that follows.",
+    "description": "Imagine you’ve been invited to a cèilidh in the Scottish Highlands. It’s just across the bridge, your host assures you.\n\n“Mind the step.”\n\nYou look down. A gust of wind parts the clouds beneath your boots and there, an awfully long way below you, is the floor of the glen.\n\nBlue flames dance along the parapet. There, cut deep into the stone, is the same Celtic knot that fastens her tartan at the shoulder. On her brooch, it fits in the palm of your hand. Here, it comes up to your waist.\n\nAcross the bridge, dragons rear from the gables of a great hall. Tower upon tower climbs the mountainside behind it. If the old Norse tales of Asgard ever needed an illustration, this would do nicely.",
     "abilities": [
       "Storm Manipulation and Channelling",
       "Legendary Weapon Forging (Star-metal & Yggdrasil Wood)",
@@ -1998,7 +1998,7 @@ const loreEntries = [
     ],
     "coverage": "manuscript and supplements",
     "topics": [
-      "lad ten lightning eirik stormcleaver terms beads beard carefully arranged there’s bigger ornament shoulders watching alright that’s sound settling guardian rests smooth scales coils relax knows voice friend comes raised reason gathering hands healers close wound thunder"
+      "scotland scottish highlands highland celtic knotwork traditions norse mythology asgard viking ragnarök history honour customs ceilidh cèilidh tartan brooch fiddle stronghold glen yggdrasil world tree star-metal dwarven lightning thunder healers healing rain weapons neutrality holy item guardian serpent ten stormcleaver lad eirik"
     ]
   },
   {
