@@ -4,3 +4,72 @@
 .ss-stage > .sip-magic-canvas {position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none!important;user-select:none;mix-blend-mode:screen;}
 .sip-magic-canvas[hidden] {display:none!important;}
 .sip-pouring:has(.sip-magic-ready) #pour-stream {opacity:0;}
+
+.ss-kindness .ss-spirit-two {display:none}
+.ss-kindness .ss-liquid {filter:saturate(1.3) drop-shadow(0 2px 14px #ffb0358c)}
+.ss-kindness .ss-vfx-canvas {opacity:.52}
+.sip-kindness .sip-vessel {filter:saturate(1.15)}
+.sip-kindness .sip-halo {background:radial-gradient(ellipse,#ffad32,transparent 65%);opacity:.32}
+.ss-kindness .ss-caption-title::after,
+.ss-kindness .ss-aftertaste-kicker::after,
+.sip-kindness-reading h2::after {
+  content:"";display:inline-block;width:.73em;height:.82em;margin-left:.27em;vertical-align:-.05em;
+  background:center/contain no-repeat url('/friends/assets/rose-mark.svg');
+}
+.ss-widget.ss-kindness .ss-aftertaste-kicker {color:#f7d5a3;font:22px/1.25 Georgia,serif;text-transform:none;letter-spacing:normal}
+.ss-widget.ss-kindness .ss-aftertaste-copy {color:#f4e6d6;font:15px/1.45 Georgia,serif}
+.ss-kindness .ss-aftertaste-copy,.sip-kindness-reading #mix-toast,.sip-kindness-reading #receive-toast {white-space:pre-line}
+.ss-kindness .ss-signature,.sip-kindness-reading .ss-signature {display:block;margin:12px 0;color:#e8bf97;font:italic 14px/1.5 Georgia,serif}
+.ss-kindness .ss-offer {display:block;padding:9px 0;border:0;border-bottom:1px solid #f9c67955;background:none;color:#f6d5ae;font:15px Georgia,serif;cursor:pointer}
+.ss-kindness .ss-offer:is(:focus-visible,:hover) {color:#fff5de;border-color:currentColor}
+.ss-kindness .ss-liquid::after {
+  content:"";position:absolute;inset:56% 23% 5%;pointer-events:none;
+  background:radial-gradient(circle at 15% 17%,#ffeda6 1px,transparent 2px),
+    radial-gradient(circle at 41% 12%,#fff8c2 1.2px,transparent 2px),
+    radial-gradient(circle at 67% 21%,#ffeb85 1px,transparent 1.7px),
+    radial-gradient(circle at 88% 9%,#fffae0 1px,transparent 2px),
+    radial-gradient(circle at 5% 60%,#ffe07c 1px,transparent 1.8px),
+    radial-gradient(circle at 26% 45%,#fffbd0 1px,transparent 2px),
+    radial-gradient(circle at 59% 58%,#fff4a0 1.2px,transparent 2px),
+    radial-gradient(circle at 81% 42%,#ffdf8c 1px,transparent 2px),
+    radial-gradient(circle at 24% 79%,#ffeb85 1px,transparent 1.7px),
+    radial-gradient(circle at 46% 88%,#fffcdc 1px,transparent 2px),
+    radial-gradient(circle at 72% 83%,#ffe07c 1.4px,transparent 2px),
+    radial-gradient(circle at 97% 69%,#ffeb85 1px,transparent 2px);
+  filter:drop-shadow(0 0 3px #ffa32a);
+}
+@media (max-width:760px) {
+  .ss-kindness .ss-console {grid-template-areas:'shelf' 'choices' 'hint' 'stage' 'after' 'essence' 'recipe' 'actions' 'help' 'finish'}
+  .ss-kindness .ss-stage-caption {bottom:16px;align-items:center}
+  .ss-kindness .ss-caption-sub,.ss-kindness .ss-caption-note {display:none}
+  .ss-kindness .ss-aftertaste {margin:10px 14px 0}
+  .ss-widget.ss-kindness .ss-aftertaste-copy {font-size:14px;line-height:1.37}
+  .ss-kindness .ss-aftertaste-kicker {position:absolute;clip-path:inset(50%)}
+  .ss-kindness .ss-signature {margin:6px 0 2px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ss-kindness:not(.ss-motion-off) .ss-liquid::after,.sip-kindness .sip-gold circle {animation:sip-gold-float 4.8s ease-in-out infinite alternate}
+  .sip-kindness .sip-gold circle {--rise:-28px}
+  .sip-kindness .sip-gold circle:nth-child(3n) {animation-delay:-3s;animation-duration:3.6s}
+  .sip-kindness .sip-gold circle:nth-child(3n+1) {animation-delay:-5s}
+  :is(.ss-kindness.ss-sipping:not(.ss-motion-off) .ss-spirits,.sip-kindness:not(.sip-mini) .sip-spirit-cloud)::before,
+  :is(.ss-kindness.ss-sipping:not(.ss-motion-off) .ss-spirits,.sip-kindness:not(.sip-mini) .sip-spirit-cloud)::after {
+    content:"";position:absolute;top:23%;left:26%;width:9px;height:14px;pointer-events:none;
+    border-radius:76% 17% 72% 24%;opacity:0;
+    background:linear-gradient(115deg,#ffc3a5,#ee7187 55%,#a22a4c);
+    box-shadow:0 0 8px #ff934736;animation:sip-petal 3.4s ease-in-out both;
+  }
+  :is(.ss-kindness.ss-sipping:not(.ss-motion-off) .ss-spirits,.sip-kindness:not(.sip-mini) .sip-spirit-cloud)::after {
+    left:73%;top:12%;width:8px;height:11px;animation-delay:.26s;--drift:-26px
+  }
+}
+@keyframes sip-gold-float {
+  from {opacity:.58;transform:translateY(0)}
+  to {opacity:1;transform:translateY(var(--rise,-6px))}
+}
+@keyframes sip-petal {
+  0% {opacity:0;transform:translateY(0) rotate(-32deg)}
+  22% {opacity:.9}
+  56% {transform:translate(var(--drift,26px),57px) rotate(65deg) scaleX(.6)}
+  100% {opacity:0;transform:translate(2px,125px) rotate(176deg)}
+}

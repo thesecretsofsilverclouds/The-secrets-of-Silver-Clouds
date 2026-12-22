@@ -100,7 +100,14 @@
       $('composer-title').innerHTML=state.drink.to?`${state.previous?'One back':'Another one'}<br><em>for ${esc(state.drink.to)}.</em>`:'Your turn<br><em>at the bar.</em>';
       document.querySelector('.bar-intro>p').textContent='A fresh glass. Your own words this time. Choose up to two bottles, then stir and sip.';renderComposer();
     }
-    if(embedded){document.body.classList.add('embedded');state.seated=true;$('arrival').hidden=true;reveal('composer');const observer=new ResizeObserver(()=>window.parent.postMessage({type:'soul-sips:height',height:document.body.offsetHeight},location.origin));observer.observe(document.body);}
+    if(embedded){
+      document.body.classList.add('embedded');state.seated=true;$('arrival').hidden=true;reveal('composer');
+      const observer=new ResizeObserver(()=>sizeFrame());
+      observer.observe(document.body);
+    }
+  }
+  function sizeFrame(address=false){
+    window.parent.postMessage({type:'soul-sips:height',height:document.body.offsetHeight,address},location.origin);
   }
   function buildChoices(){
     $('suggestions').innerHTML=C.suggestions.map(s=>`<button type="button" data-suggestion="${esc(s.id)}" title="${esc(s.description)}">${esc(s.name)}</button>`).join('');
@@ -115,9 +122,11 @@
     $('song').value=state.drink.track;
   }
   function mountMixGlass(){
-    const key=JSON.stringify([state.drink.glass,state.drink.ingredients,state.drink.stirred,['ready','tasted'].includes(state.phase)]);
+    const reveal=['ready','tasted'].includes(state.phase);
+    const discovered=state.phase==='tasted'&&Boolean(C.specialPour(state.drink));
+    const key=JSON.stringify([state.drink.glass,state.drink.ingredients,state.drink.stirred,reveal,discovered]);
     if(key===glassKey)return;glassKey=key;
-    $('mix-glass').innerHTML=G.render(state.drink,{reveal:['ready','tasted'].includes(state.phase)});
+    $('mix-glass').innerHTML=G.render(state.drink,{reveal,discovered});
   }
   function renderComposer(){
     const selected=item(state.selected)||C.feelings[0],count=total(),ready=['ready','tasted'].includes(state.phase);
@@ -174,12 +183,33 @@
     state.drink.stirred=!layered;state.phase='ready';state.busy=false;$('mix-stage').classList.remove('sip-stirring');renderComposer();
     report(layered?'Left layered. Your drink is ready.':'Your feelings have found one another. Take a sip.');
   }
-  function renderReading(){const reading=C.renderToast(state.drink);$('mix-name').textContent=reading.name;$('mix-toast').textContent=reading.toast;}
+  function renderReading(prefix='mix'){
+    const reading=C.renderToast(state.drink);
+    const panel=$(prefix+'-reading'),name=$(prefix+'-name'),toast=$(prefix+'-toast');
+    panel.classList.toggle('sip-kindness-reading',Boolean(reading.signature));
+    panel.querySelector('.ss-signature')?.remove();
+    name.textContent=reading.name;
+    toast.textContent=reading.toast;
+    if(reading.signature){
+      if(prefix==='mix'){
+        const title=document.createElement('strong');
+        title.textContent=reading.name;
+        $('stage-recipe').replaceChildren(title);
+      }
+      const signature=document.createElement('em');
+      signature.className='ss-signature';
+      signature.textContent=reading.signature;
+      toast.after(signature);
+    }
+    return reading;
+  }
   async function sip(){
     if(state.busy||!['ready','tasted'].includes(state.phase))return;
-    state.phase='tasted';renderReading();reveal('mix-reading');sound('sip');
+    state.phase='tasted';mountMixGlass();
+    const reading=renderReading();
+    reveal('mix-reading');sound('sip');
     $('mix-stage').classList.remove('sip-tasting');void $('mix-stage').offsetWidth;$('mix-stage').classList.add('sip-tasting');
-    report(`${$('mix-name').textContent}. ${$('mix-toast').textContent}`);
+    report([reading.name+'.',reading.toast,reading.signature].filter(Boolean).join(' '));
     if(matchMedia('(max-width:740px)').matches)reveal('mix-reading',{scroll:true});
   }
   function setShelf(id,{focus=false}={}){
@@ -263,9 +293,12 @@
   async function receiveAwaken(){
     if(receivePhase!=='poured')return;receivePhase='stirring';$('receive-stir').disabled=true;$('receive-stir-surface').hidden=true;$('receive-bar').classList.add('sip-stirring');sound('stir');
     await Promise.all([prepareSpirits(state.drink),wait(reduced.matches?0:1100)]);
-    $('receive-bar').classList.remove('sip-stirring');$('receive-glass').innerHTML=G.render(state.drink,{reveal:true});
+    const special=C.specialPour(state.drink);
+    $('receive-bar').classList.remove('sip-stirring');
+    $('receive-glass').innerHTML=G.render(state.drink,{reveal:true,discovered:Boolean(special)});
     $('receive-bar').classList.add('seal-broken');document.body.dataset.receivePhase='open';
-    $('receive-ingredients').textContent=X.recipeWords(state.drink,C);reveal('receive-ingredients');$('receive-stir').hidden=true;reveal('receive-sip');receivePhase='ready';
+    if(!special){$('receive-ingredients').textContent=X.recipeWords(state.drink,C);reveal('receive-ingredients');}
+    $('receive-stir').hidden=true;reveal('receive-sip');receivePhase='ready';
     const who=state.drink.from||'They';$('chosen-glass').textContent=`${who} chose the ${find(C.glasses,state.drink.glass).name}.`;$('chosen-meaning').textContent=find(C.glasses,state.drink.glass).meaning;
     $('chosen-song').textContent=`♪ ${who} chose “${track().title||track().name}” for this drink.`;reveal('chosen-details');
     $('receive-instruction').textContent=state.drink.stirred?'Two people. A little less left unsaid.':'Left layered, just as they poured it.';
@@ -274,9 +307,14 @@
   }
   async function receiveSip(){
     if(receivePhase!=='ready')return;receivePhase='tasted';$('receive-sip').hidden=true;sound('sip');$('receive-bar').classList.add('sip-tasting');
-    const reading=C.renderToast(state.drink);$('receive-name').textContent=reading.name;$('receive-toast').textContent=reading.toast;reveal('receive-reading',{scroll:true,focus:true});
+    const reading=renderReading('receive');
+    if(reading.received){
+      $('receive-ingredients').textContent=reading.received;
+      reveal('receive-ingredients');
+    }
+    reveal('receive-reading',{scroll:true,focus:true});
     $('receive-instruction').textContent='Take your time. There’s something left at the bottom.';
-    announce(`${reading.name}. ${reading.toast}`);
+    announce([reading.received,reading.name+'.',reading.toast,reading.signature].filter(Boolean).join(' '));
   }
   async function lastSip(){
     if(receivePhase!=='tasted')return;receivePhase='last';document.body.dataset.receivePhase='last';$('last-sip').hidden=true;$('receive-reading').hidden=true;$('receive-ingredients').hidden=true;
@@ -337,17 +375,31 @@
       const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');
       const gradient=ctx.createLinearGradient(0,0,1080,1350);gradient.addColorStop(0,'#182239');gradient.addColorStop(.5,'#0a1120');gradient.addColorStop(1,'#20182c');ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,1350);
       ctx.strokeStyle='#d5b78166';ctx.lineWidth=2;ctx.strokeRect(40,40,1000,1270);ctx.textAlign='center';ctx.fillStyle='#d5b781';ctx.font='17px sans-serif';ctx.fillText('THE SANCTUARY BAR · SILVER CLOUDS',540,92);
-      const raw=G.svg(state.drink,{art:false}),blob=new Blob([raw],{type:'image/svg+xml'}),src=URL.createObjectURL(blob);let glass;
+      const special=C.specialPour(state.drink);
+      const raw=G.svg(state.drink,{art:false,discovered:Boolean(special)}),blob=new Blob([raw],{type:'image/svg+xml'}),src=URL.createObjectURL(blob);let glass;
       try{glass=new Image();glass.src=src;await glass.decode();ctx.drawImage(glass,330,125,420,630);}finally{URL.revokeObjectURL(src);}
       const vesselArt=new Image();vesselArt.src=G.artPath(state.drink.glass);await vesselArt.decode();ctx.drawImage(vesselArt,330,335,420,420);
-      const fs=state.drink.ingredients.map(i=>item(i.id));
+      const fs=(special?state.drink.ingredients.slice(0,1):state.drink.ingredients).map(i=>item(i.id));
       for(let n=0;n<fs.length;n++){const sprite=G.spriteFor(fs[n].id);if(sprite){const image=new Image();image.src=sprite.src;try{await image.decode();ctx.globalAlpha=.9;const width=fs.length>1?270:320,x=fs.length>1?(n?535:275):380;if(sprite.w){ctx.drawImage(atlasCell(image,sprite),x,145,width,width);}else ctx.drawImage(image,x,120,width,350);}catch{/* Words remain a full card if artwork is unavailable. */}finally{ctx.globalAlpha=1;}}else{ctx.fillStyle=fs[n].color;ctx.font='italic 30px Georgia';drawWrapped(ctx,fs[n].name,540,190+n*70,590,38,2);}}
       const reading=C.renderToast(state.drink),bottom=find(C.bottoms,state.drink.bottom);
-      const blocks=[{text:reading.name,size:49,family:'Georgia',color:'#efddbb',gap:12},{text:state.drink.ingredients.map(i=>`${i.parts} ${item(i.id).name}`).join(' · '),size:22,family:'sans-serif',color:'#b7c4d8',gap:20},{text:reading.toast,size:26,family:'Georgia',color:'#e3dcd2',gap:22}];
+      const blocks=[{text:reading.name,size:49,family:'Georgia',color:'#efddbb',gap:12}];
+      if(!special)blocks.push({text:state.drink.ingredients.map(i=>`${i.parts} ${item(i.id).name}`).join(' · '),size:22,family:'sans-serif',color:'#b7c4d8',gap:20});
+      for(const text of special?reading.toast.split('\n\n'):[reading.toast])blocks.push({text,size:26,family:'Georgia',color:'#e3dcd2',gap:special?12:22});
+      if(special)blocks.push({text:reading.signature,size:23,family:'Georgia',italic:true,color:'#efd5a8',gap:16});
       if(include)blocks.push({text:bottom.line||bottom.name||bottom.text,size:31,family:'Georgia',italic:true,color:'#efd5a8',gap:0});
       let scale=1,layout;
       do{layout=blocks.map(b=>{const size=b.size*scale;ctx.font=`${b.italic?'italic ':''}${size}px ${b.family}`;return {...b,size,lines:cardWords(ctx,b.text,880),height:size*1.35};});if(layout.reduce((n,b)=>n+b.lines.length*b.height+b.gap,0)<=390)break;scale-=.04;}while(scale>.6);
       let y=790;
+      if(special){
+        const rose=new Image();
+        rose.src='/friends/assets/rose-mark.svg';
+        try{
+          await rose.decode();
+          const size=layout[0].size;
+          ctx.font=size+'px Georgia';
+          ctx.drawImage(rose,540+ctx.measureText(reading.name).width/2+12,y-size*.72,size*.68,size*.77);
+        }catch{/* Keep the toast if the ornament is unavailable. */}
+      }
       for(const b of layout){ctx.fillStyle=b.color;ctx.font=`${b.italic?'italic ':''}${b.size}px ${b.family}`;for(const line of b.lines){ctx.fillText(line,540,y);y+=b.height;}y+=b.gap;}
       ctx.fillStyle='#b6a58b';ctx.font='22px Georgia';ctx.fillText(state.drink.from&&state.drink.to?`From ${state.drink.from}, for ${state.drink.to}`:state.drink.from?`From ${state.drink.from}`:'A feeling. A thought. A little closer.',540,1238);
       ctx.fillStyle='#788ba8';ctx.font='17px sans-serif';ctx.fillText('♪ '+(track().title||track().name),540,1280);
@@ -361,7 +413,14 @@
     const bottle=event.target.closest('[data-bottle]');if(bottle){state.selected=bottle.dataset.bottle;renderComposer();}
     const suggestion=event.target.closest('[data-suggestion]');if(suggestion){const s=find(C.suggestions,suggestion.dataset.suggestion);Object.assign(state.drink,clone(s.recipe));state.selected=state.drink.ingredients[0].id;changeRecipe();buildChoices();renderComposer();if(state.playing)setTrack();announce(s.description);if(matchMedia('(max-width:740px)').matches)$('mix-stage').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});}
     const glass=event.target.closest('[data-glass]');if(glass){state.drink.glass=glass.dataset.glass;invalidateLink();renderComposer();}
-    const seasoning=event.target.closest('[data-seasoning]');if(seasoning){state.drink.seasoning=seasoning.dataset.seasoning;invalidateLink();renderComposer();}
+    const seasoning=event.target.closest('[data-seasoning]');
+    if(seasoning){
+      const before=C.specialPour(state.drink);
+      state.drink.seasoning=seasoning.dataset.seasoning;
+      if(state.phase==='tasted'&&before!==C.specialPour(state.drink))changeRecipe();
+      else invalidateLink();
+      renderComposer();
+    }
     const bottom=event.target.closest('[data-bottom]');if(bottom){state.drink.bottom=bottom.dataset.bottom;invalidateLink();renderComposer();}
     const remove=event.target.closest('[data-remove]');if(remove&&!state.busy){const row=state.drink.ingredients.find(i=>i.id===remove.dataset.remove);row.parts--;state.drink.ingredients=state.drink.ingredients.filter(i=>i.parts>0);changeRecipe();renderComposer();}
   });
@@ -381,7 +440,23 @@
   $('last-sound').addEventListener('click',()=>{if(state.playing){audio.pause();state.playing=false;renderSound();}else{state.playing=true;setTrack({play:true});}});
   $('volume').addEventListener('input',()=>{audio.volume=Number($('volume').value)/100;});
   audio.addEventListener('error',()=>{state.playing=false;renderSound();announce('The room is quiet for a moment. Your drink is still complete.');});
-  if(embedded)window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='soul-sips:visibility')return;if(event.data.visible===false){audio.pause();state.playing=false;renderSound();}});
+  if(embedded)window.addEventListener('message',event=>{
+    if(event.origin!==location.origin||event.source!==window.parent)return;
+    const message=event.data;
+    if(message?.type==='soul-sips:visibility'&&message.visible===false){audio.pause();state.playing=false;renderSound();}
+    if(message?.type!=='soul-sips:offer'||!C.specialPour(message.recipe))return;
+    state.drink.ingredients=message.recipe.ingredients.map(({id,parts})=>({id,parts}));
+    state.drink.stirred=message.recipe.stirred;
+    state.drink.seasoning=message.recipe.seasoning;
+    state.selected=state.drink.ingredients[0].id;
+    changeRecipe();
+    state.phase='tasted';
+    renderComposer();
+    reveal('mix-reading');
+    $('pour-for-someone').click();
+    // The parent needs the expanded frame height before it can reveal the form.
+    sizeFrame(true);
+  });
     $('feelings-tab').addEventListener('click',()=>setShelf('feelings'));$('regulars-tab').addEventListener('click',()=>setShelf('regulars'));
   for(const kind of ['feelings','regulars'])$(`${kind}-tab`).addEventListener('keydown',event=>{if(event.altKey||event.ctrlKey||event.metaKey)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();setShelf(event.key==='Home'?'feelings':event.key==='End'?'regulars':kind==='feelings'?'regulars':'feelings',{focus:true});}});
   wireCircle($('stir-surface'),()=>stir());wireCircle($('receive-stir-surface'),receiveAwaken);wireBottleDrag();

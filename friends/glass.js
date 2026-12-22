@@ -31,22 +31,29 @@
     'duskkin-tankard':{path:'M238 200 Q510 245 805 200 L800 995 Q520 1040 236 995 Z',top:225,bottom:995,cx:520,rx:280}
   };
   const artPath=glass=>'/friends/assets/vessel-'+(artShapes[glass]?glass:'crystal-shot')+'.webp';
-  function svg(drink,{id='sip-'+(++serial),art=true}={}){
+  function svg(drink,{id='sip-'+(++serial),art=true,discovered=false}={}){
     const shape=shapes[drink.glass]||shapes['crystal-shot'];
     const fs=palette(drink),a=fs[0].color,b=fs[1]?.color||a;
     const total=(drink.ingredients||[]).reduce((n,i)=>n+i.parts,0);
     const level=total?Math.max(230,391-total*34):420;
     const split=fs.length>1?Math.round(100*(fs[1].parts/Math.max(total,1))):50;
-    const grad=drink.stirred?`<stop stop-color="${esc(b)}"/><stop offset="1" stop-color="${esc(a)}"/>`:`<stop offset="${split}%" stop-color="${esc(b)}"/><stop offset="${Math.min(100,split+.5)}%" stop-color="${esc(a)}"/>`;
+    const grad=discovered?'<stop stop-color="#ffe381"/><stop offset=".32" stop-color="#ffc343"/><stop offset=".74" stop-color="#ff9a8b"/><stop offset="1" stop-color="#ff80a6"/>':
+      drink.stirred?`<stop stop-color="${esc(b)}"/><stop offset="1" stop-color="${esc(a)}"/>`:`<stop offset="${split}%" stop-color="${esc(b)}"/><stop offset="${Math.min(100,split+.5)}%" stop-color="${esc(a)}"/>`;
     const artShape=artShapes[drink.glass]||artShapes['crystal-shot'];
     const artLevel=artShape.bottom-(artShape.bottom-artShape.top)*Math.min(total/4,.96);
-    return `<svg class="sip-vessel" viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${id}-liquid" x1="0" y1="1" x2="0" y2="0">${grad}</linearGradient><clipPath id="${id}-clip"><path d="${artShape.path}"/></clipPath><radialGradient id="${id}-aura"><stop stop-color="${esc(a)}" stop-opacity=".3"/><stop offset="1" stop-color="${esc(a)}" stop-opacity="0"/></radialGradient></defs><ellipse cx="150" cy="425" rx="125" ry="18" fill="url(#${id}-aura)"/><g transform="translate(0 150) scale(.23923445)"><g clip-path="url(#${id}-clip)">${total?`<rect x="100" y="${artLevel}" width="1050" height="1200" fill="url(#${id}-liquid)" opacity=".9"/><ellipse cx="${artShape.cx}" cy="${artLevel}" rx="${artShape.rx}" ry="27" fill="${esc(b)}" opacity=".8"/><path d="M100 720 Q460 620 700 740 T1150 700 M100 900 Q500 800 1100 915" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="5"/>`:''}</g></g>${art?`<image href="${artPath(drink.glass)}" x="0" y="150" width="300" height="300"/>`:''}</svg>`;
+    const motes=discovered?Array.from({length:15},(_,i)=>{
+      const x=artShape.cx+artShape.rx*((i*37%101)/65-.72);
+      const y=artLevel+(artShape.bottom-artLevel)*(.13+(i*17%47)/60);
+      return `<circle cx="${x}" cy="${y}" r="${i%3+4}"/>`;
+    }).join(''):'';
+    return `<svg class="sip-vessel" viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${id}-liquid" x1="0" y1="1" x2="0" y2="0">${grad}</linearGradient><clipPath id="${id}-clip"><path d="${artShape.path}"/></clipPath><radialGradient id="${id}-aura"><stop stop-color="${esc(a)}" stop-opacity=".3"/><stop offset="1" stop-color="${esc(a)}" stop-opacity="0"/></radialGradient></defs><ellipse cx="150" cy="425" rx="125" ry="18" fill="url(#${id}-aura)"/><g transform="translate(0 150) scale(.23923445)"><g clip-path="url(#${id}-clip)">${total?`<rect x="100" y="${artLevel}" width="1050" height="${discovered?artShape.bottom-artLevel+16:1200}" fill="url(#${id}-liquid)" opacity=".9"/><ellipse cx="${artShape.cx}" cy="${artLevel}" rx="${artShape.rx}" ry="27" fill="${discovered?'#ff9db5':esc(b)}" opacity=".8"/><path d="M100 720 Q460 620 700 740 T1150 700 M100 900 Q500 800 1100 915" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="5"/>${motes?`<g class="sip-gold" fill="#fff2b0">${motes}</g>`: ''}`:''}</g></g>${art?`<image href="${artPath(drink.glass)}" x="0" y="150" width="300" height="300"/>`:''}</svg>`;
   }
 
-  function render(drink,{mini=false,reveal=false,id,labels=!mini}={}){
+  function render(drink,{mini=false,reveal=false,id,discovered=false,labels=!mini&&!discovered}={}){
     const fs=palette(drink),total=(drink.ingredients||[]).reduce((n,i)=>n+i.parts,0);
-    const spiritMarkup=total?fs.map((f,i)=>labels?`<div class="sip-essence sip-essence-${i}" style="--essence-color:${esc(f.color)}"><div class="sip-portrait">${spriteFor(f.id)?spirit(f,i):''}</div><span class="sip-spirit-name">${esc(f.name)}</span></div>`:spirit(f,i)).join(''):'';
-    return `<div class="sip-glass ${mini?'sip-mini ':''}${reveal?'sip-awake ':''}${fs.length>1?'sip-pair ':''}sip-${esc(drink.glass||'crystal-shot')}" style="--sip-color:${esc(fs[0].color)};--sip-second:${esc(fs[1]?.color||fs[0].color)}"><div class="sip-halo"></div><div class="sip-spirit-cloud${labels?' sip-labelled':''}">${spiritMarkup}</div>${svg(drink,{id})}<div class="sip-sparkles" aria-hidden="true">✦<i>✧</i><b>·</b></div></div>`;
+    const spirits=discovered?fs.slice(0,1):fs;
+    const spiritMarkup=total?spirits.map((f,i)=>labels?`<div class="sip-essence sip-essence-${i}" style="--essence-color:${esc(f.color)}"><div class="sip-portrait">${spriteFor(f.id)?spirit(f,i):''}</div><span class="sip-spirit-name">${esc(f.name)}</span></div>`:spirit(f,i)).join(''):'';
+    return `<div class="sip-glass ${mini?'sip-mini ':''}${reveal?'sip-awake ':''}${discovered?'sip-kindness ':spirits.length>1?'sip-pair ':''}sip-${esc(drink.glass||'crystal-shot')}" style="--sip-color:${esc(fs[0].color)};--sip-second:${esc(fs[1]?.color||fs[0].color)}"><div class="sip-halo"></div><div class="sip-spirit-cloud${labels?' sip-labelled':''}">${spiritMarkup}</div>${svg(drink,{id,discovered})}<div class="sip-sparkles" aria-hidden="true">✦<i>✧</i><b>·</b></div></div>`;
   }
-  root.SoulSipGlass={render,renderMini:(drink,options={})=>render(drink,{...options,mini:true,reveal:true}),svg,palette,escape:esc,shapes,artPath,spriteFor};
+  root.SoulSipGlass={render,renderMini:(drink,options={})=>render(drink,{...options,mini:true,reveal:true,discovered:Boolean(root.SoulSipContent?.specialPour?.(drink))}),svg,palette,escape:esc,shapes,artPath,spriteFor};
 })(typeof window!=='undefined'?window:globalThis);

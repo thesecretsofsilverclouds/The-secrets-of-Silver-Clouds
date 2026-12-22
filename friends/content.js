@@ -530,7 +530,23 @@
     if (safeRows(drink).length === 2 && !drink.stirred) lines.push('Left in layers. No need to agree on everything.');
     return lines.join(' ');
   }
+  const kindness = Object.freeze({
+    name:'Kindness',
+    toast:"A little sunshine. A little warmth.\n\nFor a moment, you remember every hand that ever reached for yours when it didn't have to.\n\nStrangely, the glass feels fuller when you offer it to someone else.",
+    signature:'For auld lang syne.',
+    received:'Someone thought you deserved a little kindness today.'
+  });
+  // Check the original pours before the ordinary reading filters and ranks them.
+  function specialPour(drink) {
+    const rows = drink?.ingredients;
+    return drink?.stirred === true && drink.seasoning === 'pure' &&
+      Array.isArray(rows) && rows.length === 2 &&
+      rows[0]?.id === 'joy' && rows[0].parts === 1 &&
+      rows[1]?.id === 'love' && rows[1].parts === 1 ? kindness : null;
+  }
   function renderToast(drink) {
+    const special = specialPour(drink);
+    if (special) return special;
     const rows = safeRows(drink);
     if (!rows.length) return {name:'A Seat at the Bar', toast:'Choose something for the glass. The chair’s already yours.'};
     const ids = rows.map(item => item.id);
@@ -550,8 +566,10 @@
   function commonRoundLine(a,b) {
     const first = safeRows(a).map(item => item.id);
     const second = safeRows(b).map(item => item.id);
-    const shared = first.filter(id => second.includes(id) && byId[id]).sort();
-    if (recipeKey(a) === recipeKey(b)) return 'The same order. Neither of you gets to pretend that’s a coincidence.';
+    // Keep the ingredients private in a return round, too.
+    const left = specialPour(a), right = specialPour(b);
+    const shared = left || right ? [] : first.filter(id => second.includes(id) && byId[id]).sort();
+    if (left === right && recipeKey(a) === recipeKey(b)) return 'The same order. Neither of you gets to pretend that’s a coincidence.';
     if (shared.includes('still-here')) return 'Both glasses have Still Here in them. You appear to have settled the important bit.';
     if (shared.includes('inside-joke')) return 'You both reached for Inside Joke. The rest of the bar can fend for itself.';
     if (shared.includes('love')) return 'You both put Love in the glass. There’s a promising place to start.';
@@ -567,7 +585,7 @@
     const keys = [recipeKey(a),recipeKey(b)].sort().join('|');
     return commonLines[hash(keys) % commonLines.length];
   }
-  const api = {version:1, feelings, regulars, glasses, seasonings, bottoms, tracks, suggestions, ingredients, byId, renderToast, commonRoundLine};
+  const api = {version:1, feelings, regulars, glasses, seasonings, bottoms, tracks, suggestions, ingredients, byId, specialPour, renderToast, commonRoundLine};
   // 252 ingredient toasts + 36 pair toasts + 12 common-round lines; all authored.
   api.lineCount = feelings.concat(regulars).reduce((sum,item) => sum+item.lines.length,0) + pairs.length + commonLines.length;
   return Object.freeze(api);

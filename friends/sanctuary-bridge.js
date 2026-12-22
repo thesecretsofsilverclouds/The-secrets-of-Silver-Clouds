@@ -123,6 +123,13 @@
       if (focus) friend.focus({ preventScroll: true });
     }
     friend.addEventListener('click', () => showFriends());
+    host.addEventListener('ss:offer', ({detail}) => {
+      if (!window.SoulSipContent?.specialPour?.(detail)) return;
+      showFriends({scroll:true, focus:true});
+      const offer = () => iframe.contentWindow?.postMessage({type:'soul-sips:offer', recipe:detail}, location.origin);
+      if (iframe.style.visibility === 'hidden') iframe.addEventListener('load', offer, {once:true});
+      else offer();
+    });
     tablist.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       const current = tabs.indexOf(event.target.closest('[role="tab"]'));
@@ -141,6 +148,9 @@
         || typeof data.height !== 'number' || !Number.isFinite(data.height)) return;
       const height = Math.ceil(Math.max(400, Math.min(18000, data.height))) + 8;
       if (Math.abs(parseInt(iframe.style.height, 10) - height) > 1) iframe.style.height = `${height}px`;
+      if (data.address === true && !panel.hidden) {
+        iframe.contentDocument?.getElementById('to-name')?.scrollIntoView({block:'center',behavior:'instant'});
+      }
     });
     document.querySelector('.ss-friends-invitation a')?.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

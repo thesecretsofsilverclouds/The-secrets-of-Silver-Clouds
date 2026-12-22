@@ -37,7 +37,11 @@
   const announce = text => { if(host.dataset.mode!=='melters')$('.ss-announcement').textContent=text; };
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
   const later = (fn,ms) => { const timer=setTimeout(()=>{timers.delete(timer);fn();},ms);timers.add(timer); };
-  const revealGlass = () => { if(matchMedia('(max-width:760px)').matches) $('.ss-stage').scrollIntoView({behavior:state.motion?'smooth':'auto',block:'center'}); };
+  const revealGlass = () => {
+    if(!matchMedia('(max-width:760px)').matches)return;
+    const block=host.classList.contains('ss-kindness')?'start':'center';
+    $('.ss-stage').scrollIntoView({behavior:state.motion?'smooth':'instant',block});
+  };
 
   function loadSpirit(id) {
     if (!cache.has(id)) {
@@ -51,11 +55,32 @@
     }
     return cache.get(id);
   }
-  function note(kicker,copy) {
+  function currentDrink() {
+    return {
+      ingredients:state.mix.map(({id,measures})=>({id,parts:measures})),
+      stirred:state.phase==='tasted',seasoning:'pure'
+    };
+  }
+  function note(kicker,copy,special=null) {
     $('.ss-aftertaste-kicker').textContent=kicker;
     $('.ss-aftertaste-copy').textContent=copy;
+    $('.ss-offer')?.remove();
+    $('.ss-signature')?.remove();
+    if(!special)return;
+    const signature=document.createElement('em');
+    signature.className='ss-signature';
+    signature.textContent=special.signature;
+    $('.ss-aftertaste').append(signature);
+    if($('#ss-tab-friends')){
+      const offer=document.createElement('button');
+      offer.type='button';
+      offer.className='ss-offer';
+      offer.textContent='Pour it for someone ↗';
+      offer.addEventListener('click',()=>host.dispatchEvent(new CustomEvent('ss:offer',{detail:currentDrink()})));
+      $('.ss-aftertaste').append(offer);
+    }
   }
-  function palette() {
+  function palette(special) {
     const first=byId(state.mix[0]?.id||state.selected);
     const second=byId(state.mix[1]?.id||first.id);
     const selected=byId(state.selected);
@@ -67,12 +92,13 @@
     const gradient=$('#ss-fluid');
     const layered=state.phase==='poured'||state.phase==='stirring';
     const split=state.mix.length===2?100*state.mix[1].measures/total():50;
-    const stops=state.mix.length===2&&layered?[[0,second.color],[split,second.color],[Math.min(100,split+.5),first.color],[100,first.color]]:[[0,second.color],[100,first.color]];
+    const stops=special?[[0,'#ff80a6'],[15,'#ff9a8b'],[36,'#ffc343'],[47,'#ffe381'],[100,'#ffe381']]:
+      state.mix.length===2&&layered?[[0,second.color],[split,second.color],[Math.min(100,split+.5),first.color],[100,first.color]]:[[0,second.color],[100,first.color]];
     gradient.replaceChildren(...stops.map(([offset,color])=>{
       const stop=document.createElementNS('http://www.w3.org/2000/svg','stop');
       stop.setAttribute('offset',offset+'%');stop.setAttribute('stop-color',color);return stop;
     }));
-    $('.ss-meniscus').setAttribute('fill',second.color);
+    $('.ss-meniscus').setAttribute('fill',special?'#ff9db5':second.color);
     $('.ss-fluid-body').style.transform=`translateY(${total()?5+190*(1-total()/4):205}px)`;
   }
   function render() {
@@ -81,8 +107,10 @@
     const third=state.mix.length>=2&&!state.mix.some(item=>item.id===state.selected);
     const revealed=['ready','tasted'].includes(state.phase);
     host.dataset.phase=state.phase;
-    host.classList.toggle('ss-has-blend',state.mix.length===2);
-    palette();
+    const special=state.phase==='tasted'&&window.SoulSipContent?.specialPour?.(currentDrink());
+    host.classList.toggle('ss-kindness',Boolean(special));
+    host.classList.toggle('ss-has-blend',state.mix.length===2&&!special);
+    palette(special);
     bottles.forEach(button=>{
       button.setAttribute('aria-pressed',String(button.dataset.choice===state.selected));
       button.classList.toggle('ss-in-glass',state.mix.some(item=>item.id===button.dataset.choice));
@@ -103,9 +131,9 @@
     $('.ss-stir-label').textContent=state.phase==='stirring'?'Stirring…':revealed?'Stir again':'Stir your blend';
     $('.ss-taste-label').textContent=state.phase==='tasted'?'Relive the feeling':'Take a sip';
     $('.ss-pour-help').textContent=third?'Two feelings are already in your glass. Empty it to try another pairing.':measures>=4?'Your glass is full. Stir and taste, or start with an empty glass.':'Each pour adds one measure. Blend up to two feelings.';
-    $('.ss-caption-title').textContent=measures?names():'A glass of possibility.';
+    $('.ss-caption-title').textContent=special?special.name:measures?names():'A glass of possibility.';
     $('.ss-caption-note').textContent=state.phase==='tasted'?'Your feeling, by the glass':revealed?'Your blend, awakened':measures?'In the making':'Make yourself something';
-    $('.ss-caption-sub').textContent=state.phase==='tasted'?$('.ss-aftertaste-copy').textContent:!measures?'Seven feelings. One little glass.':state.phase==='poured'?'Stir to let the feeling emerge.':state.phase==='stirring'?'A little alchemy. A little you.':state.mix.length===1?byId(state.mix[0].id).source:'Two feelings. Your own balance.';
+    $('.ss-caption-sub').textContent=special?special.toast.split('\n')[0]:state.phase==='tasted'?$('.ss-aftertaste-copy').textContent:!measures?'Seven feelings. One little glass.':state.phase==='poured'?'Stir to let the feeling emerge.':state.phase==='stirring'?'A little alchemy. A little you.':state.mix.length===1?byId(state.mix[0].id).source:'Two feelings. Your own balance.';
     $('.ss-stage-state').textContent=!measures?'Your glass awaits':state.phase==='stirring'?'The feeling is waking':state.phase==='tasted'?'The feeling is yours':revealed?'Ready to feel':`${measures} ${measures===1?'measure':'measures'} poured`;
     host.dataset.sipStatus=!measures?'Choose a feeling to begin':state.busy?state.phase==='stirring'?'Stirring your blend…':'Pouring a measure…':state.phase==='poured'?'Your blend is poured · stir when you’re ready':state.phase==='tasted'?'A brief, intense feeling · linger a moment':'Your Soul Sip is ready to taste';
     if(host.dataset.mode!=='melters') $('.ss-bar-status').textContent=host.dataset.sipStatus;
@@ -183,7 +211,10 @@
     const fs=state.mix.map(item=>byId(item.id));
     const key=fs.map(f=>f.id).sort().join('|');
     const copy=fs.length===1?fs[0].taste:pairCopy[key]||`${fs[0].name} brings ${fs[0].fragment}; ${fs[1].name} brings ${fs[1].fragment}. A brief, intense meeting of the two.`;
-    note(`Your ${fs.length===1?'sip':'blend'} · ${names()}`,copy);render();revealGlass();play('taste');
+    const special=window.SoulSipContent?.specialPour?.(currentDrink());
+    if(special)note(special.name,special.toast,special);
+    else note(`Your ${fs.length===1?'sip':'blend'} · ${names()}`,copy);
+    render();revealGlass();play('taste');
     const token=++state.epoch;later(()=>{if(token===state.epoch)host.classList.remove('ss-sipping');},3600);
     if(fresh&&window.SCDiscovery)host.dispatchEvent(new CustomEvent('sc:interaction',{bubbles:true,detail:{source:event,kind:'taste'}}));
   }
